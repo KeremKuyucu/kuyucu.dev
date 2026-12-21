@@ -17,8 +17,6 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     const category = getCategoryBySlug(slug, "tr");
     if (!category) return { title: "Proje Bulunamadı" };
 
-    const mainImage = category.projects[0]?.imageUrl || "/imgs/logo.png";
-
     return buildLocalizedPageMetadata({
         title: `${category.info.name} - Kerem Kuyucu`,
         description: category.info.description,
@@ -26,12 +24,6 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
         enPath: `/projects/${slug}`,
         trPath: `/tr/projects/${slug}`,
         type: "website",
-        image: {
-            url: mainImage,
-            width: 1200,
-            height: 630,
-            alt: category.info.name,
-        },
     });
 }
 

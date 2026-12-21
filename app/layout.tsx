@@ -66,21 +66,12 @@ export const metadata: Metadata = {
     siteName: "Kerem Kuyucu",
     locale: "en_US",
     type: "website",
-    images: [
-      {
-        url: "/imgs/logo.png",
-        width: 512,
-        height: 512,
-        alt: "Kerem Kuyucu",
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Kerem Kuyucu — Software Developer & Engineering Student",
     description:
       "Electrical & Electronics Engineering student building mobile, desktop, and web software with Flutter, C++, and Next.js.",
-    images: ["/imgs/logo.png"],
   },
 };
 

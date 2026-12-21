@@ -115,7 +115,6 @@ export function buildLocalizedPageMetadata({
 }: LocalizedPageMetadataOptions): Metadata {
   const canonicalPath = lang === "tr" ? trPath : enPath;
   const canonicalUrl = toAbsoluteUrl(canonicalPath);
-  const ogImage = image ?? DEFAULT_OG_IMAGE;
 
   return {
     title,
@@ -132,13 +131,13 @@ export function buildLocalizedPageMetadata({
       locale: lang === "tr" ? "tr_TR" : "en_US",
       alternateLocale: [lang === "tr" ? "en_US" : "tr_TR"],
       type,
-      images: [ogImage],
+      ...(image ? { images: [image] } : {}),
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: [ogImage.url],
+      ...(image ? { images: [image.url] } : {}),
     },
   };
 }
