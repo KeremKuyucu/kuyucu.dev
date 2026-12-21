@@ -17,6 +17,7 @@ import {
     Lock,
     LogOut,
     Mail,
+    Megaphone,
     Menu,
     Moon,
     Palette,
@@ -146,6 +147,11 @@ const MonitorManager = dynamic<AdminModuleProps>(
     { loading: () => <ModuleLoadingSkeleton />, ssr: false }
 );
 
+const BseuAnnouncementsManager = dynamic<AdminModuleProps>(
+    () => import("@/app/components/admin/BseuAnnouncementsManager"),
+    { loading: () => <ModuleLoadingSkeleton />, ssr: false }
+);
+
 // --- Admin Modules Configuration ---
 interface AdminModule {
     id: string;
@@ -208,6 +214,12 @@ const MODULES: AdminModule[] = [
         label: "Monitör",
         icon: Server,
         component: MonitorManager,
+    },
+    {
+        id: "bseu-announcements",
+        label: "BŞEÜ Duyuru",
+        icon: Megaphone,
+        component: BseuAnnouncementsManager,
     },
 ];
 
