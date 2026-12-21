@@ -30,6 +30,8 @@ interface ExtractedExpense {
     amount: number;
     category: string;
     installment: string | null;
+    merchant_name?: string | null;
+    merchant_domain?: string | null;
 }
 
 interface ExtractResult {
@@ -48,6 +50,8 @@ interface ClassifiedExpense {
     sourceId: number;
     category: string;
     installment: string | null;
+    merchant_name?: string | null;
+    merchant_domain?: string | null;
 }
 
 // ---------- Gemini Instructions ----------
@@ -81,6 +85,10 @@ KURALLAR:
 - Her harcamayı aşağıdaki kategorilerden tam olarak biriyle sınıflandır:
 
 ${CATEGORIES.join(", ")}
+
+- Her harcama nesnesi için mümkünse şu iki opsiyonel alanı da ekle:
+  - "merchant_name": İşlemin temizlenmiş ana marka/mağaza adı (POS, IYZICO, şehir, şube, A.Ş./Ltd. ekleri olmadan; örn. "Migros", "Starbucks", "Trendyol"). Genel bir harcamaysa null bırak.
+  - "merchant_domain": Emin olduğun resmi web domain'i ("https://" olmadan; örn. "migros.com.tr", "trendyol.com", "spotify.com"). Emin değilsen veya yerel bir esnafsa null bırak, asla tahmin uydurma.
 
 ÇOK ÖNEMLİ:
 Kaynak birden fazla ay içeriyorsa sadece belirli bir ayın işlemlerini seçme.
@@ -117,6 +125,10 @@ KURALLAR:
 
 ${CATEGORIES.join(", ")}
 
+- Her harcama nesnesi için mümkünse şu iki opsiyonel alanı da ekle:
+  - "merchant_name": İşlemin temizlenmiş ana marka/mağaza adı (POS, IYZICO, şehir, şube, A.Ş./Ltd. ekleri olmadan; örn. "Migros", "Starbucks", "Trendyol"). Genel bir harcamaysa null bırak.
+  - "merchant_domain": Emin olduğun resmi web domain'i ("https://" olmadan; örn. "migros.com.tr", "trendyol.com", "spotify.com"). Emin değilsen veya yerel bir esnafsa null bırak, asla tahmin uydurma.
+
 ÇOK ÖNEMLİ:
 Kaynak birden fazla ay içeriyorsa sadece belirli bir ayın işlemlerini seçme.
 Metnin BAŞINDAN SONUNA kadar bütün işlemleri değerlendir.
@@ -145,6 +157,9 @@ KURALLAR:
 - Taksit bilgisi açıklamada açıkça bulunuyorsa "2/6", "3/12" gibi formatta yaz.
 - Taksit bilgisi yoksa null döndür.
 - Emin değilsen kategori olarak "Diğer" kullan.
+- Her işlem için mümkünse şu iki opsiyonel alanı da ekle:
+  - "merchant_name": İşlemin temizlenmiş ana marka/mağaza adı (POS, IYZICO, şehir, şube, A.Ş./Ltd. ekleri olmadan; örn. "Migros", "Starbucks", "Trendyol"). Genel bir harcamaysa null bırak.
+  - "merchant_domain": Emin olduğun resmi web domain'i ("https://" olmadan; örn. "migros.com.tr", "trendyol.com", "spotify.com"). Emin değilsen veya yerel bir esnafsa null bırak, asla tahmin uydurma.
 `;
 
 // ---------- Helpers ----------
@@ -936,6 +951,18 @@ const EXTRACT_RESULT_SCHEMA = {
                         type: Type.STRING,
                         nullable: true,
                     },
+                    merchant_name: {
+                        type: Type.STRING,
+                        nullable: true,
+                        description:
+                            "Temizlenmiş ana marka/mağaza adı (ör. Migros, Trendyol) veya genel harcamaysa null.",
+                    },
+                    merchant_domain: {
+                        type: Type.STRING,
+                        nullable: true,
+                        description:
+                            "Resmi web domain'i (ör. migros.com.tr). Emin değilsen null.",
+                    },
                 },
                 required: ["date", "description", "amount", "category"],
             },
@@ -1099,6 +1126,14 @@ ${JSON.stringify(
                                     enum: CATEGORIES,
                                 },
                                 installment: {
+                                    type: Type.STRING,
+                                    nullable: true,
+                                },
+                                merchant_name: {
+                                    type: Type.STRING,
+                                    nullable: true,
+                                },
+                                merchant_domain: {
                                     type: Type.STRING,
                                     nullable: true,
                                 },
@@ -1531,6 +1566,10 @@ export async function POST(
                             amount: expense.amount,
                             category,
                             installment,
+                            merchant_name:
+                                classification?.merchant_name?.trim() || null,
+                            merchant_domain:
+                                classification?.merchant_domain?.trim() || null,
                         };
                     }
                 );

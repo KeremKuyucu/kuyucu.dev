@@ -20,6 +20,8 @@ export interface ExtractedExpense {
     amount: number;
     category: string;
     installment: string | null;
+    merchant_name?: string | null;
+    merchant_domain?: string | null;
 }
 
 export interface ExtractResult {
