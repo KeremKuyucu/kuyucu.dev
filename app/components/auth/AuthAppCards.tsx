@@ -27,7 +27,7 @@ export const apps: AuthApp[] = [
     description:
       "A score tracking app for the classic Turkish tile game Okey — keep tallies, track rounds, and settle scores.",
     icon: "🎲",
-    packageId: "com.keremkuyucu.okeydefteri",
+    packageId: "com.keremkuyucu.okey_defteri",
     webUrl: "https://okey.kuyucu.dev/",
   },
 ];

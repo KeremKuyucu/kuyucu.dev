@@ -29,6 +29,8 @@ export interface PrivacyContent {
       passwordNotice: string;
       telemetryNotice: string;
       telemetryItems: { label: string; text: string }[];
+      featureNotice: string;
+      featureItems: { label: string; text: string }[];
     };
     section2: {
       title: string;
@@ -150,6 +152,10 @@ export interface TosContent {
       title: string;
       paragraphs: string[];
     };
+    purchases: {
+      title: string;
+      paragraphs: string[];
+    };
     section9: {
       title: string;
       textBeforeLink: string;
@@ -221,9 +227,9 @@ export const authContent: AuthContentData = {
           "Kerem Kuyucu ortak kimlik doğrulama hizmetini kullanan tüm uygulamalar için gizlilik politikası.",
       },
       title: "Gizlilik Politikası",
-      lastUpdated: "Son Güncelleme: 17 Ekim 2026",
+      lastUpdated: "Son Güncelleme: 23 Aralık 2026",
       intro: [
-        "Bu Gizlilik Politikası, Kerem Kuyucu'nun (\"biz\", \"bizim\") tüm uygulamalarında kullanılan ortak kimlik doğrulama hizmeti aracılığıyla giriş yaptığınızda kişisel bilgilerinizin nasıl toplandığını, kullanıldığını ve korunduğunu açıklamaktadır.",
+        "Bu Gizlilik Politikası, Kerem Kuyucu'nun (\"biz\", \"bizim\") tüm uygulamalarını ve web sitelerini kullandığınızda ve ortak kimlik doğrulama hizmetimiz aracılığıyla giriş yaptığınızda kişisel bilgilerinizin nasıl toplandığını, kullanıldığını ve korunduğunu açıklamaktadır.",
         "Bu Gizlilik Politikası, 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) ve Genel Veri Koruma Tüzüğü (GDPR) kapsamında veri sorumlusu olarak aydınlatma yükümlülüğümüzün yerine getirilmesi amacıyla hazırlanmıştır.",
       ],
       sections: {
@@ -262,6 +268,34 @@ export const authContent: AuthContentData = {
               text: "Web ortamında standart tarayıcı ve işletim sistemi bilgisi; Android ve Windows uygulamalarında ise uygulamanın çalışma ortamına ait istemci bilgisi (ör. Dart/HTTP istemci başlığı).",
             },
           ],
+          featureNotice:
+            "Kullandığınız uygulamaya ve özelliklere göre aşağıdaki veriler de işlenebilir:",
+          featureItems: [
+            {
+              label: "Yaklaşık konum:",
+              text: "IP adresinizden türetilen ülke, bölge ve şehir. GPS veya kesin konum bilgisi alınmaz.",
+            },
+            {
+              label: "Kullanım ve hata bilgileri:",
+              text: "Uygulama sürümü, platform, uygulama açılışı gibi olaylar ve bir hata oluştuğunda hata mesajı ile teknik ayrıntıları. Okey Defteri'nde bu gönderimi ayarlardaki \"Kullanıcı Verisi Gönder\" seçeneğinden kapatabilirsiniz.",
+            },
+            {
+              label: "Bulut kaydı:",
+              text: "Okey Defteri'nde giriş yaptığınızda oyun kayıtlarınız, girdiğiniz oyuncu adları ve puanlar dahil olmak üzere hesabınızla eşitlenir.",
+            },
+            {
+              label: "Kamera (Okey Defteri, Android):",
+              text: "Kamera yalnızca siz taş tarama ekranını açtığınızda, taşların üzerindeki sayıları okumak için kullanılır. Görüntüler Google ML Kit ile cihazınızda işlenir; fotoğraf veya video kaydedilmez ve bize gönderilmez. ML Kit, Google'a görüntü içermeyen teknik performans ve kullanım verileri iletebilir.",
+            },
+            {
+              label: "Reklam verileri (Android):",
+              text: "Reklam gösterilen Android uygulamalarımızda (GeoGame ve Okey Defteri) Google AdMob; reklam kimliği, IP adresi, cihaz bilgileri ve reklam etkileşimleri gibi verileri toplayabilir.",
+            },
+            {
+              label: "Satın alma bilgileri (Okey Defteri, Android):",
+              text: "Pro satın alımında ödeme Google Play tarafından alınır. Kart veya banka bilgilerinizi görmeyiz; uygulama yalnızca satın alımın durumunu alır.",
+            },
+          ],
         },
         section2: {
           title: "2. Bilgilerinizi Nasıl Kullanırız",
@@ -279,6 +313,18 @@ export const authContent: AuthContentData = {
               legalBasis: "Hukuki dayanak: Meşru Menfaat – GDPR Madde 6(1)(f) / KVKK Madde 5(2)(f)",
             },
             {
+              text: "Kişiselleştirilmiş veya kişiselleştirilmemiş reklam göstermek, reklamları ölçmek ve reklam izleyerek kazanılan hakları vermek için.",
+              legalBasis: "Hukuki dayanak: Gereken durumlarda Açık Rıza – GDPR Madde 6(1)(a) / KVKK Madde 5(1); diğer durumlarda Meşru Menfaat – GDPR Madde 6(1)(f) / KVKK Madde 5(2)(f)",
+            },
+            {
+              text: "Satın aldığınız özellikleri etkinleştirmek ve geri yüklemek, oyun kayıtlarınızı cihazlarınız arasında eşitlemek için.",
+              legalBasis: "Hukuki dayanak: Sözleşmenin İfası – GDPR Madde 6(1)(b) / KVKK Madde 5(2)(c)",
+            },
+            {
+              text: "Uygulamalarımızın nasıl kullanıldığını anlamak ve hataları gidermek için.",
+              legalBasis: "Hukuki dayanak: Meşru Menfaat – GDPR Madde 6(1)(f) / KVKK Madde 5(2)(f)",
+            },
+            {
               text: "Geçerli yasal yükümlülüklere uymak için.",
               legalBasis: "Hukuki dayanak: Hukuki Yükümlülük – GDPR Madde 6(1)(c) / KVKK Madde 5(2)(ç)",
             },
@@ -287,16 +333,18 @@ export const authContent: AuthContentData = {
         section3: {
           title: "3. Veri Depolama, Güvenlik ve Yurt Dışına Aktarım",
           paragraphs: [
-            "Tüm veriler, Supabase veritabanı altyapısının Avrupa Birliği sınırları içerisindeki (AWS İrlanda) güvenli veri merkezlerinde barındırılmaktadır.",
+            "Hesap, bulut kaydı ve telemetri verileri, Supabase veritabanı altyapısının Avrupa Birliği sınırları içerisindeki (AWS İrlanda) güvenli veri merkezlerinde barındırılmaktadır.",
             "Türkiye'de ikamet eden kullanıcılar için: Kimlik ve telemetri verileriniz, sistemin işletilmesi ve barındırılması amacıyla 6698 sayılı KVKK kapsamında yurt dışındaki (AB bölgesi) güvenli sunuculara aktarılmaktadır.",
             "Veritabanı güvenliği için Satır Düzeyi Güvenlik (Row Level Security – RLS) politikaları uygulanmakta olup, aktarım halindeki tüm veriler HTTPS/TLS şifrelemesi ile korunmaktadır.",
             "Hesabınız aktif olduğu sürece veriler saklanır; hesap silindiğinde Supabase üzerinden 30 gün içinde kalıcı olarak kaldırılır. Güvenlik ve sistem logları en fazla 90 gün tutulur.",
+            "Google (reklamlar, ödemeler, giriş) ve Vercel (barındırma) kendi altyapılarını kullanır; bu nedenle bu hizmetlere ilişkin veriler Türkiye ve Avrupa Birliği dışındaki ülkelerde de işlenebilir.",
+            "Giriş yapmadan kullandığınızda oyun kayıtlarınız ve ayarlarınız yalnızca cihazınızda tutulur. Pro durumu ve kalan tarama hakkı da cihazda saklanır. Bu veriler, uygulama verilerini temizlediğinizde veya uygulamayı kaldırdığınızda cihazdan silinir.",
           ],
         },
         section4: {
           title: "4. Üçüncü Taraf Hizmet Sağlayıcılar",
           intro:
-            "Kimlik doğrulama sistemimizi işletmek için aşağıdaki üçüncü taraf hizmetleri kullanmaktayız. Bu sağlayıcılar, kişisel bilgilerinize yalnızca adımıza görevleri yerine getirmek için erişebilir ve başka amaçlarla ifşa etmeme yükümlülüğü altındadır.",
+            "Uygulamalarımızı ve web sitelerimizi işletmek için aşağıdaki üçüncü taraf hizmetleri kullanmaktayız. Veri işleyen olarak belirtilen sağlayıcılar verileri yalnızca adımıza işler; bağımsız olarak belirtilenler verileri kendi gizlilik politikalarına göre işler.",
           providers: [
             {
               name: "Supabase",
@@ -316,6 +364,30 @@ export const authContent: AuthContentData = {
                 suffix: " da kabul etmiş olursunuz.",
               },
             },
+            {
+              name: "Google AdMob",
+              url: "https://policies.google.com/privacy",
+              description: "Android uygulamalarımızda reklam gösterimi. Reklam kimliğinizi Android ayarlarından sıfırlayabilir veya silebilirsiniz; rıza gereken bölgelerde tercihinizi uygulama ayarlarından değiştirebilirsiniz.",
+              role: "Rolü: Bağımsız Veri Sorumlusu",
+              extraNotice: {
+                text: "Google'ın verileri nasıl kullandığını ",
+                linkText: "buradan",
+                url: "https://policies.google.com/technologies/partner-sites",
+                suffix: " öğrenebilirsiniz.",
+              },
+            },
+            {
+              name: "Google Play",
+              url: "https://policies.google.com/privacy",
+              description: "Uygulama dağıtımı ve uygulama içi satın alma ödemeleri.",
+              role: "Rolü: Bağımsız Veri Sorumlusu",
+            },
+            {
+              name: "Vercel",
+              url: "https://vercel.com/legal/privacy-policy",
+              description: "Web sitesi ve API barındırma, web sitesi ziyaret istatistikleri.",
+              role: "Rolü: Veri İşleyen / Data Processor",
+            },
           ],
         },
         section5: {
@@ -323,7 +395,8 @@ export const authContent: AuthContentData = {
           intro:
             "Kişisel bilgilerinizi üçüncü taraflara satmıyor, takas etmiyor veya kiralamıyoruz. Verileriniz yalnızca aşağıdaki sınırlı durumlarda paylaşılabilir:",
           items: [
-            "Yalnızca kimlik doğrulama hizmetini işletmek amacıyla yukarıda listelenen hizmet sağlayıcılarla.",
+            "Hizmetlerimizi işletmek amacıyla ve yukarıda açıklanan rollerle sınırlı olarak, listelenen hizmet sağlayıcılarla.",
+            "Reklam gösterilmesi ve ölçülmesi amacıyla, yukarıda açıklandığı şekilde Google ile.",
             "Yasa, yönetmelik veya geçerli bir yasal sürecin gerektirmesi durumunda.",
             "Kerem Kuyucu veya kullanıcılarımızın haklarını, mülkünü veya güvenliğini korumak amacıyla.",
           ],
@@ -335,8 +408,8 @@ export const authContent: AuthContentData = {
         section7: {
           title: "7. Çocukların Gizliliği",
           paragraphs: [
-            "Uygulamalarımız PEGI 3 derecelendirmesine sahip olup her yaşa uygun şekilde tasarlanmıştır. Giriş yalnızca Google ile Giriş aracılığıyla yapılmaktadır; bu nedenle hizmete erişmek için geçerli bir Google hesabına sahip olunması gerekmektedir. Küçüklerin hesap uygunluğuna ilişkin Google'ın kendi politikaları geçerlidir.",
-            "Google ile Giriş akışı dışında bilerek hiçbir kişisel bilgi toplamıyoruz.",
+            "Uygulamalarımızın PEGI 3 derecelendirmesi yalnızca içeriğin uygunluğunu gösterir. Okey Defteri 16 yaş ve üzeri kullanıcılara yöneliktir. Google hesabı açabilme yaşı için Google'ın kendi politikaları geçerlidir.",
+            "Çocuklardan bilerek kişisel veri toplamayız. Bir çocuğun bize kişisel veri ilettiğini öğrenirsek bu verileri sileriz.",
           ],
           contact: {
             prefix: "Çocuğunuzun uygulamalarımızı kullanımı hakkında endişeleriniz varsa ",
@@ -383,9 +456,9 @@ export const authContent: AuthContentData = {
           "Privacy policy for all applications using the Kerem Kuyucu shared authentication service.",
       },
       title: "Privacy Policy",
-      lastUpdated: "Last Updated: October 17, 2026",
+      lastUpdated: "Last Updated: December 23, 2026",
       intro: [
-        "This Privacy Policy describes how Kerem Kuyucu (\"we\", \"us\", or \"our\") collects, uses, and protects your personal information when you sign in through our shared authentication service used across all our applications.",
+        "This Privacy Policy describes how Kerem Kuyucu (\"we\", \"us\", or \"our\") collects, uses, and protects your personal information when you use our applications and websites and when you sign in through our shared authentication service.",
         "This Privacy Policy has been prepared to fulfil our disclosure obligations as the data controller under the Turkish Personal Data Protection Law No. 6698 (KVKK) and the General Data Protection Regulation (GDPR).",
       ],
       sections: {
@@ -424,6 +497,34 @@ export const authContent: AuthContentData = {
               text: "Standard browser and operating system details in web environments; runtime client details (e.g., Dart/HTTP client header) in Android and Windows applications.",
             },
           ],
+          featureNotice:
+            "Depending on the app and features you use, the following data may also be processed:",
+          featureItems: [
+            {
+              label: "Approximate location:",
+              text: "Country, region, and city derived from your IP address. We do not collect GPS or precise location.",
+            },
+            {
+              label: "Usage and error information:",
+              text: "App version, platform, events such as opening the app, and, when an error occurs, the error message and its technical details. In Okey Defteri you can turn this off with the \"Send User Data\" option in settings.",
+            },
+            {
+              label: "Cloud save:",
+              text: "When you sign in to Okey Defteri, your game records, including the player names and scores you enter, are synced to your account.",
+            },
+            {
+              label: "Camera (Okey Defteri, Android):",
+              text: "The camera is used only when you open the tile scanning screen, to read the numbers on the tiles. Images are processed on your device with Google ML Kit; no photo or video is saved or sent to us. ML Kit may send Google technical performance and usage data that contains no images.",
+            },
+            {
+              label: "Advertising data (Android):",
+              text: "In our Android apps that show ads (GeoGame and Okey Defteri), Google AdMob may collect data such as the advertising ID, IP address, device information, and ad interactions.",
+            },
+            {
+              label: "Purchase information (Okey Defteri, Android):",
+              text: "Payments for Pro are taken by Google Play. We never see your card or bank details; the app only receives the status of the purchase.",
+            },
+          ],
         },
         section2: {
           title: "2. How We Use Your Information",
@@ -441,6 +542,18 @@ export const authContent: AuthContentData = {
               legalBasis: "Legal basis: Legitimate Interests – GDPR Art. 6(1)(f) / KVKK Art. 5(2)(f)",
             },
             {
+              text: "To show personalized or non-personalized ads, measure them, and grant rewards earned by watching ads.",
+              legalBasis: "Legal basis: Consent where required – GDPR Art. 6(1)(a) / KVKK Art. 5(1); otherwise Legitimate Interests – GDPR Art. 6(1)(f) / KVKK Art. 5(2)(f)",
+            },
+            {
+              text: "To activate and restore features you have purchased, and to sync your game records across your devices.",
+              legalBasis: "Legal basis: Contractual Necessity – GDPR Art. 6(1)(b) / KVKK Art. 5(2)(c)",
+            },
+            {
+              text: "To understand how our applications are used and to fix errors.",
+              legalBasis: "Legal basis: Legitimate Interests – GDPR Art. 6(1)(f) / KVKK Art. 5(2)(f)",
+            },
+            {
               text: "To comply with applicable legal obligations.",
               legalBasis: "Legal basis: Legal Obligation – GDPR Art. 6(1)(c) / KVKK Art. 5(2)(ç)",
             },
@@ -449,16 +562,18 @@ export const authContent: AuthContentData = {
         section3: {
           title: "3. Data Storage, Security and International Data Transfers",
           paragraphs: [
-            "All data is hosted on Supabase infrastructure within secure data centres located in the European Union (AWS Ireland).",
+            "Account, cloud save, and telemetry data is hosted on Supabase infrastructure within secure data centres located in the European Union (AWS Ireland).",
             "For users residing in Turkey: identity and telemetry data is transferred to secure servers outside Turkey (EU region) for the purpose of operating and hosting the service, in accordance with the Turkish Personal Data Protection Law No. 6698 (KVKK).",
             "Row Level Security (RLS) policies are enforced at the database level, and all data in transit is protected with HTTPS/TLS encryption.",
             "Your data is retained for as long as your account remains active. Upon account deletion, data is permanently removed from Supabase within 30 days. Security and system logs are retained for a maximum of 90 days.",
+            "Google (ads, payments, sign-in) and Vercel (hosting) use their own infrastructure, so data related to those services may also be processed in countries outside Turkey and the European Union.",
+            "If you use an app without signing in, your game records and settings are kept only on your device. Pro status and remaining scan credits are also stored on the device. This data is removed from the device when you clear the app's data or uninstall the app.",
           ],
         },
         section4: {
           title: "4. Third-Party Service Providers",
           intro:
-            "We use the following third-party services to operate our authentication system. These providers may have access to your personal information only to perform tasks on our behalf and are obligated not to disclose or use it for any other purpose.",
+            "We use the following third-party services to operate our applications and websites. Providers listed as data processors process data only on our behalf; those listed as independent process data under their own privacy policies.",
           providers: [
             {
               name: "Supabase",
@@ -478,6 +593,30 @@ export const authContent: AuthContentData = {
                 suffix: ".",
               },
             },
+            {
+              name: "Google AdMob",
+              url: "https://policies.google.com/privacy",
+              description: "Displays ads in our Android apps. You can reset or delete your advertising ID in Android settings; where consent is required, you can change your choice in the app's settings.",
+              role: "Role: Independent Data Controller",
+              extraNotice: {
+                text: "Learn how Google uses data ",
+                linkText: "here",
+                url: "https://policies.google.com/technologies/partner-sites",
+                suffix: ".",
+              },
+            },
+            {
+              name: "Google Play",
+              url: "https://policies.google.com/privacy",
+              description: "App distribution and payments for in-app purchases.",
+              role: "Role: Independent Data Controller",
+            },
+            {
+              name: "Vercel",
+              url: "https://vercel.com/legal/privacy-policy",
+              description: "Website and API hosting, and website visit statistics.",
+              role: "Role: Data Processor",
+            },
           ],
         },
         section5: {
@@ -485,7 +624,8 @@ export const authContent: AuthContentData = {
           intro:
             "We do not sell, trade, or rent your personal information to third parties. Your data may only be shared in the following limited circumstances:",
           items: [
-            "With service providers listed above, solely to operate the authentication service.",
+            "With the service providers listed above, to operate our services and within the roles described there.",
+            "With Google, to show and measure ads as described above.",
             "If required by law, regulation, or a valid legal process.",
             "To protect the rights, property, or safety of Kerem Kuyucu or our users.",
           ],
@@ -497,8 +637,8 @@ export const authContent: AuthContentData = {
         section7: {
           title: "7. Children's Privacy",
           paragraphs: [
-            "Our applications are rated PEGI 3 and are designed to be suitable for all ages. Sign-in is handled exclusively through Google Sign-In, which means users must have a valid Google account to access the service. Google's own policies apply regarding account eligibility for minors.",
-            "We do not knowingly collect any personal information beyond what is provided through the Google Sign-In flow.",
+            "The PEGI 3 rating of our applications only indicates that their content is suitable. Okey Defteri is intended for users aged 16 and over. Google's own policies apply regarding the age required to hold a Google account.",
+            "We do not knowingly collect personal data from children. If we learn that a child has provided us with personal data, we will delete it.",
           ],
           contact: {
             prefix: "If you are a parent or guardian and have concerns about your child's use of our applications, please contact us at ",
@@ -545,9 +685,9 @@ export const authContent: AuthContentData = {
           "Datenschutzerklärung für alle Anwendungen, die den gemeinsamen Authentifizierungsdienst von Kerem Kuyucu nutzen.",
       },
       title: "Datenschutzerklärung",
-      lastUpdated: "Zuletzt aktualisiert: 17. Oktober 2026",
+      lastUpdated: "Zuletzt aktualisiert: 23. Dezember 2026",
       intro: [
-        "Diese Datenschutzerklärung erläutert, wie Kerem Kuyucu (\"wir\", \"uns\" oder \"unser\") Ihre personenbezogenen Daten erfasst, verwendet und schützt, wenn Sie sich über unseren gemeinsamen Authentifizierungsdienst anmelden, der in allen unseren Anwendungen genutzt wird.",
+        "Diese Datenschutzerklärung erläutert, wie Kerem Kuyucu (\"wir\", \"uns\" oder \"unser\") Ihre personenbezogenen Daten erfasst, verwendet und schützt, wenn Sie unsere Anwendungen und Websites nutzen und sich über unseren gemeinsamen Authentifizierungsdienst anmelden.",
         "Diese Datenschutzerklärung wurde erstellt, um unseren Informationspflichten als Verantwortlicher gemäß dem türkischen Datenschutzgesetz Nr. 6698 (KVKK) und der Datenschutz-Grundverordnung (DSGVO) nachzukommen.",
       ],
       sections: {
@@ -586,6 +726,34 @@ export const authContent: AuthContentData = {
               text: "Standardmäßige Browser- und Betriebssystemdetails in Webumgebungen; Laufzeit-Clientdetails (z. B. Dart/HTTP-Client-Header) in Android- und Windows-Anwendungen.",
             },
           ],
+          featureNotice:
+            "Je nach genutzter App und Funktion können außerdem folgende Daten verarbeitet werden:",
+          featureItems: [
+            {
+              label: "Ungefährer Standort:",
+              text: "Aus Ihrer IP-Adresse abgeleitetes Land, Region und Stadt. GPS- oder genaue Standortdaten erfassen wir nicht.",
+            },
+            {
+              label: "Nutzungs- und Fehlerinformationen:",
+              text: "App-Version, Plattform, Ereignisse wie das Öffnen der App und im Fehlerfall die Fehlermeldung mit technischen Details. In Okey Defteri können Sie dies in den Einstellungen über die Option \"Send User Data\" deaktivieren.",
+            },
+            {
+              label: "Cloud-Speicherung:",
+              text: "Wenn Sie sich in Okey Defteri anmelden, werden Ihre Spieldaten einschließlich der von Ihnen eingegebenen Spielernamen und Punktestände mit Ihrem Konto synchronisiert.",
+            },
+            {
+              label: "Kamera (Okey Defteri, Android):",
+              text: "Die Kamera wird nur verwendet, wenn Sie den Bildschirm zum Scannen der Spielsteine öffnen, um die Zahlen auf den Steinen zu lesen. Die Bilder werden mit Google ML Kit auf Ihrem Gerät verarbeitet; Fotos oder Videos werden weder gespeichert noch an uns gesendet. ML Kit kann technische Leistungs- und Nutzungsdaten ohne Bildinhalte an Google übermitteln.",
+            },
+            {
+              label: "Werbedaten (Android):",
+              text: "In unseren Android-Apps mit Werbung (GeoGame und Okey Defteri) kann Google AdMob Daten wie Werbe-ID, IP-Adresse, Geräteinformationen und Interaktionen mit Anzeigen erfassen.",
+            },
+            {
+              label: "Kaufinformationen (Okey Defteri, Android):",
+              text: "Zahlungen für Pro werden von Google Play abgewickelt. Ihre Karten- oder Bankdaten sehen wir nie; die App erhält nur den Status des Kaufs.",
+            },
+          ],
         },
         section2: {
           title: "2. Wie wir Ihre Daten verwenden",
@@ -603,6 +771,18 @@ export const authContent: AuthContentData = {
               legalBasis: "Rechtsgrundlage: Berechtigte Interessen – DSGVO Art. 6(1)(f) / KVKK Art. 5(2)(f)",
             },
             {
+              text: "Um personalisierte oder nicht personalisierte Werbung anzuzeigen und zu messen sowie durch das Ansehen von Werbung verdiente Prämien zu gewähren.",
+              legalBasis: "Rechtsgrundlage: Einwilligung, soweit erforderlich – DSGVO Art. 6(1)(a) / KVKK Art. 5(1); andernfalls Berechtigte Interessen – DSGVO Art. 6(1)(f) / KVKK Art. 5(2)(f)",
+            },
+            {
+              text: "Um gekaufte Funktionen zu aktivieren und wiederherzustellen und Ihre Spieldaten zwischen Ihren Geräten zu synchronisieren.",
+              legalBasis: "Rechtsgrundlage: Vertragserfüllung – DSGVO Art. 6(1)(b) / KVKK Art. 5(2)(c)",
+            },
+            {
+              text: "Um zu verstehen, wie unsere Anwendungen genutzt werden, und um Fehler zu beheben.",
+              legalBasis: "Rechtsgrundlage: Berechtigte Interessen – DSGVO Art. 6(1)(f) / KVKK Art. 5(2)(f)",
+            },
+            {
               text: "Zur Erfüllung geltender rechtlicher Verpflichtungen.",
               legalBasis: "Rechtsgrundlage: Rechtliche Verpflichtung – DSGVO Art. 6(1)(c) / KVKK Art. 5(2)(ç)",
             },
@@ -611,16 +791,18 @@ export const authContent: AuthContentData = {
         section3: {
           title: "3. Datenspeicherung, Sicherheit und internationale Datenübermittlung",
           paragraphs: [
-            "Alle Daten werden auf der Supabase-Infrastruktur in sicheren Rechenzentren innerhalb der Europäischen Union (AWS Irland) gehostet.",
+            "Konto-, Cloud-Speicher- und Telemetriedaten werden auf der Supabase-Infrastruktur in sicheren Rechenzentren innerhalb der Europäischen Union (AWS Irland) gehostet.",
             "Für Nutzer mit Wohnsitz in der Türkei: Identitäts- und Telemetriedaten werden gemäß dem türkischen Datenschutzgesetz Nr. 6698 (KVKK) zum Betrieb und Hosting des Dienstes auf sichere Server außerhalb der Türkei (EU-Region) übertragen.",
             "Auf Datenbankebene werden Row-Level-Security-Richtlinien (RLS) durchgesetzt, und alle Daten bei der Übertragung sind durch HTTPS/TLS-Verschlüsselung geschützt.",
             "Ihre Daten werden so lange aufbewahrt, wie Ihr Konto aktiv bleibt. Nach der Kontolöschung werden die Daten innerhalb von 30 Tagen dauerhaft aus Supabase entfernt. Sicherheits- und Systemprotokolle werden maximal 90 Tage aufbewahrt.",
+            "Google (Werbung, Zahlungen, Anmeldung) und Vercel (Hosting) nutzen ihre eigene Infrastruktur. Daten zu diesen Diensten können daher auch in Ländern außerhalb der Türkei und der Europäischen Union verarbeitet werden.",
+            "Wenn Sie eine App ohne Anmeldung nutzen, werden Ihre Spieldaten und Einstellungen nur auf Ihrem Gerät gespeichert. Auch der Pro-Status und das verbleibende Scan-Guthaben liegen auf dem Gerät. Diese Daten werden vom Gerät entfernt, wenn Sie die App-Daten löschen oder die App deinstallieren.",
           ],
         },
         section4: {
           title: "4. Drittanbieter-Dienstleister",
           intro:
-            "Wir nutzen die folgenden Drittanbieterdienste zum Betrieb unseres Authentifizierungssystems. Diese Anbieter haben nur Zugriff auf Ihre personenbezogenen Daten, um Aufgaben in unserem Auftrag auszuführen, und sind verpflichtet, diese nicht weiterzugeben oder zu anderen Zwecken zu verwenden.",
+            "Wir nutzen die folgenden Drittanbieterdienste zum Betrieb unserer Anwendungen und Websites. Als Auftragsverarbeiter genannte Anbieter verarbeiten Daten nur in unserem Auftrag; als eigenständig genannte Anbieter verarbeiten Daten nach ihren eigenen Datenschutzrichtlinien.",
           providers: [
             {
               name: "Supabase",
@@ -640,6 +822,30 @@ export const authContent: AuthContentData = {
                 suffix: " zu.",
               },
             },
+            {
+              name: "Google AdMob",
+              url: "https://policies.google.com/privacy",
+              description: "Anzeige von Werbung in unseren Android-Apps. Ihre Werbe-ID können Sie in den Android-Einstellungen zurücksetzen oder löschen; wo eine Einwilligung erforderlich ist, können Sie Ihre Auswahl in den App-Einstellungen ändern.",
+              role: "Rolle: Eigenständiger Verantwortlicher",
+              extraNotice: {
+                text: "Wie Google Daten verwendet, erfahren Sie ",
+                linkText: "hier",
+                url: "https://policies.google.com/technologies/partner-sites",
+                suffix: ".",
+              },
+            },
+            {
+              name: "Google Play",
+              url: "https://policies.google.com/privacy",
+              description: "App-Vertrieb und Zahlungen für In-App-Käufe.",
+              role: "Rolle: Eigenständiger Verantwortlicher",
+            },
+            {
+              name: "Vercel",
+              url: "https://vercel.com/legal/privacy-policy",
+              description: "Hosting von Website und API sowie Besuchsstatistiken der Website.",
+              role: "Rolle: Auftragsverarbeiter / Data Processor",
+            },
           ],
         },
         section5: {
@@ -647,7 +853,8 @@ export const authContent: AuthContentData = {
           intro:
             "Wir verkaufen, tauschen oder vermieten Ihre personenbezogenen Daten nicht an Dritte. Ihre Daten dürfen nur unter folgenden begrenzten Umständen weitergegeben werden:",
           items: [
-            "Ausschließlich mit den oben aufgeführten Dienstleistern zum Betrieb des Authentifizierungsdienstes.",
+            "Mit den oben aufgeführten Dienstleistern zum Betrieb unserer Dienste und im Rahmen der dort beschriebenen Rollen.",
+            "Mit Google zur Anzeige und Messung von Werbung, wie oben beschrieben.",
             "Sofern gesetzlich, behördlich oder im Rahmen eines gerichtlichen Verfahrens vorgeschrieben.",
             "Zum Schutz der Rechte, des Eigentums oder der Sicherheit von Kerem Kuyucu oder unseren Nutzern.",
           ],
@@ -659,8 +866,8 @@ export const authContent: AuthContentData = {
         section7: {
           title: "7. Datenschutz für Kinder",
           paragraphs: [
-            "Unsere Anwendungen sind mit PEGI 3 eingestuft und für alle Altersgruppen geeignet. Die Anmeldung erfolgt ausschließlich über Google Sign-In, sodass Nutzer über ein gültiges Google-Konto verfügen müssen. Hinsichtlich der Kontoberechtigung von Minderjährigen gelten die Richtlinien von Google.",
-            "Wir erfassen wissentlich keine personenbezogenen Daten über die im Rahmen der Google-Anmeldung bereitgestellten Daten hinaus.",
+            "Die PEGI-3-Einstufung unserer Anwendungen besagt nur, dass deren Inhalte geeignet sind. Okey Defteri richtet sich an Nutzer ab 16 Jahren. Für das Mindestalter eines Google-Kontos gelten die Richtlinien von Google.",
+            "Wir erfassen wissentlich keine personenbezogenen Daten von Kindern. Erfahren wir, dass ein Kind uns personenbezogene Daten übermittelt hat, löschen wir diese.",
           ],
           contact: {
             prefix: "Wenn Sie als Elternteil oder Erziehungsberechtigter Bedenken hinsichtlich der Nutzung durch Ihr Kind haben, kontaktieren Sie uns bitte unter ",
@@ -707,9 +914,9 @@ export const authContent: AuthContentData = {
           "Política de privacidad para todas las aplicaciones que utilizan el servicio de autenticación compartida de Kerem Kuyucu.",
       },
       title: "Política de privacidad",
-      lastUpdated: "Última actualización: 17 de octubre de 2026",
+      lastUpdated: "Última actualización: 23 de diciembre de 2026",
       intro: [
-        "Esta Política de privacidad describe cómo Kerem Kuyucu (\"nosotros\", \"nos\" o \"nuestro\") recopila, utiliza y protege su información personal cuando inicia sesión a través de nuestro servicio compartido de autenticación utilizado en todas nuestras aplicaciones.",
+        "Esta Política de privacidad describe cómo Kerem Kuyucu (\"nosotros\", \"nos\" o \"nuestro\") recopila, utiliza y protege su información personal cuando utiliza nuestras aplicaciones y sitios web y cuando inicia sesión a través de nuestro servicio compartido de autenticación.",
         "Esta Política de privacidad se ha elaborado para cumplir con nuestras obligaciones de información como responsable del tratamiento en virtud de la Ley de Protección de Datos Personales de Turquía N.º 6698 (KVKK) y el Reglamento General de Protección de Datos (RGPD).",
       ],
       sections: {
@@ -748,6 +955,34 @@ export const authContent: AuthContentData = {
               text: "Detalles estándar del navegador y del sistema operativo en entornos web; detalles del cliente en tiempo de ejecución (p. ej., encabezado de cliente Dart/HTTP) en aplicaciones de Android y Windows.",
             },
           ],
+          featureNotice:
+            "Según la aplicación y las funciones que utilice, también pueden tratarse los siguientes datos:",
+          featureItems: [
+            {
+              label: "Ubicación aproximada:",
+              text: "País, región y ciudad obtenidos a partir de su dirección IP. No recopilamos datos de GPS ni la ubicación precisa.",
+            },
+            {
+              label: "Información de uso y errores:",
+              text: "Versión de la aplicación, plataforma, eventos como la apertura de la aplicación y, si se produce un error, el mensaje de error y sus detalles técnicos. En Okey Defteri puede desactivarlo con la opción \"Send User Data\" de los ajustes.",
+            },
+            {
+              label: "Guardado en la nube:",
+              text: "Cuando inicia sesión en Okey Defteri, sus partidas, incluidos los nombres de jugadores y las puntuaciones que introduzca, se sincronizan con su cuenta.",
+            },
+            {
+              label: "Cámara (Okey Defteri, Android):",
+              text: "La cámara se utiliza solo cuando abre la pantalla de escaneo de fichas, para leer los números de las fichas. Las imágenes se procesan en su dispositivo con Google ML Kit; no se guarda ni se nos envía ninguna foto ni vídeo. ML Kit puede enviar a Google datos técnicos de rendimiento y uso que no contienen imágenes.",
+            },
+            {
+              label: "Datos publicitarios (Android):",
+              text: "En nuestras aplicaciones de Android con anuncios (GeoGame y Okey Defteri), Google AdMob puede recopilar datos como el ID de publicidad, la dirección IP, información del dispositivo e interacciones con los anuncios.",
+            },
+            {
+              label: "Información de compra (Okey Defteri, Android):",
+              text: "Google Play cobra los pagos de Pro. Nunca vemos los datos de su tarjeta o banco; la aplicación solo recibe el estado de la compra.",
+            },
+          ],
         },
         section2: {
           title: "2. Cómo utilizamos su información",
@@ -765,6 +1000,18 @@ export const authContent: AuthContentData = {
               legalBasis: "Base legal: Interés legítimo – RGPD Art. 6(1)(f) / KVKK Art. 5(2)(f)",
             },
             {
+              text: "Para mostrar anuncios personalizados o no personalizados, medirlos y otorgar las recompensas obtenidas por ver anuncios.",
+              legalBasis: "Base legal: Consentimiento cuando sea necesario – RGPD Art. 6(1)(a) / KVKK Art. 5(1); en los demás casos, Interés legítimo – RGPD Art. 6(1)(f) / KVKK Art. 5(2)(f)",
+            },
+            {
+              text: "Para activar y restaurar las funciones que haya comprado y sincronizar sus partidas entre sus dispositivos.",
+              legalBasis: "Base legal: Ejecución contractual – RGPD Art. 6(1)(b) / KVKK Art. 5(2)(c)",
+            },
+            {
+              text: "Para entender cómo se utilizan nuestras aplicaciones y corregir errores.",
+              legalBasis: "Base legal: Interés legítimo – RGPD Art. 6(1)(f) / KVKK Art. 5(2)(f)",
+            },
+            {
               text: "Para cumplir con las obligaciones legales aplicables.",
               legalBasis: "Base legal: Obligación legal – RGPD Art. 6(1)(c) / KVKK Art. 5(2)(ç)",
             },
@@ -773,16 +1020,18 @@ export const authContent: AuthContentData = {
         section3: {
           title: "3. Almacenamiento de datos, seguridad y transferencias internacionales",
           paragraphs: [
-            "Todos los datos se alojan en la infraestructura de Supabase en centros de datos seguros ubicados en la Unión Europea (AWS Irlanda).",
+            "Los datos de cuenta, de guardado en la nube y de telemetría se alojan en la infraestructura de Supabase en centros de datos seguros ubicados en la Unión Europea (AWS Irlanda).",
             "Para usuarios residentes en Turquía: los datos de identidad y telemetría se transfieren a servidores seguros fuera de Turquía (región de la UE) con el fin de operar y alojar el servicio, de conformidad con la Ley de Protección de Datos Personales N.º 6698 (KVKK).",
             "Se aplican políticas de seguridad a nivel de fila (RLS) en la base de datos, y todos los datos en tránsito están protegidos mediante cifrado HTTPS/TLS.",
             "Sus datos se conservan mientras su cuenta permanezca activa. Tras la eliminación de la cuenta, los datos se eliminan permanentemente de Supabase en un plazo de 30 días. Los registros del sistema y de seguridad se conservan durante un máximo de 90 días.",
+            "Google (anuncios, pagos, inicio de sesión) y Vercel (alojamiento) utilizan su propia infraestructura, por lo que los datos relacionados con esos servicios también pueden tratarse en países fuera de Turquía y de la Unión Europea.",
+            "Si utiliza una aplicación sin iniciar sesión, sus partidas y ajustes se guardan solo en su dispositivo. El estado de Pro y los créditos de escaneo restantes también se guardan en el dispositivo. Estos datos se eliminan del dispositivo cuando borra los datos de la aplicación o la desinstala.",
           ],
         },
         section4: {
           title: "4. Proveedores de servicios terceros",
           intro:
-            "Utilizamos los siguientes servicios de terceros para operar nuestro sistema de autenticación. Estos proveedores tienen acceso a su información personal únicamente para realizar tareas en nuestro nombre y están obligados a no divulgarla ni utilizarla para ningún otro fin.",
+            "Utilizamos los siguientes servicios de terceros para operar nuestras aplicaciones y sitios web. Los proveedores indicados como encargados del tratamiento tratan los datos solo en nuestro nombre; los indicados como independientes los tratan según sus propias políticas de privacidad.",
           providers: [
             {
               name: "Supabase",
@@ -802,6 +1051,30 @@ export const authContent: AuthContentData = {
                 suffix: ".",
               },
             },
+            {
+              name: "Google AdMob",
+              url: "https://policies.google.com/privacy",
+              description: "Muestra anuncios en nuestras aplicaciones de Android. Puede restablecer o eliminar su ID de publicidad en los ajustes de Android; donde se requiera consentimiento, puede cambiar su elección en los ajustes de la aplicación.",
+              role: "Rol: Responsable independiente del tratamiento",
+              extraNotice: {
+                text: "Consulte cómo utiliza Google los datos ",
+                linkText: "aquí",
+                url: "https://policies.google.com/technologies/partner-sites",
+                suffix: ".",
+              },
+            },
+            {
+              name: "Google Play",
+              url: "https://policies.google.com/privacy",
+              description: "Distribución de aplicaciones y pagos de compras dentro de la aplicación.",
+              role: "Rol: Responsable independiente del tratamiento",
+            },
+            {
+              name: "Vercel",
+              url: "https://vercel.com/legal/privacy-policy",
+              description: "Alojamiento del sitio web y de la API, y estadísticas de visitas del sitio web.",
+              role: "Rol: Encargado del tratamiento / Data Processor",
+            },
           ],
         },
         section5: {
@@ -809,7 +1082,8 @@ export const authContent: AuthContentData = {
           intro:
             "No vendemos, intercambiamos ni alquilamos su información personal a terceros. Sus datos solo se podrán compartir en las siguientes circunstancias limitadas:",
           items: [
-            "Únicamente con los proveedores de servicios indicados arriba para operar el servicio de autenticación.",
+            "Con los proveedores de servicios indicados arriba, para operar nuestros servicios y dentro de las funciones allí descritas.",
+            "Con Google, para mostrar y medir anuncios según lo descrito arriba.",
             "Si así lo exige la ley, un reglamento o un proceso judicial válido.",
             "Para proteger los derechos, la propiedad o la seguridad de Kerem Kuyucu o de nuestros usuarios.",
           ],
@@ -821,8 +1095,8 @@ export const authContent: AuthContentData = {
         section7: {
           title: "7. Privacidad infantil",
           paragraphs: [
-            "Nuestras aplicaciones tienen clasificación PEGI 3 y están diseñadas para todas las edades. El inicio de sesión se gestiona exclusivamente a través de Google Sign-In, lo que significa que los usuarios deben disponer de una cuenta válida de Google. Se aplican las políticas de Google relativas a menores de edad.",
-            "No recopilamos conscientemente ninguna información personal más allá de la proporcionada en el inicio de sesión con Google.",
+            "La clasificación PEGI 3 de nuestras aplicaciones solo indica que su contenido es adecuado. Okey Defteri está dirigida a usuarios de 16 años o más. Para la edad necesaria para tener una cuenta de Google se aplican las políticas de Google.",
+            "No recopilamos conscientemente datos personales de niños. Si sabemos que un niño nos ha facilitado datos personales, los eliminaremos.",
           ],
           contact: {
             prefix: "Si es padre o tutor y tiene inquietudes sobre el uso de nuestras aplicaciones por parte de su hijo, contáctenos en ",
@@ -869,9 +1143,9 @@ export const authContent: AuthContentData = {
           "Politique de confidentialité pour toutes les applications utilisant le service d'authentification partagé de Kerem Kuyucu.",
       },
       title: "Politique de confidentialité",
-      lastUpdated: "Dernière mise à jour : 17 octobre 2026",
+      lastUpdated: "Dernière mise à jour : 23 décembre 2026",
       intro: [
-        "Cette Politique de confidentialité décrit la manière dont Kerem Kuyucu (« nous », « notre » ou « nos ») recueille, utilise et protège vos informations personnelles lorsque vous vous connectez via notre service partagé d'authentification utilisé dans l'ensemble de nos applications.",
+        "Cette Politique de confidentialité décrit la manière dont Kerem Kuyucu (« nous », « notre » ou « nos ») recueille, utilise et protège vos informations personnelles lorsque vous utilisez nos applications et nos sites web et lorsque vous vous connectez via notre service partagé d'authentification.",
         "Cette Politique de confidentialité a été rédigée pour répondre à nos obligations d'information en qualité de responsable du traitement en vertu de la loi turque n° 6698 sur la protection des données personnelles (KVKK) et du Règlement général sur la protection des données (RGPD).",
       ],
       sections: {
@@ -910,6 +1184,34 @@ export const authContent: AuthContentData = {
               text: "Détails standard du navigateur et du système d'exploitation sur le web ; détails du client d'exécution (ex. en-tête client Dart/HTTP) sous Android et Windows.",
             },
           ],
+          featureNotice:
+            "Selon l'application et les fonctionnalités que vous utilisez, les données suivantes peuvent également être traitées :",
+          featureItems: [
+            {
+              label: "Localisation approximative :",
+              text: "Pays, région et ville déduits de votre adresse IP. Nous ne recueillons ni données GPS ni localisation précise.",
+            },
+            {
+              label: "Informations d'utilisation et d'erreur :",
+              text: "Version de l'application, plateforme, événements tels que l'ouverture de l'application et, en cas d'erreur, le message d'erreur et ses détails techniques. Dans Okey Defteri, vous pouvez désactiver cet envoi avec l'option \"Send User Data\" des réglages.",
+            },
+            {
+              label: "Sauvegarde en ligne :",
+              text: "Lorsque vous vous connectez à Okey Defteri, vos parties, y compris les noms de joueurs et les scores que vous saisissez, sont synchronisées avec votre compte.",
+            },
+            {
+              label: "Appareil photo (Okey Defteri, Android) :",
+              text: "L'appareil photo n'est utilisé que lorsque vous ouvrez l'écran de scan des tuiles, afin de lire les numéros des tuiles. Les images sont traitées sur votre appareil avec Google ML Kit ; aucune photo ni vidéo n'est enregistrée ou ne nous est envoyée. ML Kit peut transmettre à Google des données techniques de performance et d'utilisation ne contenant aucune image.",
+            },
+            {
+              label: "Données publicitaires (Android) :",
+              text: "Dans nos applications Android affichant des publicités (GeoGame et Okey Defteri), Google AdMob peut collecter des données telles que l'identifiant publicitaire, l'adresse IP, des informations sur l'appareil et les interactions avec les publicités.",
+            },
+            {
+              label: "Informations d'achat (Okey Defteri, Android) :",
+              text: "Les paiements de Pro sont encaissés par Google Play. Nous ne voyons jamais vos coordonnées bancaires ; l'application reçoit uniquement le statut de l'achat.",
+            },
+          ],
         },
         section2: {
           title: "2. Utilisation de vos informations",
@@ -927,6 +1229,18 @@ export const authContent: AuthContentData = {
               legalBasis: "Base légale : Intérêts légitimes – RGPD Art. 6(1)(f) / KVKK Art. 5(2)(f)",
             },
             {
+              text: "Pour afficher des publicités personnalisées ou non, les mesurer et accorder les récompenses obtenues en regardant des publicités.",
+              legalBasis: "Base légale : Consentement lorsque requis – RGPD Art. 6(1)(a) / KVKK Art. 5(1) ; sinon Intérêts légitimes – RGPD Art. 6(1)(f) / KVKK Art. 5(2)(f)",
+            },
+            {
+              text: "Pour activer et restaurer les fonctionnalités achetées et synchroniser vos parties entre vos appareils.",
+              legalBasis: "Base légale : Nécessité contractuelle – RGPD Art. 6(1)(b) / KVKK Art. 5(2)(c)",
+            },
+            {
+              text: "Pour comprendre comment nos applications sont utilisées et corriger les erreurs.",
+              legalBasis: "Base légale : Intérêts légitimes – RGPD Art. 6(1)(f) / KVKK Art. 5(2)(f)",
+            },
+            {
               text: "Pour respecter les obligations légales applicables.",
               legalBasis: "Base légale : Obligation légale – RGPD Art. 6(1)(c) / KVKK Art. 5(2)(ç)",
             },
@@ -935,16 +1249,18 @@ export const authContent: AuthContentData = {
         section3: {
           title: "3. Stockage des données, sécurité et transferts internationaux",
           paragraphs: [
-            "Toutes les données sont hébergées sur l'infrastructure Supabase dans des centres de données sécurisés situés au sein de l'Union européenne (AWS Irlande).",
+            "Les données de compte, de sauvegarde en ligne et de télémétrie sont hébergées sur l'infrastructure Supabase dans des centres de données sécurisés situés au sein de l'Union européenne (AWS Irlande).",
             "Pour les utilisateurs résidant en Turquie : les données d'identité et de télémétrie sont transférées vers des serveurs sécurisés hors de Turquie (région UE) pour l'exploitation et l'hébergement du service, conformément à la loi turque n° 6698 (KVKK).",
             "Des politiques de sécurité au niveau des lignes (RLS) sont appliquées sur la base de données, et toutes les données en transit sont protégées par chiffrement HTTPS/TLS.",
             "Vos données sont conservées tant que votre compte reste actif. Dès la suppression du compte, les données sont définitivement supprimées de Supabase dans les 30 jours. Les journaux système et de sécurité sont conservés au maximum 90 jours.",
+            "Google (publicités, paiements, connexion) et Vercel (hébergement) utilisent leur propre infrastructure ; les données liées à ces services peuvent donc aussi être traitées dans des pays situés hors de Turquie et de l'Union européenne.",
+            "Si vous utilisez une application sans vous connecter, vos parties et vos réglages sont conservés uniquement sur votre appareil. Le statut Pro et les crédits de scan restants sont également stockés sur l'appareil. Ces données sont supprimées de l'appareil lorsque vous effacez les données de l'application ou la désinstallez.",
           ],
         },
         section4: {
           title: "4. Prestataires de services tiers",
           intro:
-            "Nous utilisons les services tiers suivants pour faire fonctionner notre système d'authentification. Ces prestataires n'ont accès à vos informations personnelles que pour effectuer des tâches en notre nom et sont tenus de ne pas les divulguer ni les utiliser à d'autres fins.",
+            "Nous utilisons les services tiers suivants pour faire fonctionner nos applications et nos sites web. Les prestataires indiqués comme sous-traitants traitent les données uniquement en notre nom ; ceux indiqués comme indépendants les traitent selon leur propre politique de confidentialité.",
           providers: [
             {
               name: "Supabase",
@@ -964,6 +1280,30 @@ export const authContent: AuthContentData = {
                 suffix: ".",
               },
             },
+            {
+              name: "Google AdMob",
+              url: "https://policies.google.com/privacy",
+              description: "Affichage de publicités dans nos applications Android. Vous pouvez réinitialiser ou supprimer votre identifiant publicitaire dans les réglages Android ; là où le consentement est requis, vous pouvez modifier votre choix dans les réglages de l'application.",
+              role: "Rôle : Responsable de traitement indépendant",
+              extraNotice: {
+                text: "Découvrez comment Google utilise les données ",
+                linkText: "ici",
+                url: "https://policies.google.com/technologies/partner-sites",
+                suffix: ".",
+              },
+            },
+            {
+              name: "Google Play",
+              url: "https://policies.google.com/privacy",
+              description: "Distribution des applications et paiement des achats intégrés.",
+              role: "Rôle : Responsable de traitement indépendant",
+            },
+            {
+              name: "Vercel",
+              url: "https://vercel.com/legal/privacy-policy",
+              description: "Hébergement du site web et de l'API, et statistiques de visite du site web.",
+              role: "Rôle : Sous-traitant / Data Processor",
+            },
           ],
         },
         section5: {
@@ -971,7 +1311,8 @@ export const authContent: AuthContentData = {
           intro:
             "Nous ne vendons, n'échangeons ni ne louons vos informations personnelles à des tiers. Vos données ne peuvent être partagées que dans les circonstances restreintes suivantes :",
           items: [
-            "Uniquement avec les prestataires de services énumérés ci-dessus pour exploiter le service d'authentification.",
+            "Avec les prestataires de services énumérés ci-dessus, pour exploiter nos services et dans la limite des rôles qui y sont décrits.",
+            "Avec Google, pour afficher et mesurer les publicités comme décrit ci-dessus.",
             "Si la loi, un règlement ou une procédure judiciaire valide l'exige.",
             "Pour protéger les droits, la propriété ou la sécurité de Kerem Kuyucu ou de nos utilisateurs.",
           ],
@@ -983,8 +1324,8 @@ export const authContent: AuthContentData = {
         section7: {
           title: "7. Confidentialité des enfants",
           paragraphs: [
-            "Nos applications sont classées PEGI 3 et sont conçues pour convenir à tous les âges. La connexion s'effectue exclusivement via Google Sign-In, ce qui signifie que les utilisateurs doivent détenir un compte Google valide. Les politiques de Google concernant les mineurs s'appliquent.",
-            "Nous ne collectons sciemment aucune information personnelle au-delà de ce qui est transmis lors de la connexion Google.",
+            "La classification PEGI 3 de nos applications indique uniquement que leur contenu est adapté. Okey Defteri s'adresse aux utilisateurs de 16 ans et plus. L'âge requis pour détenir un compte Google est régi par les politiques de Google.",
+            "Nous ne collectons pas sciemment de données personnelles auprès d'enfants. Si nous apprenons qu'un enfant nous a transmis des données personnelles, nous les supprimerons.",
           ],
           contact: {
             prefix: "Si vous êtes parent ou tuteur et avez des préoccupations quant à l'utilisation par votre enfant, veuillez nous contacter à l'adresse ",
@@ -1031,9 +1372,9 @@ export const authContent: AuthContentData = {
           "Política de privacidade para todos os aplicativos que utilizam o serviço de autenticação compartilhada de Kerem Kuyucu.",
       },
       title: "Política de Privacidade",
-      lastUpdated: "Última atualização: 17 de outubro de 2026",
+      lastUpdated: "Última atualização: 23 de dezembro de 2026",
       intro: [
-        "Esta Política de Privacidade descreve como Kerem Kuyucu (\"nós\", \"nosso\" ou \"nossos\") coleta, usa e protege suas informações pessoais quando você faz login por meio do nosso serviço de autenticação compartilhada utilizado em todos os nossos aplicativos.",
+        "Esta Política de Privacidade descreve como Kerem Kuyucu (\"nós\", \"nosso\" ou \"nossos\") coleta, usa e protege suas informações pessoais quando você usa nossos aplicativos e sites e quando faz login por meio do nosso serviço de autenticação compartilhada.",
         "Esta Política de Privacidade foi elaborada para cumprir nossas obrigações de divulgação como controlador de dados sob a Lei de Proteção de Dados Pessoais da Turquia N.º 6698 (KVKK) e o Regulamento Geral sobre a Proteção de Dados (RGPD).",
       ],
       sections: {
@@ -1072,6 +1413,34 @@ export const authContent: AuthContentData = {
               text: "Detalhes padrão do navegador e sistema operacional em ambientes web; detalhes do cliente em tempo de execução (ex.: cabeçalho de cliente Dart/HTTP) em aplicativos Android e Windows.",
             },
           ],
+          featureNotice:
+            "Dependendo do aplicativo e dos recursos que você usa, os seguintes dados também podem ser tratados:",
+          featureItems: [
+            {
+              label: "Localização aproximada:",
+              text: "País, região e cidade obtidos a partir do seu endereço IP. Não coletamos dados de GPS nem localização precisa.",
+            },
+            {
+              label: "Informações de uso e de erros:",
+              text: "Versão do aplicativo, plataforma, eventos como a abertura do aplicativo e, quando ocorre um erro, a mensagem de erro e seus detalhes técnicos. No Okey Defteri, você pode desativar esse envio na opção \"Send User Data\" das configurações.",
+            },
+            {
+              label: "Salvamento na nuvem:",
+              text: "Quando você faz login no Okey Defteri, suas partidas, incluindo os nomes dos jogadores e as pontuações que você inserir, são sincronizadas com sua conta.",
+            },
+            {
+              label: "Câmera (Okey Defteri, Android):",
+              text: "A câmera é usada somente quando você abre a tela de escaneamento de peças, para ler os números das peças. As imagens são processadas no seu dispositivo com o Google ML Kit; nenhuma foto ou vídeo é salvo ou enviado a nós. O ML Kit pode enviar ao Google dados técnicos de desempenho e uso que não contêm imagens.",
+            },
+            {
+              label: "Dados de publicidade (Android):",
+              text: "Em nossos aplicativos Android que exibem anúncios (GeoGame e Okey Defteri), o Google AdMob pode coletar dados como o ID de publicidade, o endereço IP, informações do dispositivo e interações com anúncios.",
+            },
+            {
+              label: "Informações de compra (Okey Defteri, Android):",
+              text: "Os pagamentos do Pro são cobrados pelo Google Play. Nunca vemos os dados do seu cartão ou banco; o aplicativo recebe apenas o status da compra.",
+            },
+          ],
         },
         section2: {
           title: "2. Como usamos suas informações",
@@ -1089,6 +1458,18 @@ export const authContent: AuthContentData = {
               legalBasis: "Base legal: Interesses legítimos – RGPD Art. 6(1)(f) / KVKK Art. 5(2)(f)",
             },
             {
+              text: "Para exibir anúncios personalizados ou não personalizados, medi-los e conceder as recompensas obtidas ao assistir a anúncios.",
+              legalBasis: "Base legal: Consentimento quando exigido – RGPD Art. 6(1)(a) / KVKK Art. 5(1); nos demais casos, Interesses legítimos – RGPD Art. 6(1)(f) / KVKK Art. 5(2)(f)",
+            },
+            {
+              text: "Para ativar e restaurar os recursos que você comprou e sincronizar suas partidas entre seus dispositivos.",
+              legalBasis: "Base legal: Execução contratual – RGPD Art. 6(1)(b) / KVKK Art. 5(2)(c)",
+            },
+            {
+              text: "Para entender como nossos aplicativos são usados e corrigir erros.",
+              legalBasis: "Base legal: Interesses legítimos – RGPD Art. 6(1)(f) / KVKK Art. 5(2)(f)",
+            },
+            {
               text: "Para cumprir obrigações legais aplicáveis.",
               legalBasis: "Base legal: Obrigação legal – RGPD Art. 6(1)(c) / KVKK Art. 5(2)(ç)",
             },
@@ -1097,16 +1478,18 @@ export const authContent: AuthContentData = {
         section3: {
           title: "3. Armazenamento de dados, segurança e transferências internacionais",
           paragraphs: [
-            "Todos os dados são hospedados na infraestrutura do Supabase em data centers seguros localizados na União Europeia (AWS Irlanda).",
+            "Os dados de conta, de salvamento na nuvem e de telemetria são hospedados na infraestrutura do Supabase em data centers seguros localizados na União Europeia (AWS Irlanda).",
             "Para usuários residentes na Turquia: os dados de identidade e telemetria são transferidos para servidores seguros fora da Turquia (região da UE) para operação e hospedagem do serviço, de acordo com a Lei de Proteção de Dados Pessoais N.º 6698 (KVKK).",
             "Políticas de segurança em nível de linha (RLS) são aplicadas no banco de dados, e todos os dados em trânsito são protegidos por criptografia HTTPS/TLS.",
             "Seus dados são retidos enquanto sua conta permanecer ativa. Após a exclusão da conta, os dados são removidos permanentemente do Supabase em até 30 dias. Os registros de sistema e segurança são retidos por no máximo 90 dias.",
+            "O Google (anúncios, pagamentos, login) e a Vercel (hospedagem) usam sua própria infraestrutura; por isso, os dados relacionados a esses serviços também podem ser tratados em países fora da Turquia e da União Europeia.",
+            "Se você usar um aplicativo sem fazer login, suas partidas e configurações ficam apenas no seu dispositivo. O status do Pro e os créditos de escaneamento restantes também ficam no dispositivo. Esses dados são removidos do dispositivo quando você limpa os dados do aplicativo ou o desinstala.",
           ],
         },
         section4: {
           title: "4. Provedores de serviços terceirizados",
           intro:
-            "Usamos os seguintes serviços de terceiros para operar nosso sistema de autenticação. Esses provedores têm acesso às suas informações pessoais apenas para realizar tarefas em nosso nome e são obrigados a não divulgá-las ou usá-las para qualquer outro fim.",
+            "Usamos os seguintes serviços de terceiros para operar nossos aplicativos e sites. Os provedores indicados como operadores tratam os dados apenas em nosso nome; os indicados como independentes tratam os dados conforme suas próprias políticas de privacidade.",
           providers: [
             {
               name: "Supabase",
@@ -1126,6 +1509,30 @@ export const authContent: AuthContentData = {
                 suffix: ".",
               },
             },
+            {
+              name: "Google AdMob",
+              url: "https://policies.google.com/privacy",
+              description: "Exibição de anúncios em nossos aplicativos Android. Você pode redefinir ou excluir seu ID de publicidade nas configurações do Android; onde o consentimento é exigido, você pode alterar sua escolha nas configurações do aplicativo.",
+              role: "Função: Controlador de Dados Independente",
+              extraNotice: {
+                text: "Saiba como o Google usa os dados ",
+                linkText: "aqui",
+                url: "https://policies.google.com/technologies/partner-sites",
+                suffix: ".",
+              },
+            },
+            {
+              name: "Google Play",
+              url: "https://policies.google.com/privacy",
+              description: "Distribuição de aplicativos e pagamentos de compras no aplicativo.",
+              role: "Função: Controlador de Dados Independente",
+            },
+            {
+              name: "Vercel",
+              url: "https://vercel.com/legal/privacy-policy",
+              description: "Hospedagem do site e da API, e estatísticas de visitas do site.",
+              role: "Função: Operador de Dados / Data Processor",
+            },
           ],
         },
         section5: {
@@ -1133,7 +1540,8 @@ export const authContent: AuthContentData = {
           intro:
             "Não vendemos, trocamos ou alugamos suas informações pessoais a terceiros. Seus dados só poderão ser compartilhados nas seguintes circunstâncias limitadas:",
           items: [
-            "Exclusivamente com os provedores de serviços listados acima para operar o serviço de autenticação.",
+            "Com os provedores de serviços listados acima, para operar nossos serviços e dentro das funções ali descritas.",
+            "Com o Google, para exibir e medir anúncios conforme descrito acima.",
             "Se exigido por lei, regulamento ou processo legal válido.",
             "Para proteger os direitos, a propriedade ou a segurança de Kerem Kuyucu ou de nossos usuários.",
           ],
@@ -1145,8 +1553,8 @@ export const authContent: AuthContentData = {
         section7: {
           title: "7. Privacidade de crianças",
           paragraphs: [
-            "Nossos aplicativos possuem classificação PEGI 3 e são adequados para todas as idades. O login é gerenciado exclusivamente pelo Google Sign-In, o que significa que os usuários devem ter uma conta válida do Google. Aplicam-se as políticas do Google sobre menores.",
-            "Não coletamos intencionalmente nenhuma informação pessoal além daquela fornecida pelo fluxo de login do Google.",
+            "A classificação PEGI 3 dos nossos aplicativos indica apenas que o conteúdo é adequado. O Okey Defteri é destinado a usuários com 16 anos ou mais. Quanto à idade necessária para ter uma conta do Google, aplicam-se as políticas do Google.",
+            "Não coletamos intencionalmente dados pessoais de crianças. Se soubermos que uma criança nos forneceu dados pessoais, nós os excluiremos.",
           ],
           contact: {
             prefix: "Se você é pai ou responsável e tem dúvidas sobre o uso de nossos aplicativos por seu filho, entre em contato em ",
@@ -1193,9 +1601,9 @@ export const authContent: AuthContentData = {
           "Политика конфиденциальности для всех приложений, использующих единую службу аутентификации Kerem Kuyucu.",
       },
       title: "Политика конфиденциальности",
-      lastUpdated: "Последнее обновление: 17 октября 2026 г.",
+      lastUpdated: "Последнее обновление: 23 декабря 2026 г.",
       intro: [
-        "Настоящая Политика конфиденциальности описывает, как Kerem Kuyucu («мы», «нас» или «наш») собирает, использует и защищает вашу личную информацию, когда вы входите в систему через нашу единую службу аутентификации, используемую во всех наших приложениях.",
+        "Настоящая Политика конфиденциальности описывает, как Kerem Kuyucu («мы», «нас» или «наш») собирает, использует и защищает вашу личную информацию, когда вы пользуетесь нашими приложениями и сайтами и входите в систему через нашу единую службу аутентификации.",
         "Настоящая Политика конфиденциальности подготовлена во исполнение наших обязательств по информированию в качестве оператора персональных данных в соответствии с Законом Турции о защите персональных данных № 6698 (KVKK) и Общим регламентом по защите данных (GDPR).",
       ],
       sections: {
@@ -1234,6 +1642,34 @@ export const authContent: AuthContentData = {
               text: "Стандартные данные браузера и операционной системы в веб-среде; сведения о среде выполнения клиента (например, заголовок клиента Dart/HTTP) в приложениях Android и Windows.",
             },
           ],
+          featureNotice:
+            "В зависимости от приложения и используемых функций также могут обрабатываться следующие данные:",
+          featureItems: [
+            {
+              label: "Приблизительное местоположение:",
+              text: "Страна, регион и город, определенные по вашему IP-адресу. Данные GPS и точное местоположение мы не собираем.",
+            },
+            {
+              label: "Сведения об использовании и ошибках:",
+              text: "Версия приложения, платформа, события, такие как запуск приложения, а при возникновении ошибки — ее текст и технические подробности. В Okey Defteri отправку можно отключить в настройках с помощью параметра \"Send User Data\".",
+            },
+            {
+              label: "Облачное сохранение:",
+              text: "Когда вы входите в систему в Okey Defteri, записи ваших игр, включая введенные вами имена игроков и очки, синхронизируются с вашей учетной записью.",
+            },
+            {
+              label: "Камера (Okey Defteri, Android):",
+              text: "Камера используется только тогда, когда вы открываете экран сканирования фишек, чтобы прочитать числа на фишках. Изображения обрабатываются на вашем устройстве с помощью Google ML Kit; фото и видео не сохраняются и нам не отправляются. ML Kit может передавать Google технические данные о производительности и использовании, не содержащие изображений.",
+            },
+            {
+              label: "Рекламные данные (Android):",
+              text: "В наших приложениях для Android с рекламой (GeoGame и Okey Defteri) Google AdMob может собирать такие данные, как рекламный идентификатор, IP-адрес, сведения об устройстве и взаимодействие с рекламой.",
+            },
+            {
+              label: "Сведения о покупке (Okey Defteri, Android):",
+              text: "Оплату Pro принимает Google Play. Мы никогда не видим данные вашей карты или банка; приложение получает только статус покупки.",
+            },
+          ],
         },
         section2: {
           title: "2. Как мы используем вашу информацию",
@@ -1251,6 +1687,18 @@ export const authContent: AuthContentData = {
               legalBasis: "Правовая основа: Законные интересы – GDPR ст. 6(1)(f) / KVKK ст. 5(2)(f)",
             },
             {
+              text: "Для показа персонализированной или неперсонализированной рекламы, ее измерения и начисления вознаграждений за просмотр рекламы.",
+              legalBasis: "Правовая основа: Согласие, если оно требуется, – GDPR ст. 6(1)(a) / KVKK ст. 5(1); в остальных случаях Законные интересы – GDPR ст. 6(1)(f) / KVKK ст. 5(2)(f)",
+            },
+            {
+              text: "Для активации и восстановления купленных функций, а также синхронизации записей игр между вашими устройствами.",
+              legalBasis: "Правовая основа: Исполнение договора – GDPR ст. 6(1)(b) / KVKK ст. 5(2)(c)",
+            },
+            {
+              text: "Чтобы понимать, как используются наши приложения, и исправлять ошибки.",
+              legalBasis: "Правовая основа: Законные интересы – GDPR ст. 6(1)(f) / KVKK ст. 5(2)(f)",
+            },
+            {
               text: "Для соблюдения применимых юридических обязательств.",
               legalBasis: "Правовая основа: Юридическое обязательство – GDPR ст. 6(1)(c) / KVKK ст. 5(2)(ç)",
             },
@@ -1259,16 +1707,18 @@ export const authContent: AuthContentData = {
         section3: {
           title: "3. Хранение данных, безопасность и трансграничная передача",
           paragraphs: [
-            "Все данные хранятся в инфраструктуре Supabase в защищенных центрах обработки данных на территории Европейского Союза (AWS Ирландия).",
+            "Данные учетной записи, облачного сохранения и телеметрии хранятся в инфраструктуре Supabase в защищенных центрах обработки данных на территории Европейского Союза (AWS Ирландия).",
             "Для пользователей, проживающих в Турции: идентификационные и телеметрические данные передаются на защищенные серверы за пределами Турции (регион ЕС) для работы и хостинга службы в соответствии с турецким законом № 6698 (KVKK).",
             "На уровне базы данных применяются политики безопасности на уровне строк (RLS), а все передаваемые данные защищены шифрованием HTTPS/TLS.",
             "Ваши данные сохраняются до тех пор, пока ваша учетная запись активна. После удаления учетной записи данные безвозвратно удаляются из Supabase в течение 30 дней. Журналы безопасности и системы хранятся не более 90 дней.",
+            "Google (реклама, платежи, вход) и Vercel (хостинг) используют собственную инфраструктуру, поэтому данные, связанные с этими службами, могут обрабатываться и в странах за пределами Турции и Европейского Союза.",
+            "Если вы пользуетесь приложением без входа в систему, записи игр и настройки хранятся только на вашем устройстве. Статус Pro и оставшиеся попытки сканирования также хранятся на устройстве. Эти данные удаляются с устройства, когда вы очищаете данные приложения или удаляете приложение.",
           ],
         },
         section4: {
           title: "4. Сторонние поставщики услуг",
           intro:
-            "Мы используем следующие сторонние службы для работы нашей системы аутентификации. Эти поставщики имеют доступ к вашей личной информации только для выполнения задач от нашего имени и обязаны не раскрывать и не использовать ее для каких-либо иных целей.",
+            "Мы используем следующие сторонние службы для работы наших приложений и сайтов. Поставщики, указанные как обработчики данных, обрабатывают данные только от нашего имени; указанные как независимые обрабатывают данные согласно собственным политикам конфиденциальности.",
           providers: [
             {
               name: "Supabase",
@@ -1288,6 +1738,30 @@ export const authContent: AuthContentData = {
                 suffix: ".",
               },
             },
+            {
+              name: "Google AdMob",
+              url: "https://policies.google.com/privacy",
+              description: "Показ рекламы в наших приложениях для Android. Рекламный идентификатор можно сбросить или удалить в настройках Android; там, где требуется согласие, свой выбор можно изменить в настройках приложения.",
+              role: "Роль: Независимый оператор данных",
+              extraNotice: {
+                text: "О том, как Google использует данные, можно узнать ",
+                linkText: "здесь",
+                url: "https://policies.google.com/technologies/partner-sites",
+                suffix: ".",
+              },
+            },
+            {
+              name: "Google Play",
+              url: "https://policies.google.com/privacy",
+              description: "Распространение приложений и оплата покупок в приложении.",
+              role: "Роль: Независимый оператор данных",
+            },
+            {
+              name: "Vercel",
+              url: "https://vercel.com/legal/privacy-policy",
+              description: "Хостинг сайта и API, статистика посещений сайта.",
+              role: "Роль: Обработчик данных / Data Processor",
+            },
           ],
         },
         section5: {
@@ -1295,7 +1769,8 @@ export const authContent: AuthContentData = {
           intro:
             "Мы не продаем, не обмениваем и не сдаем в аренду вашу личную информацию третьим лицам. Ваши данные могут быть переданы только в следующих ограниченных случаях:",
           items: [
-            "Исключительно перечисленным выше поставщикам услуг для обеспечения работы службы аутентификации.",
+            "Перечисленным выше поставщикам услуг для обеспечения работы наших служб и в пределах описанных там ролей.",
+            "Google для показа и измерения рекламы, как описано выше.",
             "Если это требуется по закону, нормативному акту или в рамках судебного процесса.",
             "Для защиты прав, собственности или безопасности Kerem Kuyucu или наших пользователей.",
           ],
@@ -1307,8 +1782,8 @@ export const authContent: AuthContentData = {
         section7: {
           title: "7. Конфиденциальность детей",
           paragraphs: [
-            "Наши приложения имеют возрастной рейтинг PEGI 3 и предназначены для всех возрастов. Вход осуществляется исключительно через Google Sign-In, поэтому пользователи должны иметь действующий аккаунт Google. В отношении несовершеннолетних действуют правила Google.",
-            "Мы сознательно не собираем никакой личной информации помимо той, которая предоставляется при входе через Google.",
+            "Возрастной рейтинг PEGI 3 наших приложений указывает только на допустимость их содержания. Okey Defteri предназначен для пользователей от 16 лет. В отношении возраста, необходимого для аккаунта Google, действуют правила Google.",
+            "Мы сознательно не собираем персональные данные детей. Если нам станет известно, что ребенок передал нам персональные данные, мы их удалим.",
           ],
           contact: {
             prefix: "Если вы родитель или опекун и у вас есть вопросы относительно использования приложений вашим ребенком, свяжитесь с нами по адресу ",
@@ -1357,7 +1832,7 @@ export const authContent: AuthContentData = {
           "Kerem Kuyucu ortak kimlik doğrulama hizmetini kullanan tüm uygulamalar için kullanım koşulları.",
       },
       title: "Kullanım Koşulları",
-      lastUpdated: "Son Güncelleme: 17 Ekim 2026",
+      lastUpdated: "Son Güncelleme: 23 Aralık 2026",
       intro:
         "Bu Kullanım Koşulları, Kerem Kuyucu tarafından sağlanan ve birden fazla uygulama tarafından kullanılan ortak kimlik doğrulama hizmetinin kullanımını düzenlemektedir. Giriş yaparak bu koşulları kabul etmiş olursunuz.",
       sections: {
@@ -1429,12 +1904,22 @@ export const authContent: AuthContentData = {
         section8: {
           title: "8. Yaş ve Ebeveyn Gözetimi",
           paragraphs: [
-            "Uygulamalarımız PEGI 3 derecelendirmesine sahip olup her yaşa uygun şekilde tasarlanmıştır. Giriş Google ile Giriş üzerinden yapıldığından, kullanıcıların geçerli bir Google hesabına sahip olması gerekmektedir. Küçüklerin hesap uygunluğuna ilişkin Google'ın politikaları geçerlidir.",
+            "Uygulamalarımızın PEGI 3 derecelendirmesi yalnızca içeriğin uygunluğunu gösterir. Okey Defteri 16 yaş ve üzeri kullanıcılara yöneliktir. Giriş için geçerli bir Google hesabı gerekir ve küçüklerin hesap uygunluğuna ilişkin Google'ın politikaları geçerlidir.",
             "Ebeveyn ve vasilerin çocuklarının uygulamalarımızı kullanmasını denetlemelerini öneririz.",
           ],
         },
+        purchases: {
+          title: "9. Satın Almalar ve Reklamlar",
+          paragraphs: [
+            "Okey Defteri Pro, Android uygulamasında sunulan tek seferlik bir satın almadır; abonelik değildir ve kendiliğinden yenilenmez. Reklamları kaldırır ve kamerayla sınırsız taş tarama sağlar.",
+            "Fiyat, satın alma öncesinde Google Play ekranında gösterilir ve ödeme Google Play tarafından alınır. Pro, satın alımın yapıldığı Google Play hesabına bağlıdır ve aynı hesapla geri yüklenebilir.",
+            "İadeler Google Play'in iade politikasına göre Google Play üzerinden talep edilir. Tüketici mevzuatından doğan haklarınız saklıdır. Satın alımla ilgili sorunlarda bize de yazabilirsiniz.",
+            "Uygulamalarımızın ücretsiz sürümlerinde reklam gösterilebilir. Reklam izleyerek kazanılan tarama hakları yalnızca uygulama içinde kullanılır, paraya çevrilemez ve devredilemez.",
+            "Kamerayla tarama sonucu hatalı olabilir. Puanı kaydetmeden önce okunan taşları kontrol etmek sizin sorumluluğunuzdadır.",
+          ],
+        },
         section9: {
-          title: "9. Gizlilik ve Veri Aktarımı",
+          title: "10. Gizlilik ve Veri Aktarımı",
           textBeforeLink: "Kişisel verilerinizin nasıl toplandığı ve işlendiğine ilişkin ayrıntılı bilgi için lütfen ",
           privacyLinkText: "Gizlilik Politikamızı",
           textAfterLink: " inceleyin. Gizlilik Politikası bu Kullanım Koşullarının ayrılmaz bir parçasını oluşturmaktadır.",
@@ -1442,15 +1927,15 @@ export const authContent: AuthContentData = {
             "Hizmetin kullanımı sırasında toplanan kişisel veriler ve yurt dışı veri barındırma süreçleri Gizlilik Politikası'nda belirtilen kurallara ve yasal dayanaklara tabidir.",
         },
         section10: {
-          title: "10. Uygulanacak Hukuk",
+          title: "11. Uygulanacak Hukuk",
           text: "Bu Kullanım Koşulları Türkiye Cumhuriyeti kanunlarına tabidir. Bu koşullardan doğabilecek her türlü uyuşmazlık, Türkiye Cumhuriyeti mahkemelerinin münhasır yargı yetkisine tabidir.",
         },
         section11: {
-          title: "11. Koşullardaki Değişiklikler",
+          title: "12. Koşullardaki Değişiklikler",
           text: "Bu Kullanım Koşullarını zaman zaman güncelleyebiliriz. Değişiklikler bu sayfada yayımlandıktan hemen sonra yürürlüğe girer. Hizmeti kullanmaya devam etmeniz, güncellenmiş koşulları kabul ettiğiniz anlamına gelir.",
         },
         section12: {
-          title: "12. İletişim",
+          title: "13. İletişim",
           textBeforeEmail: "Bu Kullanım Koşulları hakkında soru veya önerileriniz için ",
           email: "help@kuyucu.dev",
           textAfterEmail: " adresinden bizimle iletişime geçebilirsiniz.",
@@ -1464,7 +1949,7 @@ export const authContent: AuthContentData = {
           "Terms of service for all applications using the Kerem Kuyucu shared authentication service.",
       },
       title: "Terms of Service",
-      lastUpdated: "Last Updated: October 17, 2026",
+      lastUpdated: "Last Updated: December 23, 2026",
       intro:
         "These Terms of Service govern your use of the shared authentication service provided by Kerem Kuyucu (\"we\", \"us\", or \"our\") and used across all applications developed by Kerem Kuyucu. By signing in, you agree to be bound by these terms.",
       sections: {
@@ -1536,12 +2021,22 @@ export const authContent: AuthContentData = {
         section8: {
           title: "8. Age and Parental Supervision",
           paragraphs: [
-            "Our applications are rated PEGI 3 and are designed to be suitable for all ages. Since sign-in is handled through Google Sign-In, users are required to have a valid Google account. Google's policies on account eligibility for minors apply.",
+            "The PEGI 3 rating of our applications only indicates that their content is suitable. Okey Defteri is intended for users aged 16 and over. A valid Google account is required to sign in, and Google's policies on account eligibility for minors apply.",
             "We encourage parents and guardians to supervise their children's use of our applications.",
           ],
         },
+        purchases: {
+          title: "9. Purchases and Ads",
+          paragraphs: [
+            "Okey Defteri Pro is a one-time purchase offered in the Android app. It is not a subscription and does not renew. It removes ads and provides unlimited camera tile scanning.",
+            "The price is shown on the Google Play screen before you buy, and payment is taken by Google Play. Pro is tied to the Google Play account used for the purchase and can be restored with the same account.",
+            "Refunds are requested through Google Play under Google Play's refund policy. Your statutory consumer rights are not affected. You can also write to us about any problem with a purchase.",
+            "The free versions of our applications may show ads. Scan credits earned by watching ads can only be used inside the app and cannot be exchanged for money or transferred.",
+            "Camera scan results may be wrong. You are responsible for checking the recognized tiles before saving a score.",
+          ],
+        },
         section9: {
-          title: "9. Privacy and Data Transfers",
+          title: "10. Privacy and Data Transfers",
           textBeforeLink: "For detailed information on how personal data is collected and processed, please review our ",
           privacyLinkText: "Privacy Policy",
           textAfterLink: ". The Privacy Policy forms an integral part of these Terms of Service.",
@@ -1549,15 +2044,15 @@ export const authContent: AuthContentData = {
             "Personal data collected during the use of the service and international data hosting processes are subject to the rules and legal bases set out in the Privacy Policy.",
         },
         section10: {
-          title: "10. Governing Law",
+          title: "11. Governing Law",
           text: "These Terms of Service shall be governed by and construed in accordance with the laws of the Republic of Turkey. Any disputes arising out of or in connection with these terms shall be subject to the exclusive jurisdiction of the courts of the Republic of Turkey.",
         },
         section11: {
-          title: "11. Changes to Terms",
+          title: "12. Changes to Terms",
           text: "We may update these Terms of Service from time to time. Changes take effect immediately upon being posted on this page. Your continued use of the service after any changes constitutes your acceptance of the updated terms.",
         },
         section12: {
-          title: "12. Contact Us",
+          title: "13. Contact Us",
           textBeforeEmail: "If you have any questions or suggestions regarding these Terms of Service, please contact us at ",
           email: "help@kuyucu.dev",
           textAfterEmail: ".",
@@ -1571,7 +2066,7 @@ export const authContent: AuthContentData = {
           "Nutzungsbedingungen für alle Anwendungen, die den gemeinsamen Authentifizierungsdienst von Kerem Kuyucu nutzen.",
       },
       title: "Nutzungsbedingungen",
-      lastUpdated: "Zuletzt aktualisiert: 17. Oktober 2026",
+      lastUpdated: "Zuletzt aktualisiert: 23. Dezember 2026",
       intro:
         "Diese Nutzungsbedingungen regeln Ihre Nutzung des gemeinsamen Authentifizierungsdienstes von Kerem Kuyucu (\"wir\", \"uns\" oder \"unser\"), der in allen von Kerem Kuyucu entwickelten Anwendungen verwendet wird. Mit Ihrer Anmeldung stimmen Sie diesen Bedingungen zu.",
       sections: {
@@ -1643,12 +2138,22 @@ export const authContent: AuthContentData = {
         section8: {
           title: "8. Alter und elterliche Aufsicht",
           paragraphs: [
-            "Unsere Anwendungen sind mit PEGI 3 eingestuft und für alle Altersgruppen geeignet. Da die Anmeldung über Google Sign-In erfolgt, benötigen Nutzer ein gültiges Google-Konto. Es gelten die Google-Richtlinien für Minderjährige.",
+            "Die PEGI-3-Einstufung unserer Anwendungen besagt nur, dass deren Inhalte geeignet sind. Okey Defteri richtet sich an Nutzer ab 16 Jahren. Für die Anmeldung ist ein gültiges Google-Konto erforderlich; es gelten die Google-Richtlinien für Minderjährige.",
             "Wir empfehlen Eltern und Erziehungsberechtigten, die Nutzung unserer Anwendungen durch ihre Kinder zu beaufsichtigen.",
           ],
         },
+        purchases: {
+          title: "9. Käufe und Werbung",
+          paragraphs: [
+            "Okey Defteri Pro ist ein einmaliger Kauf in der Android-App. Es ist kein Abonnement und verlängert sich nicht. Pro entfernt Werbung und ermöglicht unbegrenztes Scannen der Spielsteine mit der Kamera.",
+            "Der Preis wird vor dem Kauf im Google-Play-Fenster angezeigt, die Zahlung erfolgt über Google Play. Pro ist an das beim Kauf verwendete Google-Play-Konto gebunden und kann mit demselben Konto wiederhergestellt werden.",
+            "Erstattungen werden über Google Play nach dessen Erstattungsrichtlinien beantragt. Ihre gesetzlichen Verbraucherrechte bleiben unberührt. Bei Problemen mit einem Kauf können Sie sich auch an uns wenden.",
+            "Die kostenlosen Versionen unserer Anwendungen können Werbung enthalten. Durch das Ansehen von Werbung verdientes Scan-Guthaben kann nur in der App verwendet und weder ausgezahlt noch übertragen werden.",
+            "Ergebnisse des Kamera-Scans können fehlerhaft sein. Sie sind dafür verantwortlich, die erkannten Steine vor dem Speichern einer Punktzahl zu prüfen.",
+          ],
+        },
         section9: {
-          title: "9. Datenschutz und Datenübermittlung",
+          title: "10. Datenschutz und Datenübermittlung",
           textBeforeLink: "Detaillierte Informationen zur Erfassung und Verarbeitung personenbezogener Daten finden Sie in unserer ",
           privacyLinkText: "Datenschutzerklärung",
           textAfterLink: ". Die Datenschutzerklärung ist integraler Bestandteil dieser Nutzungsbedingungen.",
@@ -1656,15 +2161,15 @@ export const authContent: AuthContentData = {
             "Bei der Nutzung des Dienstes erfasste personenbezogene Daten und internationale Hosting-Prozesse unterliegen den in der Datenschutzerklärung festgelegten Regeln und Rechtsgrundlagen.",
         },
         section10: {
-          title: "10. Anwendbares Recht",
+          title: "11. Anwendbares Recht",
           text: "Diese Nutzungsbedingungen unterliegen den Gesetzen der Republik Türkei. Alle Streitigkeiten aus oder im Zusammenhang mit diesen Bedingungen unterliegen der ausschließlichen Zuständigkeit der Gerichte der Republik Türkei.",
         },
         section11: {
-          title: "11. Änderungen der Bedingungen",
+          title: "12. Änderungen der Bedingungen",
           text: "Wir können diese Nutzungsbedingungen von Zeit zu Zeit aktualisieren. Änderungen treten unmittelbar mit der Veröffentlichung auf dieser Seite in Kraft. Ihre fortgesetzte Nutzung nach Änderungen gilt als Zustimmung zu den aktualisierten Bedingungen.",
         },
         section12: {
-          title: "12. Kontakt",
+          title: "13. Kontakt",
           textBeforeEmail: "Bei Fragen oder Anregungen zu diesen Nutzungsbedingungen wenden Sie sich bitte an ",
           email: "help@kuyucu.dev",
           textAfterEmail: ".",
@@ -1678,7 +2183,7 @@ export const authContent: AuthContentData = {
           "Términos de servicio para todas las aplicaciones que utilizan el servicio de autenticación compartida de Kerem Kuyucu.",
       },
       title: "Términos de servicio",
-      lastUpdated: "Última actualización: 17 de octubre de 2026",
+      lastUpdated: "Última actualización: 23 de diciembre de 2026",
       intro:
         "Estos Términos de servicio rigen el uso del servicio de autenticación compartida provisto por Kerem Kuyucu (\"nosotros\", \"nos\" o \"nuestro\") y utilizado en todas las aplicaciones desarrolladas por Kerem Kuyucu. Al iniciar sesión, usted acepta estos términos.",
       sections: {
@@ -1750,12 +2255,22 @@ export const authContent: AuthContentData = {
         section8: {
           title: "8. Edad y supervisión parental",
           paragraphs: [
-            "Nuestras aplicaciones tienen clasificación PEGI 3 y son aptas para todas las edades. Dado que el inicio de sesión se realiza a través de Google Sign-In, los usuarios deben contar con una cuenta de Google válida. Se aplican las políticas de Google relativas a menores.",
+            "La clasificación PEGI 3 de nuestras aplicaciones solo indica que su contenido es adecuado. Okey Defteri está dirigida a usuarios de 16 años o más. Para iniciar sesión se necesita una cuenta de Google válida y se aplican las políticas de Google relativas a menores.",
             "Recomendamos que los padres y tutores supervisen el uso de nuestras aplicaciones por parte de los niños.",
           ],
         },
+        purchases: {
+          title: "9. Compras y anuncios",
+          paragraphs: [
+            "Okey Defteri Pro es una compra única que se ofrece en la aplicación de Android. No es una suscripción y no se renueva. Elimina los anuncios y permite escanear fichas con la cámara sin límite.",
+            "El precio se muestra en la pantalla de Google Play antes de comprar y Google Play cobra el pago. Pro está vinculado a la cuenta de Google Play utilizada en la compra y puede restaurarse con la misma cuenta.",
+            "Los reembolsos se solicitan a través de Google Play según su política de reembolsos. Sus derechos legales como consumidor no se ven afectados. También puede escribirnos si tiene un problema con una compra.",
+            "Las versiones gratuitas de nuestras aplicaciones pueden mostrar anuncios. Los créditos de escaneo obtenidos por ver anuncios solo pueden usarse dentro de la aplicación y no pueden canjearse por dinero ni transferirse.",
+            "Los resultados del escaneo con la cámara pueden ser erróneos. Usted es responsable de comprobar las fichas reconocidas antes de guardar una puntuación.",
+          ],
+        },
         section9: {
-          title: "9. Privacidad y transferencias de datos",
+          title: "10. Privacidad y transferencias de datos",
           textBeforeLink: "Para obtener información detallada sobre la recopilación y tratamiento de datos personales, consulte nuestra ",
           privacyLinkText: "Política de privacidad",
           textAfterLink: ". La Política de privacidad forma parte integral de estos Términos de servicio.",
@@ -1763,15 +2278,15 @@ export const authContent: AuthContentData = {
             "Los datos personales recopilados durante el uso y los procesos de alojamiento internacional están sujetos a las normas y bases legales establecidas en la Política de privacidad.",
         },
         section10: {
-          title: "10. Ley aplicable",
+          title: "11. Ley aplicable",
           text: "Estos Términos de servicio se regirán e interpretarán de conformidad con las leyes de la República de Turquía. Cualquier disputa derivada de estos términos estará sujeta a la jurisdicción exclusiva de los tribunales de la República de Turquía.",
         },
         section11: {
-          title: "11. Modificaciones de los Términos",
+          title: "12. Modificaciones de los Términos",
           text: "Podemos actualizar estos Términos de servicio periódicamente. Los cambios entran en vigor inmediatamente después de su publicación. El uso continuado del servicio tras cualquier cambio constituye la aceptación de los nuevos términos.",
         },
         section12: {
-          title: "12. Contacto",
+          title: "13. Contacto",
           textBeforeEmail: "Si tiene preguntas o sugerencias acerca de estos Términos de servicio, contáctenos en ",
           email: "help@kuyucu.dev",
           textAfterEmail: ".",
@@ -1785,7 +2300,7 @@ export const authContent: AuthContentData = {
           "Conditions d'utilisation pour toutes les applications utilisant le service d'authentification partagé de Kerem Kuyucu.",
       },
       title: "Conditions d'utilisation",
-      lastUpdated: "Dernière mise à jour : 17 octobre 2026",
+      lastUpdated: "Dernière mise à jour : 23 décembre 2026",
       intro:
         "Les présentes Conditions d'utilisation régissent votre utilisation du service d'authentification partagé fourni par Kerem Kuyucu (« nous », « notre » ou « nos ») et utilisé dans toutes les applications développées par Kerem Kuyucu. En vous connectant, vous acceptez d'être lié par ces conditions.",
       sections: {
@@ -1857,12 +2372,22 @@ export const authContent: AuthContentData = {
         section8: {
           title: "8. Âge et supervision parentale",
           paragraphs: [
-            "Nos applications sont classées PEGI 3 et sont conçues pour convenir à tous les âges. La connexion étant gérée via Google Sign-In, les utilisateurs doivent détenir un compte Google valide. Les politiques de Google concernant les mineurs s'appliquent.",
+            "La classification PEGI 3 de nos applications indique uniquement que leur contenu est adapté. Okey Defteri s'adresse aux utilisateurs de 16 ans et plus. Un compte Google valide est nécessaire pour se connecter et les politiques de Google concernant les mineurs s'appliquent.",
             "Nous encourageons les parents et tuteurs à superviser l'utilisation de nos applications par leurs enfants.",
           ],
         },
+        purchases: {
+          title: "9. Achats et publicités",
+          paragraphs: [
+            "Okey Defteri Pro est un achat unique proposé dans l'application Android. Ce n'est pas un abonnement et il ne se renouvelle pas. Il supprime les publicités et permet de scanner les tuiles avec l'appareil photo sans limite.",
+            "Le prix est affiché sur l'écran Google Play avant l'achat et le paiement est encaissé par Google Play. Pro est lié au compte Google Play utilisé pour l'achat et peut être restauré avec le même compte.",
+            "Les remboursements se demandent via Google Play, selon sa politique de remboursement. Vos droits légaux de consommateur ne sont pas affectés. Vous pouvez également nous écrire en cas de problème avec un achat.",
+            "Les versions gratuites de nos applications peuvent afficher des publicités. Les crédits de scan obtenus en regardant des publicités ne sont utilisables que dans l'application et ne peuvent être ni échangés contre de l'argent ni transférés.",
+            "Les résultats du scan par appareil photo peuvent être erronés. Il vous appartient de vérifier les tuiles reconnues avant d'enregistrer un score.",
+          ],
+        },
         section9: {
-          title: "9. Confidentialité et transferts de données",
+          title: "10. Confidentialité et transferts de données",
           textBeforeLink: "Pour des informations détaillées sur la collecte et le traitement des données, veuillez consulter notre ",
           privacyLinkText: "Politique de confidentialité",
           textAfterLink: ". La Politique de confidentialité fait partie intégrante des présentes Conditions d'utilisation.",
@@ -1870,15 +2395,15 @@ export const authContent: AuthContentData = {
             "Les données personnelles collectées lors de l'utilisation et les transferts internationaux sont régis par les règles et bases légales énoncées dans la Politique de confidentialité.",
         },
         section10: {
-          title: "10. Droit applicable",
+          title: "11. Droit applicable",
           text: "Les présentes Conditions d'utilisation sont régies et interprétées conformément aux lois de la République de Turquie. Tout litige découlant des présentes conditions relèvera de la compétence exclusive des tribunaux de la République de Turquie.",
         },
         section11: {
-          title: "11. Modifications des conditions",
+          title: "12. Modifications des conditions",
           text: "Nous pouvons mettre à jour ces Conditions d'utilisation périodiquement. Les modifications prennent effet immédiatement dès leur publication. Votre utilisation continue du service vaut acceptation des conditions mises à jour.",
         },
         section12: {
-          title: "12. Nous contacter",
+          title: "13. Nous contacter",
           textBeforeEmail: "Pour toute question ou suggestion concernant ces Conditions d'utilisation, veuillez nous contacter à ",
           email: "help@kuyucu.dev",
           textAfterEmail: ".",
@@ -1892,7 +2417,7 @@ export const authContent: AuthContentData = {
           "Termos de serviço para todos os aplicativos que utilizam o serviço de autenticação compartilhada de Kerem Kuyucu.",
       },
       title: "Termos de Serviço",
-      lastUpdated: "Última atualização: 17 de outubro de 2026",
+      lastUpdated: "Última atualização: 23 de dezembro de 2026",
       intro:
         "Estes Termos de Serviço regem o uso do serviço de autenticação compartilhada fornecido por Kerem Kuyucu (\"nós\", \"nosso\" ou \"nossos\") e utilizado em todos os aplicativos desenvolvidos por Kerem Kuyucu. Ao fazer login, você concorda em cumprir estes termos.",
       sections: {
@@ -1964,12 +2489,22 @@ export const authContent: AuthContentData = {
         section8: {
           title: "8. Idade e Supervisão dos Pais",
           paragraphs: [
-            "Nossos aplicativos são classificados como PEGI 3 e adequados para todas as idades. Como o login é gerenciado pelo Google Sign-In, os usuários devem ter uma conta válida do Google. Aplicam-se as políticas do Google sobre menores.",
+            "A classificação PEGI 3 dos nossos aplicativos indica apenas que o conteúdo é adequado. O Okey Defteri é destinado a usuários com 16 anos ou mais. É necessária uma conta válida do Google para fazer login, e aplicam-se as políticas do Google sobre menores.",
             "Recomendamos que pais e responsáveis supervisionem o uso de nossos aplicativos por seus filhos.",
           ],
         },
+        purchases: {
+          title: "9. Compras e Anúncios",
+          paragraphs: [
+            "O Okey Defteri Pro é uma compra única oferecida no aplicativo Android. Não é uma assinatura e não é renovado. Ele remove os anúncios e permite escanear peças com a câmera sem limite.",
+            "O preço é exibido na tela do Google Play antes da compra, e o pagamento é cobrado pelo Google Play. O Pro fica vinculado à conta do Google Play usada na compra e pode ser restaurado com a mesma conta.",
+            "Os reembolsos são solicitados pelo Google Play, conforme a política de reembolso dele. Seus direitos legais de consumidor não são afetados. Você também pode nos escrever se tiver problemas com uma compra.",
+            "As versões gratuitas dos nossos aplicativos podem exibir anúncios. Os créditos de escaneamento obtidos ao assistir a anúncios só podem ser usados no aplicativo e não podem ser trocados por dinheiro nem transferidos.",
+            "Os resultados do escaneamento pela câmera podem conter erros. Você é responsável por conferir as peças reconhecidas antes de salvar uma pontuação.",
+          ],
+        },
         section9: {
-          title: "9. Privacidade e Transferência de Dados",
+          title: "10. Privacidade e Transferência de Dados",
           textBeforeLink: "Para informações detalhadas sobre a coleta e o processamento de dados, consulte nossa ",
           privacyLinkText: "Política de Privacidade",
           textAfterLink: ". A Política de Privacidade é parte integrante destes Termos de Serviço.",
@@ -1977,15 +2512,15 @@ export const authContent: AuthContentData = {
             "Os dados pessoais coletados durante o uso e os processos de hospedagem internacional estão sujeitos às regras e bases legais estabelecidas na Política de Privacidade.",
         },
         section10: {
-          title: "10. Legislação Aplicável",
+          title: "11. Legislação Aplicável",
           text: "Estes Termos de Serviço serão regidos e interpretados de acordo com as leis da República da Turquia. Qualquer litígio decorrente destes termos estará sujeito à jurisdição exclusiva dos tribunais da República da Turquia.",
         },
         section11: {
-          title: "11. Alterações nos Termos",
+          title: "12. Alterações nos Termos",
           text: "Podemos atualizar estes Termos de Serviço periodicamente. As alterações entram em vigor imediatamente após a publicação nesta página. O uso continuado após alterações constitui aceitação dos novos termos.",
         },
         section12: {
-          title: "12. Fale Conosco",
+          title: "13. Fale Conosco",
           textBeforeEmail: "Se você tiver dúvidas ou sugestões sobre estes Termos de Serviço, entre em contato em ",
           email: "help@kuyucu.dev",
           textAfterEmail: ".",
@@ -1999,7 +2534,7 @@ export const authContent: AuthContentData = {
           "Условия обслуживания для всех приложений, использующих единую службу аутентификации Kerem Kuyucu.",
       },
       title: "Условия обслуживания",
-      lastUpdated: "Последнее обновление: 17 октября 2026 г.",
+      lastUpdated: "Последнее обновление: 23 декабря 2026 г.",
       intro:
         "Настоящие Условия обслуживания регулируют использование единой службы аутентификации, предоставляемой Kerem Kuyucu («мы», «нас» или «наш») и используемой во всех приложениях, разработанных Kerem Kuyucu. Выполняя вход, вы соглашаетесь с этими условиями.",
       sections: {
@@ -2071,12 +2606,22 @@ export const authContent: AuthContentData = {
         section8: {
           title: "8. Возраст и родительский контроль",
           paragraphs: [
-            "Наши приложения имеют возрастной рейтинг PEGI 3 и подходят для всех возрастов. Поскольку вход осуществляется через Google Sign-In, пользователи должны иметь действующий аккаунт Google. Действуют правила Google в отношении несовершеннолетних.",
+            "Возрастной рейтинг PEGI 3 наших приложений указывает только на допустимость их содержания. Okey Defteri предназначен для пользователей от 16 лет. Для входа требуется действующий аккаунт Google; действуют правила Google в отношении несовершеннолетних.",
             "Мы рекомендуем родителям и опекунам контролировать использование приложений детьми.",
           ],
         },
+        purchases: {
+          title: "9. Покупки и реклама",
+          paragraphs: [
+            "Okey Defteri Pro — это разовая покупка в приложении для Android. Это не подписка, и она не продлевается. Pro убирает рекламу и дает неограниченное сканирование фишек камерой.",
+            "Цена показывается на экране Google Play до покупки, а оплату принимает Google Play. Pro привязан к аккаунту Google Play, с которого совершена покупка, и может быть восстановлен с тем же аккаунтом.",
+            "Возврат средств запрашивается через Google Play согласно его правилам возврата. Ваши законные права потребителя сохраняются. При проблемах с покупкой вы также можете написать нам.",
+            "В бесплатных версиях наших приложений может показываться реклама. Попытки сканирования, полученные за просмотр рекламы, можно использовать только в приложении; их нельзя обменять на деньги или передать.",
+            "Результаты сканирования камерой могут содержать ошибки. Вы несете ответственность за проверку распознанных фишек перед сохранением счета.",
+          ],
+        },
         section9: {
-          title: "9. Конфиденциальность и передача данных",
+          title: "10. Конфиденциальность и передача данных",
           textBeforeLink: "Подробную информацию о сборе и обработке персональных данных см. в нашей ",
           privacyLinkText: "Политике конфиденциальности",
           textAfterLink: ". Политика конфиденциальности является неотъемлемой частью настоящих Условий обслуживания.",
@@ -2084,15 +2629,15 @@ export const authContent: AuthContentData = {
             "Персональные данные, собираемые при использовании, и процессы трансграничного хостинга регулируются правилами и правовыми основаниями, изложенными в Политике конфиденциальности.",
         },
         section10: {
-          title: "10. Применимое право",
+          title: "11. Применимое право",
           text: "Настоящие Условия обслуживания регулируются и толкуются в соответствии с законодательством Турецкой Республики. Все споры, возникающие в связи с настоящими условиями, подлежат исключительной юрисдикции судов Турецкой Республики.",
         },
         section11: {
-          title: "11. Изменения в Условиях",
+          title: "12. Изменения в Условиях",
           text: "Мы можем периодически обновлять настоящие Условия обслуживания. Изменения вступают в силу немедленно после их публикации. Продолжение использования службы после внесения изменений означает согласие с обновленными условиями.",
         },
         section12: {
-          title: "12. Связаться с нами",
+          title: "13. Связаться с нами",
           textBeforeEmail: "Если у вас есть вопросы или предложения относительно настоящих Условий обслуживания, свяжитесь с нами по адресу ",
           email: "help@kuyucu.dev",
           textAfterEmail: ".",

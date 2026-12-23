@@ -146,6 +146,14 @@ function PrivacyView({
             </li>
           ))}
         </ul>
+        <p className="mt-3">{sections.section1.featureNotice}</p>
+        <ul className="list-disc pl-6 space-y-2 mt-2">
+          {sections.section1.featureItems.map((item, i) => (
+            <li key={i}>
+              <strong className="text-md-on-surface">{item.label}</strong> {item.text}
+            </li>
+          ))}
+        </ul>
       </div>
 
       {/* Section 2 */}
@@ -435,6 +443,21 @@ function TosView({ content, lang }: { content: TosContent; lang: AuthLang }) {
           <p
             key={i}
             className={i < sections.section8.paragraphs.length - 1 ? "mb-3" : ""}
+          >
+            {p}
+          </p>
+        ))}
+      </div>
+
+      {/* Purchases and ads */}
+      <div>
+        <h2 className="text-xl font-bold mb-3 text-md-on-surface">
+          {sections.purchases.title}
+        </h2>
+        {sections.purchases.paragraphs.map((p, i) => (
+          <p
+            key={i}
+            className={i < sections.purchases.paragraphs.length - 1 ? "mb-3" : ""}
           >
             {p}
           </p>
