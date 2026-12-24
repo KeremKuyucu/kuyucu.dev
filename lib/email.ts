@@ -10,6 +10,8 @@ export interface SendEmailOptions {
     replyTo?: string;
 }
 
+const FROM_EMAIL = "Kuyucu İletişim <noreply@kuyucu.dev>";
+
 /**
  * HTML karakterlerini ve öznitelik tırnaklarını güvenli hale getirir
  */
@@ -34,18 +36,12 @@ export async function sendEmail({
 }: SendEmailOptions): Promise<{ success: boolean; data?: unknown; error?: string }> {
     const resendApiKey = (process.env.RESEND_API_KEY || "").trim();
     const defaultTo = (process.env.NOTIFICATION_TO_EMAIL || "").trim();
-    const fromEmail = (process.env.NOTIFICATION_FROM_EMAIL || "").trim();
 
     const recipients = to ? (Array.isArray(to) ? to : [to]) : defaultTo ? [defaultTo] : [];
 
     if (!resendApiKey) {
         console.warn("[email] RESEND_API_KEY tanımlanmamış. E-posta gönderilemedi.");
         return { success: false, error: "Resend API anahtarı bulunamadı" };
-    }
-
-    if (!fromEmail) {
-        console.warn("[email] Gönderen e-posta adresi (NOTIFICATION_FROM_EMAIL) tanımlanmamış.");
-        return { success: false, error: "Gönderen adresi bulunamadı" };
     }
 
     if (recipients.length === 0) {
@@ -55,7 +51,7 @@ export async function sendEmail({
 
     try {
         const payload: Record<string, unknown> = {
-            from: fromEmail,
+            from: FROM_EMAIL,
             to: recipients,
             subject,
             html,
