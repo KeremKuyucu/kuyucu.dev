@@ -2,7 +2,8 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#3a0e16">
 <title>Singapur'un suyu</title>
 <meta name="claude:search" content="Singapur'un su sistemini anlatan 11 slaytlık Türkçe ders sunumu. Şehrin tek bir büyük kesit çizimi üzerinde kamera gökyüzünden yerin altına iner. 2061 düğmesi, üç aşamalı arıtma ve enerji karşılaştırması etkileşimlidir. Konuşmacı notları ayrı pencerede açılır.">
 <style>
@@ -73,6 +74,68 @@ nav button{font:inherit;color:inherit;background:none;border:0;border-radius:8px
 nav span{min-width:58px;text-align:center;font-variant-numeric:tabular-nums}
 #notes{position:fixed;left:18px;bottom:16px;width:min(620px,calc(100vw - 36px));max-height:46vh;overflow:auto;background:#fff;color:#1d0509;border-radius:12px;padding:18px 22px;font-size:19px;line-height:1.5;box-shadow:0 8px 30px #0006}
 #notes[hidden]{display:none}
+/* uzaktan kumanda */
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#b98a82;margin-right:7px;vertical-align:middle;transition:background .2s,box-shadow .2s}
+.dot.ok{background:#34d399;box-shadow:0 0 0 4px #34d39933}
+.dot.wait{background:#fbbf24;box-shadow:0 0 0 4px #fbbf2433}
+.dot.err{background:#f87171}
+#remoteBtn{display:inline-flex;align-items:center}
+#remotePanel{position:fixed;inset:0;z-index:40;display:grid;place-items:center;background:#1d0509b8;backdrop-filter:blur(6px);padding:20px}
+#remotePanel[hidden]{display:none}
+.rcard{width:min(520px,100%);background:#fff8eb;color:var(--ink);border-radius:20px;padding:26px 26px 22px;box-shadow:0 24px 60px #0009;border:2px solid #e6cfa9}
+.rcard h3{margin:0 0 6px;font-size:28px;line-height:1.15}
+.rcard .rsub{font-size:16px;line-height:1.45;color:#6b4147;margin:0 0 18px}
+.rstat{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 14px;border-radius:12px;background:#f3e4c7;font-size:15px;font-weight:700;margin-bottom:14px}
+.rcode{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#3a0a12;color:var(--paper);border-radius:14px;padding:14px 18px;margin-bottom:12px}
+.rcode small{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+.rcode strong{font-size:38px;line-height:1.05;letter-spacing:.16em;font-variant-numeric:tabular-nums}
+.rurl{display:flex;gap:8px;margin-bottom:14px}
+.rurl input{flex:1;min-width:0;font:15px/1.2 ui-monospace,SFMono-Regular,Consolas,monospace;color:#2b090f;background:#fff;border:2px solid #dbc298;border-radius:10px;padding:11px 12px}
+.rbtns{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.rbtn{font:700 15px/1 Bahnschrift,"DIN Alternate","Segoe UI",sans-serif;border:0;border-radius:10px;padding:12px 16px;cursor:pointer;background:#e8d3b0;color:var(--ink);transition:transform .1s,background .15s}
+.rbtn:active{transform:scale(.97)}
+.rbtn.pri{background:var(--red);color:#fff}
+.rbtn.alt{background:var(--water);color:#fff}
+@media(hover:hover){.rbtn:hover{background:#dcc299}.rbtn.pri:hover{background:#ad0b25}.rbtn.alt:hover{background:#08619a}}
+.rclose{position:absolute;opacity:0;pointer-events:none}
+.rhead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.rx{background:#f0dfc0;border:0;border-radius:10px;width:38px;height:38px;font:700 20px/1 sans-serif;color:var(--ink);cursor:pointer;flex:none}
+#rtoast{position:fixed;left:50%;top:18px;transform:translateX(-50%) translateY(-10px);z-index:50;background:#3a0a12;color:var(--paper);border:1px solid #ffffff26;border-radius:999px;padding:10px 18px;font-size:15px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;box-shadow:0 8px 24px #0006}
+#rtoast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* telefon kumanda modu */
+body.remote-mode{background:#20060b;color:var(--paper);overflow:hidden;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+body.remote-mode #view,body.remote-mode #fx,body.remote-mode #notes,body.remote-mode nav,body.remote-mode #remotePanel{display:none!important}
+body.remote-mode.idle{cursor:auto}
+#remoteUI{position:fixed;inset:0;display:flex;flex-direction:column;background:linear-gradient(180deg,#2b070e 0%,#1a0408 100%);color:var(--paper);padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+#remoteUI[hidden]{display:none}
+.ru-top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;border-bottom:1px solid #ffffff1a;background:#26060c}
+.ru-stat{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;min-width:0;white-space:nowrap}
+.ru-stat .dot{margin-right:0}
+.ru-meta{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}
+.ru-chip{background:#ffffff14;border:0;color:var(--paper);border-radius:8px;padding:7px 10px;font:700 13px/1 Bahnschrift,"DIN Alternate","Segoe UI",sans-serif;cursor:pointer;min-height:34px}
+.ru-chip:active{background:#ffffff2b}
+.ru-subbar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 14px;border-bottom:1px solid #ffffff14;font-size:14px;color:#ffdca3}
+.ru-step{background:#0a78bd3d;color:#9cdbff;border:1px solid #35b4f066;border-radius:999px;padding:4px 10px;font-size:13px;font-weight:700;white-space:nowrap}
+.ru-jumps{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;padding:10px 14px;border-bottom:1px solid #ffffff14;background:#1d050a}
+.ru-jumps[hidden]{display:none}
+.ru-jumps button{height:38px;border:1px solid #ffffff22;border-radius:9px;background:#ffffff0d;color:var(--paper);font:700 15px/1 Bahnschrift,"DIN Alternate","Segoe UI",sans-serif;cursor:pointer}
+.ru-jumps button.on{background:var(--red);border-color:var(--red);color:#fff}
+.ru-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:16px 16px 18px}
+.ru-title{font-size:21px;line-height:1.2;font-weight:700;color:#ffc96c;margin:0 0 12px}
+.ru-notes{font-size:var(--rfs,21px);line-height:1.52;color:#fff6e5}
+.ru-notes p{font-size:inherit;line-height:inherit;margin:0 0 12px}
+.ru-cue{display:inline-flex;align-items:center;gap:6px;margin:4px 0 12px;padding:8px 12px;border-radius:10px;background:#0a78bd;color:#fff;font-size:max(15px,calc(var(--rfs,21px) * .8));font-weight:700;line-height:1.25}
+.ru-next{margin-top:18px;padding:12px 14px;border-radius:12px;background:#ffffff0d;border:1px solid #ffffff14;color:#e7c9aa;font-size:14px;line-height:1.4}
+.ru-next b{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#ffc96c;margin-bottom:4px}
+.ru-bot{padding:12px 14px 14px;border-top:1px solid #ffffff1a;background:#190408;display:grid;grid-template-columns:1fr 1.6fr;gap:10px}
+.ru-btn{min-height:76px;border:0;border-radius:16px;font:700 22px/1.15 Bahnschrift,"DIN Alternate","Segoe UI",sans-serif;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;user-select:none;-webkit-user-select:none;transition:transform .08s,opacity .15s}
+.ru-btn:active{transform:scale(.97)}
+.ru-btn:disabled{opacity:.38;cursor:default}
+.ru-prev{background:#3a121a;color:var(--paper);border:1px solid #ffffff22}
+.ru-nextbtn{background:var(--red);color:#fff;box-shadow:0 6px 20px #cf123055}
+.ru-nextbtn.step{background:var(--water);box-shadow:0 6px 20px #0a78bd55}
+.ru-btn small{font-size:13px;font-weight:600;opacity:.9}
 @media(prefers-reduced-motion:reduce){#world,section,.a,.bar i,.cube i{transition:none!important}.flow{animation:none}section.on .bend{animation:none;stroke-dashoffset:0}}
 </style>
 </head>
@@ -182,8 +245,63 @@ nav span{min-width:58px;text-align:center;font-variant-numeric:tabular-nums}
 </div></div>
 <canvas id="fx"></canvas>
 <div id="notes" hidden></div>
+<div id="rtoast" aria-live="polite"></div>
+<div id="remotePanel" hidden role="dialog" aria-modal="true" aria-labelledby="rpTitle">
+  <div class="rcard">
+    <div class="rhead">
+      <div>
+        <h3 id="rpTitle">Telefon kumandası</h3>
+        <p class="rsub">Aşağıdaki linki telefonda aç. Konuşma notları telefonda görünür, ileri–geri tuşları bu ekranı yönetir.</p>
+      </div>
+      <button class="rx" id="rpClose" aria-label="Kapat">×</button>
+    </div>
+    <div class="rstat">
+      <span><i class="dot wait" id="rpDot"></i><span id="rpStat">Bağlantı hazırlanıyor...</span></span>
+      <span id="rpMode" style="opacity:.7;font-size:13px"></span>
+    </div>
+    <div class="rcode">
+      <div><small>Oda kodu</small><strong id="rpCode">----</strong></div>
+      <button class="rbtn" id="rpNew">Yeni kod</button>
+    </div>
+    <div class="rurl">
+      <input id="rpUrl" type="text" readonly aria-label="Telefon bağlantı adresi">
+      <button class="rbtn pri" id="rpCopy">Kopyala</button>
+    </div>
+    <div class="rbtns">
+      <button class="rbtn alt" id="rpSwitch">Bu cihazda kumanda aç</button>
+      <button class="rbtn" id="rpDone">Tamam</button>
+    </div>
+  </div>
+</div>
+<div id="remoteUI" hidden>
+  <div class="ru-top">
+    <div class="ru-stat"><i class="dot wait" id="ruDot"></i><span id="ruStat">Bağlanıyor...</span></div>
+    <div class="ru-meta">
+      <span id="ruClock">0:00</span>
+      <button class="ru-chip" id="ruFsMinus" aria-label="Yazıyı küçült">A−</button>
+      <button class="ru-chip" id="ruFsPlus" aria-label="Yazıyı büyüt">A+</button>
+      <button class="ru-chip" id="ruJumpBtn" aria-label="Slayt seç">#</button>
+      <button class="ru-chip" id="ruToPres" title="Sunum görünümüne geç">Sunum</button>
+    </div>
+  </div>
+  <div class="ru-subbar">
+    <span id="ruSlide">Slayt 1 / 11</span>
+    <span class="ru-step" id="ruStep" hidden>Adım 0 / 1</span>
+  </div>
+  <div class="ru-jumps" id="ruJumps" hidden></div>
+  <div class="ru-body" id="ruBody">
+    <h3 class="ru-title" id="ruTitle"></h3>
+    <div class="ru-notes" id="ruNotes"></div>
+    <div class="ru-next" id="ruNext" hidden></div>
+  </div>
+  <div class="ru-bot">
+    <button class="ru-btn ru-prev" id="ruPrev"><span>← Geri</span><small id="ruPrevSub">Önceki</small></button>
+    <button class="ru-btn ru-nextbtn" id="ruNextBtn"><span id="ruNextLbl">İleri →</span><small id="ruNextSub">Sonraki slayt</small></button>
+  </div>
+</div>
 <nav aria-label="Sunum">
   <button id="geri" aria-label="Geri" title="Geri (←)">←</button><span id="say">1 / 11</span><button id="ileri" aria-label="İleri" title="İleri (→)">→</button>
+  <button id="remoteBtn" title="Telefon kumandası (R)"><i class="dot" id="navDot"></i>Kumanda</button>
   <button id="not" title="Konuşmacı notları (N)">Notlar</button><button id="tam" title="Tam ekran (F)">Tam ekran</button>
 </nav>
 
@@ -345,8 +463,14 @@ function show(){
   world.className=(cur===3&&step?'cut ':'')+[1,2,3].filter(i=>i<=p).map(i=>'p'+i).join(' ');
   year(cur===3&&step?2061:2026);
   $('say').textContent=`${cur+1} / ${CAM.length}`;
-  try{history.replaceState(null,'','#'+(cur+1))}catch{}
+  try{
+    const u=new URL(location.href);
+    u.hash='#'+(cur+1);
+    history.replaceState(null,'',u.pathname+u.search+u.hash);
+  }catch{}
   notes();
+  if(typeof renderRemote==='function')renderRemote();
+  if(typeof broadcastState==='function')broadcastState();
 }
 function jump(i,st=0){ if(i<0||i>=CAM.length)return; if(i!==cur)arrived=performance.now()+(still?0:1300); cur=i; step=st; show() }
 function next(){ if(!t0)t0=Date.now(); step<CAM[cur][3]?(step++,show()):jump(cur+1) }
@@ -355,10 +479,12 @@ function key(e){
   if(e.ctrlKey||e.metaKey||e.altKey)return;
   const q=e.key;
   if((q===' '||q==='Enter')&&e.target.tagName==='BUTTON')return;
-  if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(q)){e.preventDefault();next()}
-  else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(q)){e.preventDefault();prev()}
-  else if(q==='Home')jump(0); else if(q==='End')jump(CAM.length-1);
+  if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(q)){e.preventDefault();isRemote?remoteNext():next()}
+  else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(q)){e.preventDefault();isRemote?remotePrev():prev()}
+  else if(q==='Home')isRemote?remoteJump(0):jump(0); else if(q==='End')isRemote?remoteJump(CAM.length-1):jump(CAM.length-1);
   else if(q==='n'||q==='N')openNotes(); else if(q==='f'||q==='F')full();
+  else if(q==='r'||q==='R')toggleRemotePanel();
+  else if(q==='Escape'&&!$('remotePanel').hidden)closeRemotePanel();
 }
 function full(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.().catch(()=>{})}
 
@@ -423,9 +549,424 @@ let idleT; const wake=()=>{document.body.classList.remove('idle');clearTimeout(i
 ['pointermove','pointerdown'].forEach(e=>addEventListener(e,wake)); wake();
 addEventListener('resize',fit); addEventListener('keydown',key);
 addEventListener('hashchange',()=>{const h=parseInt(location.hash.slice(1));if(h>0&&h-1!==cur)jump(h-1)});
-[['ileri',next],['geri',prev],['not',openNotes],['tam',full]].forEach(([i,f])=>$(i).onclick=e=>{f();if(e.detail)$(i).blur()});
+[['ileri',next],['geri',prev],['remoteBtn',toggleRemotePanel],['not',openNotes],['tam',full]].forEach(([i,f])=>$(i).onclick=e=>{f();if(e.detail)$(i).blur()});
 ['b2061','bfilt','benerji'].forEach(i=>$(i).onclick=next);
-fit(); const h=parseInt(location.hash.slice(1)); if(h>0&&h<=CAM.length)cur=h-1; show(); requestAnimationFrame(frame);
+
+/* ---------- uzaktan kumanda ---------- */
+const STEP_LABELS={
+  3:['2061\'e git →'],
+  5:['1. Mikrofiltre →','2. Ters ozmoz →','3. UV ışığı →'],
+  7:['3,5 kWh elektrik ver →']
+};
+const TITLES=secs.map((el,i)=>{
+  const h=el.querySelector('h1,h2');
+  return h?h.textContent.replace(/\s+/g,' ').trim():`Slayt ${i+1}`;
+});
+const params=new URLSearchParams(location.search);
+let isRemote=params.get('kumanda')==='1'||params.get('mod')==='kumanda';
+let room=(params.get('oda')||'').replace(/[^a-zA-Z0-9_-]/g,'').slice(0,24);
+if(!room){
+  room=String(1000+Math.floor(Math.random()*9000));
+  try{
+    const u=new URL(location.href);
+    u.searchParams.set('oda',room);
+    history.replaceState(null,'',u.pathname+u.search+u.hash);
+  }catch{}
+}
+let remoteFontSize=21;
+let toastT=0;
+let peerSeenAt=0;
+let lastSeq=-1;
+let syncMode='init'; // init | supabase | poll | offline
+let ws=null, wsRef=1, wsHb=0, wsRetry=0, wsJoined=false, pollT=0, wakeLock=null;
+let suppressingBroadcast=false;
+
+function toast(msg){
+  const el=$('rtoast');
+  if(!el)return;
+  el.textContent=msg;
+  el.classList.add('on');
+  clearTimeout(toastT);
+  toastT=setTimeout(()=>el.classList.remove('on'),2400);
+}
+function remoteUrl(){
+  const u=new URL(location.href);
+  u.searchParams.set('oda',room);
+  u.searchParams.set('kumanda','1');
+  u.hash='';
+  return u.toString();
+}
+function presUrl(){
+  const u=new URL(location.href);
+  u.searchParams.set('oda',room);
+  u.searchParams.delete('kumanda');
+  u.searchParams.delete('mod');
+  u.hash='#'+(cur+1);
+  return u.toString();
+}
+function setRoomStatus(state,text){
+  const cls=state==='ok'?'dot ok':state==='err'?'dot err':'dot wait';
+  $('rpDot').className=cls;
+  $('ruDot').className=cls;
+  $('navDot').className=state==='ok'?'dot ok':state==='wait'?'dot wait':'dot';
+  $('rpStat').textContent=text;
+  $('ruStat').textContent=text;
+}
+function updatePresenceUI(){
+  const alive=Date.now()-peerSeenAt<12000;
+  if(syncMode==='offline'){
+    setRoomStatus('err','Sunucu yok (file://)');
+    return;
+  }
+  if(syncMode==='supabase'&&!wsJoined){
+    setRoomStatus('wait','Bağlanıyor...');
+    return;
+  }
+  if(alive){
+    setRoomStatus('ok',isRemote?'PC bağlı':'Telefon bağlı');
+  } else {
+    setRoomStatus('wait',isRemote?'PC bekleniyor':'Telefon bekleniyor');
+  }
+}
+function updatePanelInfo(){
+  $('rpCode').textContent=room;
+  $('rpUrl').value=remoteUrl();
+  $('rpMode').textContent=syncMode==='supabase'?'Anlık (WebSocket)':syncMode==='poll'?'Yerel senkron':syncMode==='offline'?'Çevrimdışı':'';
+}
+function toggleRemotePanel(){
+  if(isRemote)return;
+  const panel=$('remotePanel');
+  if(!panel.hidden){closeRemotePanel();return}
+  updatePanelInfo();
+  updatePresenceUI();
+  panel.hidden=false;
+}
+function closeRemotePanel(){
+  $('remotePanel').hidden=true;
+}
+function setRemoteMode(on){
+  isRemote=on;
+  document.body.classList.toggle('remote-mode',on);
+  $('remoteUI').hidden=!on;
+  try{
+    history.replaceState(null,'',on?remoteUrl():presUrl());
+  }catch{}
+  if(on){
+    closeRemotePanel();
+    $('notes').hidden=true;
+    requestWake();
+    renderRemote();
+  } else {
+    releaseWake();
+    fit();
+    show();
+  }
+  sendHello();
+  updatePresenceUI();
+}
+function renderRemote(){
+  if(!isRemote)return;
+  const total=CAM.length, maxStep=CAM[cur][3];
+  $('ruSlide').textContent=`Slayt ${cur+1} / ${total}`;
+  $('ruClock').textContent=clock();
+  const stEl=$('ruStep');
+  if(maxStep>0){
+    stEl.hidden=false;
+    stEl.textContent=`Adım ${step} / ${maxStep}`;
+  } else {
+    stEl.hidden=true;
+  }
+  $('ruTitle').textContent=TITLES[cur];
+  const nEl=$('ruNotes');
+  nEl.style.setProperty('--rfs',remoteFontSize+'px');
+  nEl.textContent='';
+  (NOTLAR[cur]||'').split('\n').forEach(line=>{
+    const trimmed=line.trim();
+    if(!trimmed)return;
+    if(trimmed.startsWith('[→')){
+      const cue=document.createElement('div');
+      cue.className='ru-cue';
+      cue.textContent=trimmed.replace(/^\[|\]$/g,'');
+      nEl.append(cue);
+    } else {
+      const p=document.createElement('p');
+      p.textContent=trimmed;
+      nEl.append(p);
+    }
+  });
+  const nxEl=$('ruNext');
+  if(cur<total-1){
+    nxEl.hidden=false;
+    nxEl.textContent='';
+    const b=document.createElement('b');
+    b.textContent=`Sonraki (${cur+2} / ${total})`;
+    const sp=document.createElement('span');
+    sp.textContent=TITLES[cur+1];
+    nxEl.append(b,sp);
+  } else {
+    nxEl.hidden=true;
+  }
+  const prevBtn=$('ruPrev'), nextBtn=$('ruNextBtn');
+  prevBtn.disabled=cur===0&&step===0;
+  $('ruPrevSub').textContent=step>0?`Adım ${step-1}`:cur>0?`Slayt ${cur}`:'Başlangıç';
+  const stepLabel=step<maxStep?STEP_LABELS[cur]?.[step]:null;
+  if(stepLabel){
+    nextBtn.disabled=false;
+    nextBtn.classList.add('step');
+    $('ruNextLbl').textContent=stepLabel;
+    $('ruNextSub').textContent=`Adım ${step+1} / ${maxStep}`;
+  } else {
+    nextBtn.classList.remove('step');
+    nextBtn.disabled=cur>=total-1;
+    $('ruNextLbl').textContent=cur>=total-1?'Bitti':'İleri →';
+    $('ruNextSub').textContent=cur>=total-1?'Son slayt':`Slayt ${cur+2} / ${total}`;
+  }
+  const jb=$('ruJumps');
+  if(!jb.children.length){
+    for(let i=0;i<total;i++){
+      const b=document.createElement('button');
+      b.textContent=String(i+1);
+      b.onclick=()=>{remoteJump(i,0);jb.hidden=true};
+      jb.append(b);
+    }
+  }
+  [...jb.children].forEach((b,i)=>b.classList.toggle('on',i===cur));
+}
+async function requestWake(){
+  try{
+    if('wakeLock' in navigator&&!wakeLock){
+      wakeLock=await navigator.wakeLock.request('screen');
+      wakeLock.addEventListener('release',()=>{wakeLock=null});
+    }
+  }catch{}
+}
+function releaseWake(){
+  try{wakeLock?.release?.()}catch{}
+  wakeLock=null;
+}
+function vibrate(ms=15){try{navigator.vibrate?.(ms)}catch{}}
+function remoteNext(){
+  vibrate(15);
+  next();
+  sendCmd('state');
+}
+function remotePrev(){
+  vibrate(12);
+  prev();
+  sendCmd('state');
+}
+function remoteJump(i,st=0){
+  vibrate(15);
+  jump(i,st);
+  sendCmd('state');
+}
+function applyRemoteState(msg){
+  if(!msg||typeof msg!=='object')return;
+  const s=Number(msg.slide), st=Number(msg.step), nt=Number(msg.t0);
+  if(Number.isFinite(nt)&&nt>0&&(!t0||nt<t0))t0=Math.floor(nt);
+  if(Number.isFinite(s)&&s>=0&&s<CAM.length){
+    const targetStep=Number.isFinite(st)?Math.max(0,Math.min(CAM[s][3],Math.round(st))):0;
+    if(s!==cur||targetStep!==step){
+      suppressingBroadcast=true;
+      jump(s,targetStep);
+      suppressingBroadcast=false;
+    } else if(isRemote){
+      renderRemote();
+    }
+  }
+}
+function markPeer(role){
+  const wasAlive=Date.now()-peerSeenAt<12000;
+  if(role&&role!==(isRemote?'phone':'pc')){
+    peerSeenAt=Date.now();
+    if(!wasAlive)toast(isRemote?'PC bağlandı':'Telefon bağlandı');
+    updatePresenceUI();
+  }
+}
+function sendPayload(payload){
+  if(syncMode==='supabase'){
+    if(!ws||ws.readyState!==1||!wsJoined)return;
+    try{
+      ws.send(JSON.stringify({
+        topic:'realtime:proje-'+room,
+        event:'broadcast',
+        payload:{type:'broadcast',event:'sync',payload},
+        ref:String(++wsRef)
+      }));
+    }catch{}
+  } else if(syncMode==='poll'){
+    fetch('/api/proje-remote',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({room,role:isRemote?'phone':'pc',...payload})
+    }).then(r=>r.ok?r.json():null).then(d=>{
+      if(!d)return;
+      if(isRemote?d.pcConnected:d.phoneConnected)markPeer(isRemote?'pc':'phone');
+      if(d.state&&typeof d.state.seq==='number')lastSeq=Math.max(lastSeq,d.state.seq);
+    }).catch(()=>{});
+  }
+}
+function broadcastState(){
+  if(suppressingBroadcast||syncMode==='init'||syncMode==='offline')return;
+  if(isRemote)return;
+  sendPayload({type:'state',role:'pc',slide:cur,step,t0});
+}
+function sendCmd(type){
+  if(syncMode==='init'||syncMode==='offline')return;
+  sendPayload({type,role:isRemote?'phone':'pc',slide:cur,step,t0});
+}
+function sendHello(){
+  if(syncMode==='init'||syncMode==='offline')return;
+  sendPayload({type:'hello',role:isRemote?'phone':'pc',slide:cur,step,t0});
+}
+function stopSync(){
+  clearInterval(wsHb); wsHb=0;
+  clearTimeout(wsRetry); wsRetry=0;
+  clearInterval(pollT); pollT=0;
+  wsJoined=false;
+  if(ws){try{ws.close()}catch{} ws=null}
+}
+function connectSupabase(url,key){
+  stopSync();
+  syncMode='supabase';
+  updatePanelInfo();
+  const wsUrl=url.replace(/^https:/,'wss:')+'/realtime/v1/websocket?apikey='+encodeURIComponent(key)+'&vsn=1.0.0';
+  try{ws=new WebSocket(wsUrl)}catch{updatePresenceUI();return}
+  ws.onopen=()=>{
+    ws.send(JSON.stringify({
+      topic:'realtime:proje-'+room,
+      event:'phx_join',
+      payload:{config:{broadcast:{self:false,ack:false}}},
+      ref:String(++wsRef)
+    }));
+    wsHb=setInterval(()=>{
+      if(ws&&ws.readyState===1){
+        ws.send(JSON.stringify({topic:'phoenix',event:'heartbeat',payload:{},ref:String(++wsRef)}));
+        sendPayload({type:'ping',role:isRemote?'phone':'pc'});
+      }
+    },10000);
+  };
+  ws.onmessage=ev=>{
+    let data; try{data=JSON.parse(ev.data)}catch{return}
+    if(data.event==='phx_reply'&&data.topic==='realtime:proje-'+room&&data.payload?.status==='ok'){
+      wsJoined=true;
+      updatePresenceUI();
+      sendHello();
+      if(!isRemote)broadcastState();
+      return;
+    }
+    if(data.event==='broadcast'&&data.payload?.event==='sync'){
+      const p=data.payload.payload;
+      if(!p||p.role===(isRemote?'phone':'pc'))return;
+      markPeer(p.role);
+      if(p.type==='hello'){
+        if(!isRemote)broadcastState();
+      } else if(p.type==='state'){
+        applyRemoteState(p);
+      }
+    }
+  };
+  ws.onclose=()=>{
+    wsJoined=false;
+    clearInterval(wsHb); wsHb=0;
+    updatePresenceUI();
+    wsRetry=setTimeout(()=>connectSupabase(url,key),2000);
+  };
+  ws.onerror=()=>{try{ws.close()}catch{}};
+}
+function startPolling(){
+  stopSync();
+  syncMode='poll';
+  updatePanelInfo();
+  const tick=()=>{
+    fetch('/api/proje-remote?room='+encodeURIComponent(room),{cache:'no-store'})
+      .then(r=>r.ok?r.json():null)
+      .then(d=>{
+        if(!d)return;
+        if(isRemote?d.pcConnected:d.phoneConnected)markPeer(isRemote?'pc':'phone');
+        else updatePresenceUI();
+        if(d.state&&typeof d.state.seq==='number'&&d.state.seq>lastSeq){
+          lastSeq=d.state.seq;
+          applyRemoteState(d.state);
+        }
+      }).catch(()=>{});
+  };
+  sendHello();
+  if(!isRemote)broadcastState();
+  tick();
+  pollT=setInterval(tick,350);
+}
+let supaCfg=null;
+function initSync(){
+  if(location.protocol==='file:'){
+    syncMode='offline';
+    updatePanelInfo();
+    updatePresenceUI();
+    return;
+  }
+  fetch('/api/proje-remote?config=1',{cache:'no-store'})
+    .then(r=>r.ok?r.json():{mode:'poll'})
+    .then(cfg=>{
+      if(cfg&&cfg.mode==='supabase'&&cfg.url&&cfg.key){
+        supaCfg=cfg;
+        connectSupabase(cfg.url,cfg.key);
+      } else {
+        startPolling();
+      }
+    })
+    .catch(()=>startPolling());
+}
+function regenerateRoom(){
+  room=String(1000+Math.floor(Math.random()*9000));
+  peerSeenAt=0; lastSeq=-1;
+  try{
+    const u=new URL(location.href);
+    u.searchParams.set('oda',room);
+    history.replaceState(null,'',u.pathname+u.search+u.hash);
+  }catch{}
+  updatePanelInfo();
+  if(supaCfg)connectSupabase(supaCfg.url,supaCfg.key);
+  else if(syncMode==='poll')startPolling();
+  toast('Yeni oda: '+room);
+}
+
+$('rpClose').onclick=closeRemotePanel;
+$('rpDone').onclick=closeRemotePanel;
+$('remotePanel').onclick=e=>{if(e.target===$('remotePanel'))closeRemotePanel()};
+$('rpNew').onclick=regenerateRoom;
+$('rpCopy').onclick=async()=>{
+  const url=remoteUrl();
+  try{
+    await navigator.clipboard.writeText(url);
+    toast('Link kopyalandı');
+  }catch{
+    $('rpUrl').select();
+    toast('Link seçildi, kopyala');
+  }
+};
+$('rpSwitch').onclick=()=>setRemoteMode(true);
+$('ruToPres').onclick=()=>setRemoteMode(false);
+$('ruPrev').onclick=remotePrev;
+$('ruNextBtn').onclick=remoteNext;
+$('ruFsMinus').onclick=()=>{remoteFontSize=Math.max(15,remoteFontSize-2);$('ruNotes').style.setProperty('--rfs',remoteFontSize+'px')};
+$('ruFsPlus').onclick=()=>{remoteFontSize=Math.min(34,remoteFontSize+2);$('ruNotes').style.setProperty('--rfs',remoteFontSize+'px')};
+$('ruJumpBtn').onclick=()=>{$('ruJumps').hidden=!$('ruJumps').hidden};
+setInterval(()=>{
+  if(isRemote)$('ruClock').textContent=clock();
+  updatePresenceUI();
+},1000);
+document.addEventListener('visibilitychange',()=>{
+  if(!document.hidden){
+    if(isRemote)requestWake();
+    if(supaCfg&&(!ws||ws.readyState>1))connectSupabase(supaCfg.url,supaCfg.key);
+  }
+});
+
+fit(); const h=parseInt(location.hash.slice(1)); if(h>0&&h<=CAM.length)cur=h-1;
+if(isRemote){document.body.classList.add('remote-mode');$('remoteUI').hidden=false;requestWake()}
+show();
+initSync();
+requestAnimationFrame(frame);
 }
 </script>
 </body>
