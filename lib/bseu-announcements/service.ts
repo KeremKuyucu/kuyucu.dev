@@ -118,9 +118,7 @@ export function isMissingTableError(err: unknown): boolean {
 export function getBseuEnvStatus(): BseuEnvStatus {
     return {
         discordWebhookConfigured: Boolean((process.env.BSEU_DISCORD_WEBHOOK_URL || "").trim()),
-        resendConfigured: Boolean(
-            (process.env.RESEND_TOKEN || process.env.RESEND_API_KEY || "").trim(),
-        ),
+        resendConfigured: Boolean((process.env.RESEND_API_KEY || "").trim()),
         cronSecretConfigured: Boolean((process.env.CRON_SECRET || "").trim()),
     };
 }

@@ -690,7 +690,7 @@ export default function BseuAnnouncementsManager({
                     )}
                     {!envStatus.resendConfigured && (
                         <span>
-                            • <code>RESEND_TOKEN</code> tanımlı değil
+                            • <code>RESEND_API_KEY</code> tanımlı değil
                         </span>
                     )}
                     {!envStatus.cronSecretConfigured && (

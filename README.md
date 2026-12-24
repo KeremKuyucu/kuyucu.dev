@@ -94,7 +94,7 @@ Configure these in `.env.local` for local development (or in your hosting provid
 | Variable | Description |
 | --- | --- |
 | `CRON_SECRET` | Bearer secret authorizing scheduled `/api/monitor` cron requests |
-| `RESEND_TOKEN` | Resend API key for alert emails (or `RESEND_API_KEY`) |
+| `RESEND_API_KEY` | Resend API key for alert emails |
 | `NOTIFICATION_FROM_EMAIL` | Verified sender address for outgoing notifications |
 | `NOTIFICATION_TO_EMAIL` | Default recipient address for alert notifications |
 

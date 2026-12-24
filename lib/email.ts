@@ -32,14 +32,14 @@ export async function sendEmail({
     text,
     replyTo,
 }: SendEmailOptions): Promise<{ success: boolean; data?: unknown; error?: string }> {
-    const resendToken = (process.env.RESEND_TOKEN || process.env.RESEND_API_KEY || "").trim();
+    const resendApiKey = (process.env.RESEND_API_KEY || "").trim();
     const defaultTo = (process.env.NOTIFICATION_TO_EMAIL || "").trim();
     const fromEmail = (process.env.NOTIFICATION_FROM_EMAIL || "").trim();
 
     const recipients = to ? (Array.isArray(to) ? to : [to]) : defaultTo ? [defaultTo] : [];
 
-    if (!resendToken) {
-        console.warn("[email] RESEND_TOKEN veya RESEND_API_KEY tanımlanmamış. E-posta gönderilemedi.");
+    if (!resendApiKey) {
+        console.warn("[email] RESEND_API_KEY tanımlanmamış. E-posta gönderilemedi.");
         return { success: false, error: "Resend API anahtarı bulunamadı" };
     }
 
@@ -73,7 +73,7 @@ export async function sendEmail({
             method: "POST",
             signal: AbortSignal.timeout(4_000),
             headers: {
-                Authorization: `Bearer ${resendToken}`,
+                Authorization: `Bearer ${resendApiKey}`,
                 "Content-Type": "application/json",
             },
             body: JSON.stringify(payload),
