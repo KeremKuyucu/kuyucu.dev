@@ -136,6 +136,21 @@ body.remote-mode.idle{cursor:auto}
 .ru-nextbtn{background:var(--red);color:#fff;box-shadow:0 6px 20px #cf123055}
 .ru-nextbtn.step{background:var(--water);box-shadow:0 6px 20px #0a78bd55}
 .ru-btn small{font-size:13px;font-weight:600;opacity:.9}
+#remoteGate{position:fixed;inset:0;z-index:45;display:grid;place-items:center;padding:20px;background:linear-gradient(180deg,#2b070e 0%,#1a0408 100%);color:var(--paper)}
+#remoteGate[hidden]{display:none}
+.rg-card{width:min(420px,100%);background:#2f0a12;border:1px solid #ffffff24;border-radius:22px;padding:28px 24px;text-align:center;box-shadow:0 24px 60px #0009}
+.rg-badge{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:#ffffff12;font-size:13px;font-weight:700;color:#ffdca3;margin-bottom:14px}
+.rg-card h2{font-size:30px;line-height:1.15;margin:0 0 10px;color:#fff6e5}
+.rg-card p{font-size:17px;line-height:1.5;color:#e7c9aa;margin:0 0 22px}
+.rg-actions{display:flex;flex-direction:column;gap:10px}
+.rg-google{display:inline-flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:15px 18px;border-radius:12px;border:0;background:#fff;color:#1d0509;font:700 17px/1 Bahnschrift,"DIN Alternate","Segoe UI",sans-serif;text-decoration:none;cursor:pointer}
+.rg-google:active{transform:scale(.98)}
+.rg-sec{display:inline-flex;align-items:center;justify-content:center;width:100%;padding:13px 16px;border-radius:12px;border:1px solid #ffffff26;background:transparent;color:var(--paper);font:700 15px/1 Bahnschrift,"DIN Alternate","Segoe UI",sans-serif;text-decoration:none;cursor:pointer}
+.rg-sec[hidden],.rg-google[hidden]{display:none}
+.rauth-box{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#3a0a12;color:var(--paper);border-radius:14px;padding:13px 16px;margin-bottom:12px}
+.rauth-box small{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;opacity:.72}
+.rauth-box strong{font-size:18px;line-height:1.25}
+.rbtn[hidden]{display:none}
 @media(prefers-reduced-motion:reduce){#world,section,.a,.bar i,.cube i{transition:none!important}.flow{animation:none}section.on .bend{animation:none;stroke-dashoffset:0}}
 </style>
 </head>
@@ -256,12 +271,12 @@ body.remote-mode.idle{cursor:auto}
       <button class="rx" id="rpClose" aria-label="Kapat">×</button>
     </div>
     <div class="rstat">
-      <span><i class="dot wait" id="rpDot"></i><span id="rpStat">Bağlantı hazırlanıyor...</span></span>
+      <span><i class="dot wait" id="rpDot"></i><span id="rpStat">Yetki kontrol ediliyor...</span></span>
       <span id="rpMode" style="opacity:.7;font-size:13px"></span>
     </div>
-    <div class="rcode">
-      <div><small>Oda kodu</small><strong id="rpCode">----</strong></div>
-      <button class="rbtn" id="rpNew">Yeni kod</button>
+    <div class="rauth-box">
+      <div><small>Sabit kumanda</small><strong id="rpAuthInfo">Google yönetici doğrulaması</strong></div>
+      <a class="rbtn pri" id="rpLogin" href="/api/proje-remote/auth?next=%2Fproje" hidden style="text-decoration:none;white-space:nowrap">Google ile giriş</a>
     </div>
     <div class="rurl">
       <input id="rpUrl" type="text" readonly aria-label="Telefon bağlantı adresi">
@@ -270,6 +285,18 @@ body.remote-mode.idle{cursor:auto}
     <div class="rbtns">
       <button class="rbtn alt" id="rpSwitch">Bu cihazda kumanda aç</button>
       <button class="rbtn" id="rpDone">Tamam</button>
+    </div>
+  </div>
+</div>
+<div id="remoteGate" hidden>
+  <div class="rg-card">
+    <div class="rg-badge"><i class="dot wait" id="rgDot"></i><span id="rgBadge">Yetki kontrolü</span></div>
+    <h2 id="rgTitle">Kontrol ediliyor...</h2>
+    <p id="rgDesc">Kumanda oturumu doğrulanıyor.</p>
+    <div class="rg-actions">
+      <a class="rg-google" id="rgLogin" href="/api/proje-remote/auth?next=%2Fkumanda" hidden>Google ile giriş yap</a>
+      <button class="rg-sec" id="rgRetry" hidden>Tekrar dene</button>
+      <a class="rg-sec" id="rgBack" href="/proje">Sunuma dön</a>
     </div>
   </div>
 </div>
@@ -477,6 +504,7 @@ function next(){ if(!t0)t0=Date.now(); step<CAM[cur][3]?(step++,show()):jump(cur
 function prev(){ step>0?(step--,show()):cur>0&&jump(cur-1,CAM[cur-1][3]) }
 function key(e){
   if(e.ctrlKey||e.metaKey||e.altKey)return;
+  if(isRemote&&authState!=='ok')return;
   const q=e.key;
   if((q===' '||q==='Enter')&&e.target.tagName==='BUTTON')return;
   if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(q)){e.preventDefault();isRemote?remoteNext():next()}
@@ -563,21 +591,16 @@ const TITLES=secs.map((el,i)=>{
   return h?h.textContent.replace(/\s+/g,' ').trim():`Slayt ${i+1}`;
 });
 const params=new URLSearchParams(location.search);
-let isRemote=params.get('kumanda')==='1'||params.get('mod')==='kumanda';
-let room=(params.get('oda')||'').replace(/[^a-zA-Z0-9_-]/g,'').slice(0,24);
-if(!room){
-  room=String(1000+Math.floor(Math.random()*9000));
-  try{
-    const u=new URL(location.href);
-    u.searchParams.set('oda',room);
-    history.replaceState(null,'',u.pathname+u.search+u.hash);
-  }catch{}
-}
+let isRemote=location.pathname.replace(/\/+$/,'')==='/kumanda'||params.get('kumanda')==='1'||params.get('mod')==='kumanda';
+const customRoom=(params.get('oda')||'').replace(/[^a-zA-Z0-9_-]/g,'').slice(0,24);
+let room=customRoom||'ana';
+let channelName='';
+let authState='checking'; // checking | ok | unauth | offline
 let remoteFontSize=21;
 let toastT=0;
 let peerSeenAt=0;
 let lastSeq=-1;
-let syncMode='init'; // init | supabase | poll | offline
+let syncMode='init'; // init | supabase | poll | offline | unauth
 let ws=null, wsRef=1, wsHb=0, wsRetry=0, wsJoined=false, pollT=0, wakeLock=null;
 let suppressingBroadcast=false;
 
@@ -589,20 +612,46 @@ function toast(msg){
   clearTimeout(toastT);
   toastT=setTimeout(()=>el.classList.remove('on'),2400);
 }
+function authUrl(nextPath){
+  return '/api/proje-remote/auth?next='+encodeURIComponent(nextPath);
+}
 function remoteUrl(){
-  const u=new URL(location.href);
-  u.searchParams.set('oda',room);
-  u.searchParams.set('kumanda','1');
-  u.hash='';
+  if(location.protocol==='file:')return location.href;
+  const u=new URL('/kumanda',location.origin);
+  if(customRoom)u.searchParams.set('oda',customRoom);
   return u.toString();
 }
 function presUrl(){
-  const u=new URL(location.href);
-  u.searchParams.set('oda',room);
-  u.searchParams.delete('kumanda');
-  u.searchParams.delete('mod');
+  if(location.protocol==='file:')return location.href;
+  const u=new URL('/proje',location.origin);
+  if(customRoom)u.searchParams.set('oda',customRoom);
   u.hash='#'+(cur+1);
   return u.toString();
+}
+function showGate(mode,title,desc){
+  const gate=$('remoteGate');
+  const dot=$('rgDot');
+  const badge=$('rgBadge');
+  $('rgTitle').textContent=title;
+  $('rgDesc').textContent=desc;
+  $('rgLogin').href=authUrl('/kumanda'+(customRoom?'?oda='+encodeURIComponent(customRoom):''));
+  $('rgBack').href=presUrl();
+  if(mode==='checking'){
+    dot.className='dot wait'; badge.textContent='Yetki kontrolü';
+    $('rgLogin').hidden=true; $('rgRetry').hidden=true;
+  } else if(mode==='unauth'){
+    dot.className='dot err'; badge.textContent='Yetkili girişi gerekli';
+    $('rgLogin').hidden=false; $('rgRetry').hidden=false;
+  } else if(mode==='offline'){
+    dot.className='dot err'; badge.textContent='Sunucu yok';
+    $('rgLogin').hidden=true; $('rgRetry').hidden=false;
+  }
+  gate.hidden=false;
+  $('remoteUI').hidden=true;
+}
+function hideGate(){
+  $('remoteGate').hidden=true;
+  if(isRemote)$('remoteUI').hidden=false;
 }
 function setRoomStatus(state,text){
   const cls=state==='ok'?'dot ok':state==='err'?'dot err':'dot wait';
@@ -614,6 +663,14 @@ function setRoomStatus(state,text){
 }
 function updatePresenceUI(){
   const alive=Date.now()-peerSeenAt<12000;
+  if(authState==='checking'){
+    setRoomStatus('wait','Yetki kontrol ediliyor...');
+    return;
+  }
+  if(authState==='unauth'){
+    setRoomStatus('err','Giriş gerekli');
+    return;
+  }
   if(syncMode==='offline'){
     setRoomStatus('err','Sunucu yok (file://)');
     return;
@@ -629,9 +686,25 @@ function updatePresenceUI(){
   }
 }
 function updatePanelInfo(){
-  $('rpCode').textContent=room;
   $('rpUrl').value=remoteUrl();
-  $('rpMode').textContent=syncMode==='supabase'?'Anlık (WebSocket)':syncMode==='poll'?'Yerel senkron':syncMode==='offline'?'Çevrimdışı':'';
+  $('rpLogin').href=authUrl('/proje'+(customRoom?'?oda='+encodeURIComponent(customRoom):''));
+  if(authState==='ok'){
+    $('rpAuthInfo').textContent='Yönetici JWT doğrulandı';
+    $('rpLogin').hidden=true;
+    $('rpMode').textContent=syncMode==='supabase'?'Anlık (WebSocket)':syncMode==='poll'?'Yerel senkron':'';
+  } else if(authState==='unauth'){
+    $('rpAuthInfo').textContent='Kumanda için giriş yap';
+    $('rpLogin').hidden=false;
+    $('rpMode').textContent='Korumalı';
+  } else if(authState==='offline'){
+    $('rpAuthInfo').textContent='Sunucu üzerinden açılmalı';
+    $('rpLogin').hidden=true;
+    $('rpMode').textContent='Çevrimdışı';
+  } else {
+    $('rpAuthInfo').textContent='Kontrol ediliyor...';
+    $('rpLogin').hidden=true;
+    $('rpMode').textContent='';
+  }
 }
 function toggleRemotePanel(){
   if(isRemote)return;
@@ -647,16 +720,27 @@ function closeRemotePanel(){
 function setRemoteMode(on){
   isRemote=on;
   document.body.classList.toggle('remote-mode',on);
-  $('remoteUI').hidden=!on;
   try{
     history.replaceState(null,'',on?remoteUrl():presUrl());
   }catch{}
   if(on){
     closeRemotePanel();
     $('notes').hidden=true;
-    requestWake();
-    renderRemote();
+    if(authState==='ok'){
+      hideGate();
+      requestWake();
+      renderRemote();
+    } else if(authState==='unauth'){
+      const authErr=params.get('error');
+      showGate('unauth','Kumanda kilitli',authErr==='unauthorized'?'Bu Google hesabı yönetici yetkisine sahip değil.':'Sabit kumandayı açmak için yetkili Google hesabınla giriş yap.');
+    } else if(authState==='offline'){
+      showGate('offline','Sunucu bağlantısı yok','Bu sayfa doğrudan dosya olarak açıldığı için doğrulama yapılamıyor.');
+    } else {
+      showGate('checking','Kontrol ediliyor...','Kumanda oturumu doğrulanıyor.');
+    }
   } else {
+    hideGate();
+    $('remoteUI').hidden=true;
     releaseWake();
     fit();
     show();
@@ -784,11 +868,12 @@ function markPeer(role){
   }
 }
 function sendPayload(payload){
+  if(authState!=='ok')return;
   if(syncMode==='supabase'){
-    if(!ws||ws.readyState!==1||!wsJoined)return;
+    if(!ws||ws.readyState!==1||!wsJoined||!channelName)return;
     try{
       ws.send(JSON.stringify({
-        topic:'realtime:proje-'+room,
+        topic:'realtime:'+channelName,
         event:'broadcast',
         payload:{type:'broadcast',event:'sync',payload},
         ref:String(++wsRef)
@@ -797,9 +882,13 @@ function sendPayload(payload){
   } else if(syncMode==='poll'){
     fetch('/api/proje-remote',{
       method:'POST',
+      credentials:'include',
       headers:{'Content-Type':'application/json'},
       body:JSON.stringify({room,role:isRemote?'phone':'pc',...payload})
-    }).then(r=>r.ok?r.json():null).then(d=>{
+    }).then(r=>{
+      if(r.status===401){handleUnauth();return null}
+      return r.ok?r.json():null;
+    }).then(d=>{
       if(!d)return;
       if(isRemote?d.pcConnected:d.phoneConnected)markPeer(isRemote?'pc':'phone');
       if(d.state&&typeof d.state.seq==='number')lastSeq=Math.max(lastSeq,d.state.seq);
@@ -807,17 +896,27 @@ function sendPayload(payload){
   }
 }
 function broadcastState(){
-  if(suppressingBroadcast||syncMode==='init'||syncMode==='offline')return;
+  if(suppressingBroadcast||authState!=='ok'||syncMode==='init'||syncMode==='offline'||syncMode==='unauth')return;
   if(isRemote)return;
   sendPayload({type:'state',role:'pc',slide:cur,step,t0});
 }
 function sendCmd(type){
-  if(syncMode==='init'||syncMode==='offline')return;
+  if(authState!=='ok'||syncMode==='init'||syncMode==='offline'||syncMode==='unauth')return;
   sendPayload({type,role:isRemote?'phone':'pc',slide:cur,step,t0});
 }
 function sendHello(){
-  if(syncMode==='init'||syncMode==='offline')return;
+  if(authState!=='ok'||syncMode==='init'||syncMode==='offline'||syncMode==='unauth')return;
   sendPayload({type:'hello',role:isRemote?'phone':'pc',slide:cur,step,t0});
+}
+function handleUnauth(){
+  stopSync();
+  authState='unauth';
+  syncMode='unauth';
+  updatePanelInfo();
+  updatePresenceUI();
+  if(isRemote){
+    showGate('unauth','Kumanda kilitli','Oturum doğrulaması gerekli. Devam etmek için yetkili Google hesabınla giriş yap.');
+  }
 }
 function stopSync(){
   clearInterval(wsHb); wsHb=0;
@@ -834,7 +933,7 @@ function connectSupabase(url,key){
   try{ws=new WebSocket(wsUrl)}catch{updatePresenceUI();return}
   ws.onopen=()=>{
     ws.send(JSON.stringify({
-      topic:'realtime:proje-'+room,
+      topic:'realtime:'+channelName,
       event:'phx_join',
       payload:{config:{broadcast:{self:false,ack:false}}},
       ref:String(++wsRef)
@@ -848,7 +947,7 @@ function connectSupabase(url,key){
   };
   ws.onmessage=ev=>{
     let data; try{data=JSON.parse(ev.data)}catch{return}
-    if(data.event==='phx_reply'&&data.topic==='realtime:proje-'+room&&data.payload?.status==='ok'){
+    if(data.event==='phx_reply'&&data.topic==='realtime:'+channelName&&data.payload?.status==='ok'){
       wsJoined=true;
       updatePresenceUI();
       sendHello();
@@ -870,7 +969,7 @@ function connectSupabase(url,key){
     wsJoined=false;
     clearInterval(wsHb); wsHb=0;
     updatePresenceUI();
-    wsRetry=setTimeout(()=>connectSupabase(url,key),2000);
+    if(authState==='ok')wsRetry=setTimeout(()=>connectSupabase(url,key),2000);
   };
   ws.onerror=()=>{try{ws.close()}catch{}};
 }
@@ -879,8 +978,11 @@ function startPolling(){
   syncMode='poll';
   updatePanelInfo();
   const tick=()=>{
-    fetch('/api/proje-remote?room='+encodeURIComponent(room),{cache:'no-store'})
-      .then(r=>r.ok?r.json():null)
+    fetch('/api/proje-remote?room='+encodeURIComponent(room),{cache:'no-store',credentials:'include'})
+      .then(r=>{
+        if(r.status===401){handleUnauth();return null}
+        return r.ok?r.json():null;
+      })
       .then(d=>{
         if(!d)return;
         if(isRemote?d.pcConnected:d.phoneConnected)markPeer(isRemote?'pc':'phone');
@@ -899,41 +1001,55 @@ function startPolling(){
 let supaCfg=null;
 function initSync(){
   if(location.protocol==='file:'){
+    authState='offline';
     syncMode='offline';
     updatePanelInfo();
     updatePresenceUI();
+    if(isRemote)showGate('offline','Sunucu bağlantısı yok','Bu sayfa doğrudan dosya olarak açıldığı için doğrulama yapılamıyor.');
     return;
   }
-  fetch('/api/proje-remote?config=1',{cache:'no-store'})
-    .then(r=>r.ok?r.json():{mode:'poll'})
-    .then(cfg=>{
+  authState='checking';
+  updatePanelInfo();
+  updatePresenceUI();
+  if(isRemote)showGate('checking','Kontrol ediliyor...','Kumanda oturumu doğrulanıyor.');
+  const cfgUrl='/api/proje-remote?config=1'+(customRoom?'&room='+encodeURIComponent(customRoom):'');
+  fetch(cfgUrl,{cache:'no-store',credentials:'include'})
+    .then(async r=>{
+      if(r.status===401){
+        handleUnauth();
+        return;
+      }
+      if(!r.ok)throw new Error('config_failed');
+      const cfg=await r.json();
+      authState='ok';
+      if(cfg.room)room=cfg.room;
+      channelName=cfg.channel||('proje-'+room);
+      if(isRemote){
+        hideGate();
+        requestWake();
+        renderRemote();
+      }
       if(cfg&&cfg.mode==='supabase'&&cfg.url&&cfg.key){
         supaCfg=cfg;
         connectSupabase(cfg.url,cfg.key);
       } else {
         startPolling();
       }
+      updatePanelInfo();
     })
-    .catch(()=>startPolling());
-}
-function regenerateRoom(){
-  room=String(1000+Math.floor(Math.random()*9000));
-  peerSeenAt=0; lastSeq=-1;
-  try{
-    const u=new URL(location.href);
-    u.searchParams.set('oda',room);
-    history.replaceState(null,'',u.pathname+u.search+u.hash);
-  }catch{}
-  updatePanelInfo();
-  if(supaCfg)connectSupabase(supaCfg.url,supaCfg.key);
-  else if(syncMode==='poll')startPolling();
-  toast('Yeni oda: '+room);
+    .catch(()=>{
+      authState='unauth';
+      syncMode='unauth';
+      updatePanelInfo();
+      updatePresenceUI();
+      if(isRemote)showGate('unauth','Bağlantı doğrulanamadı','Lütfen giriş yapıp tekrar dene.');
+    });
 }
 
 $('rpClose').onclick=closeRemotePanel;
 $('rpDone').onclick=closeRemotePanel;
 $('remotePanel').onclick=e=>{if(e.target===$('remotePanel'))closeRemotePanel()};
-$('rpNew').onclick=regenerateRoom;
+$('rgRetry').onclick=initSync;
 $('rpCopy').onclick=async()=>{
   const url=remoteUrl();
   try{
@@ -952,18 +1068,18 @@ $('ruFsMinus').onclick=()=>{remoteFontSize=Math.max(15,remoteFontSize-2);$('ruNo
 $('ruFsPlus').onclick=()=>{remoteFontSize=Math.min(34,remoteFontSize+2);$('ruNotes').style.setProperty('--rfs',remoteFontSize+'px')};
 $('ruJumpBtn').onclick=()=>{$('ruJumps').hidden=!$('ruJumps').hidden};
 setInterval(()=>{
-  if(isRemote)$('ruClock').textContent=clock();
+  if(isRemote&&authState==='ok')$('ruClock').textContent=clock();
   updatePresenceUI();
 },1000);
 document.addEventListener('visibilitychange',()=>{
   if(!document.hidden){
-    if(isRemote)requestWake();
-    if(supaCfg&&(!ws||ws.readyState>1))connectSupabase(supaCfg.url,supaCfg.key);
+    if(isRemote&&authState==='ok')requestWake();
+    if(authState==='ok'&&supaCfg&&(!ws||ws.readyState>1))connectSupabase(supaCfg.url,supaCfg.key);
   }
 });
 
 fit(); const h=parseInt(location.hash.slice(1)); if(h>0&&h<=CAM.length)cur=h-1;
-if(isRemote){document.body.classList.add('remote-mode');$('remoteUI').hidden=false;requestWake()}
+if(isRemote){document.body.classList.add('remote-mode');showGate('checking','Kontrol ediliyor...','Kumanda oturumu doğrulanıyor.')}
 show();
 initSync();
 requestAnimationFrame(frame);

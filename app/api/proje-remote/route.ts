@@ -1,4 +1,6 @@
+import { createHmac } from "crypto";
 import { NextRequest, NextResponse } from "next/server";
+import { validateSession } from "@/lib/server-utils";
 
 export const dynamic = "force-dynamic";
 
@@ -12,6 +14,7 @@ type RemoteState = {
   lastPcAt: number;
 };
 
+const FIXED_ROOM = "ana";
 const ROOM_RE = /^[a-zA-Z0-9_-]{3,24}$/;
 const ROOM_TTL_MS = 1000 * 60 * 60 * 6; // 6 saat
 const MAX_ROOMS = 200;
@@ -46,6 +49,21 @@ function getSupabasePublicConfig() {
   return null;
 }
 
+function getChannelName(room: string) {
+  const secret = process.env.SUPABASE_SECRET_KEY || process.env.CRON_SECRET || "proje-remote-local";
+  const sig = createHmac("sha256", secret)
+    .update(`proje-remote:${room}`)
+    .digest("hex")
+    .slice(0, 24);
+  return `proje-${sig}`;
+}
+
+function normalizeRoom(raw?: string | null) {
+  const cleaned = (raw ?? "").trim();
+  if (!cleaned) return FIXED_ROOM;
+  return ROOM_RE.test(cleaned) ? cleaned : null;
+}
+
 function clampInt(value: unknown, min: number, max: number, fallback: number) {
   const num = Number(value);
   if (!Number.isFinite(num)) return fallback;
@@ -53,25 +71,33 @@ function clampInt(value: unknown, min: number, max: number, fallback: number) {
 }
 
 export async function GET(request: NextRequest) {
+  const isAuthorized = await validateSession(request);
+  if (!isAuthorized) {
+    return NextResponse.json(
+      { error: "Unauthorized" },
+      { status: 401, headers: { "Cache-Control": "no-store" } }
+    );
+  }
+
   const { searchParams } = new URL(request.url);
+  const room = normalizeRoom(searchParams.get("room"));
+  if (!room) {
+    return NextResponse.json({ error: "Gecersiz oda kodu" }, { status: 400 });
+  }
 
   if (searchParams.get("config") === "1") {
+    const channel = getChannelName(room);
     const supa = getSupabasePublicConfig();
     if (supa) {
       return NextResponse.json(
-        { mode: "supabase", url: supa.url, key: supa.key },
+        { mode: "supabase", url: supa.url, key: supa.key, room, channel },
         { headers: { "Cache-Control": "no-store" } }
       );
     }
     return NextResponse.json(
-      { mode: "poll" },
+      { mode: "poll", room, channel },
       { headers: { "Cache-Control": "no-store" } }
     );
-  }
-
-  const room = (searchParams.get("room") ?? "").trim();
-  if (!ROOM_RE.test(room)) {
-    return NextResponse.json({ error: "Gecersiz oda kodu" }, { status: 400 });
   }
 
   const now = Date.now();
@@ -91,6 +117,14 @@ export async function GET(request: NextRequest) {
 }
 
 export async function POST(request: NextRequest) {
+  const isAuthorized = await validateSession(request);
+  if (!isAuthorized) {
+    return NextResponse.json(
+      { error: "Unauthorized" },
+      { status: 401, headers: { "Cache-Control": "no-store" } }
+    );
+  }
+
   let body: Record<string, unknown>;
   try {
     body = (await request.json()) as Record<string, unknown>;
@@ -98,8 +132,8 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "Gecersiz JSON" }, { status: 400 });
   }
 
-  const room = typeof body.room === "string" ? body.room.trim() : "";
-  if (!ROOM_RE.test(room)) {
+  const room = normalizeRoom(typeof body.room === "string" ? body.room : null);
+  if (!room) {
     return NextResponse.json({ error: "Gecersiz oda kodu" }, { status: 400 });
   }
 

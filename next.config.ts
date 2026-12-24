@@ -54,6 +54,10 @@ const nextConfig: NextConfig = {
         source: "/proje",
         destination: "/proje.html",
       },
+      {
+        source: "/kumanda",
+        destination: "/proje.html",
+      },
     ];
   },
   async headers() {
@@ -73,6 +77,15 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/proje.html",
+        headers: [
+          {
+            key: "X-Robots-Tag",
+            value: "noindex, nofollow",
+          },
+        ],
+      },
+      {
+        source: "/kumanda",
         headers: [
           {
             key: "X-Robots-Tag",
