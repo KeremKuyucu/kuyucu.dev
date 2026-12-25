@@ -36,6 +36,32 @@ function sleep(ms: number): Promise<void> {
     return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
+function areStringArraysEqual(a: string[], b: string[]): boolean {
+    if (a.length !== b.length) return false;
+    for (let i = 0; i < a.length; i++) {
+        if (a[i] !== b[i]) return false;
+    }
+    return true;
+}
+
+function areAnnouncementListsEqual(
+    a: BseuAnnouncementItem[],
+    b: BseuAnnouncementItem[],
+): boolean {
+    if (a.length !== b.length) return false;
+    for (let i = 0; i < a.length; i++) {
+        if (
+            a[i].id !== b[i].id ||
+            a[i].date !== b[i].date ||
+            a[i].title !== b[i].title ||
+            a[i].url !== b[i].url
+        ) {
+            return false;
+        }
+    }
+    return true;
+}
+
 export function mergeKnownIds(
     currentIds: string[],
     prevIds: string[],
@@ -441,10 +467,16 @@ export async function runBseuAnnouncementCheck(options?: {
                   ? items.slice(0, 5)
                   : source.latest_items;
 
+        const nextStatus: "ok" | "error" = discordFailed > 0 ? "error" : "ok";
+        const nextError =
+            discordFailed > 0
+                ? `${discordFailed} Discord bildirimi başarısız oldu.`
+                : null;
+
         sourceResults.push({
             source_id: source.id,
             source_name: source.name,
-            status: discordFailed > 0 ? "error" : "ok",
+            status: nextStatus,
             fetched_count: items.length,
             new_count: newItems.length,
             discord_sent: discordSent,
@@ -455,20 +487,38 @@ export async function runBseuAnnouncementCheck(options?: {
                     : undefined,
         });
 
-        sourceUpdates.push({
-            id: source.id,
-            payload: {
-                known_ids: nextKnownIds,
-                latest_items: nextLatestItems,
+        const knownIdsChanged = !areStringArraysEqual(nextKnownIds, source.known_ids);
+        const latestItemsChanged = !areAnnouncementListsEqual(
+            nextLatestItems,
+            source.latest_items,
+        );
+        const statusChanged =
+            source.last_status !== nextStatus || (source.last_error ?? null) !== nextError;
+        const needsSourceUpdate =
+            knownIdsChanged ||
+            latestItemsChanged ||
+            statusChanged ||
+            nextStatus === "error" ||
+            !source.last_checked_at;
+
+        if (needsSourceUpdate) {
+            const payload: Record<string, unknown> = {
                 last_checked_at: checkedAt,
-                last_status: discordFailed > 0 ? "error" : "ok",
-                last_error:
-                    discordFailed > 0
-                        ? `${discordFailed} Discord bildirimi başarısız oldu.`
-                        : null,
+                last_status: nextStatus,
+                last_error: nextError,
                 updated_at: checkedAt,
-            },
-        });
+            };
+            if (knownIdsChanged) {
+                payload.known_ids = nextKnownIds;
+            }
+            if (latestItemsChanged) {
+                payload.latest_items = nextLatestItems;
+            }
+            sourceUpdates.push({
+                id: source.id,
+                payload,
+            });
+        }
     }
 
     // Batched email dispatch per enabled recipient
@@ -523,18 +573,20 @@ export async function runBseuAnnouncementCheck(options?: {
               : "error";
 
     if (!dryRun) {
-        // Persist source updates
-        await Promise.allSettled(
-            sourceUpdates.map(async (u) => {
-                const { error } = await supabase
-                    .from("bseu_announcement_sources")
-                    .update(u.payload)
-                    .eq("id", u.id);
-                if (error) {
-                    errors.push(`[DB - source:${u.id}] ${error.message}`);
-                }
-            }),
-        );
+        // Persist source updates (only sources with actual data/status changes)
+        if (sourceUpdates.length > 0) {
+            await Promise.allSettled(
+                sourceUpdates.map(async (u) => {
+                    const { error } = await supabase
+                        .from("bseu_announcement_sources")
+                        .update(u.payload)
+                        .eq("id", u.id);
+                    if (error) {
+                        errors.push(`[DB - source:${u.id}] ${error.message}`);
+                    }
+                }),
+            );
+        }
 
         // Persist detected announcement logs
         if (allNewAnnouncements.length > 0) {

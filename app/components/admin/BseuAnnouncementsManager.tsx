@@ -75,6 +75,31 @@ function formatIstanbulDate(iso: string | null | undefined): string {
     });
 }
 
+function resolveSourceLastCheckedAt(
+    source: BseuSourceRow,
+    settings: BseuSettingsRow,
+): string | null {
+    if (
+        source.enabled &&
+        source.last_status === "ok" &&
+        source.last_checked_at &&
+        settings.last_checked_at
+    ) {
+        const settingsTime = Date.parse(settings.last_checked_at);
+        const sourceCheckedTime = Date.parse(source.last_checked_at);
+        const sourceUpdatedTime = Date.parse(source.updated_at);
+        if (
+            !Number.isNaN(settingsTime) &&
+            !Number.isNaN(sourceCheckedTime) &&
+            settingsTime > sourceCheckedTime &&
+            (Number.isNaN(sourceUpdatedTime) || settingsTime >= sourceUpdatedTime)
+        ) {
+            return settings.last_checked_at;
+        }
+    }
+    return source.last_checked_at;
+}
+
 function generateLocalId(): string {
     if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
         return crypto.randomUUID();
@@ -1301,7 +1326,9 @@ export default function BseuAnnouncementsManager({
                                                           : ""
                                                 }
                                             >
-                                                {formatIstanbulDate(src.last_checked_at)}
+                                                {formatIstanbulDate(
+                                                    resolveSourceLastCheckedAt(src, settings),
+                                                )}
                                             </span>
                                         </div>
                                         {src.last_error && (
