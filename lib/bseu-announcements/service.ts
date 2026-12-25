@@ -321,8 +321,10 @@ export async function runBseuAnnouncementCheck(options?: {
     const checkedAt = new Date().toISOString();
 
     const supabase = createAdminClient();
-    const settings = await ensureSettingsRow();
-    const allSources = await getAllSources();
+    const [settings, allSources] = await Promise.all([
+        ensureSettingsRow(),
+        getAllSources(),
+    ]);
     const enabledSources = allSources.filter((s) => s.enabled);
 
     const errors: string[] = [];
