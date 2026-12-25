@@ -49,6 +49,12 @@ export default function WebsiteVisitorTracker() {
       return;
     }
 
+    // Sadece canlı sitedeki ziyaretleri say (localhost, yerel ağ ve önizleme adresleri hariç)
+    const { hostname } = window.location;
+    if (hostname !== "kuyucu.dev" && !hostname.endsWith(".kuyucu.dev")) {
+      return;
+    }
+
     // Bot tespit edildiyse loglama
     if (isLikelyBot()) {
       return;
