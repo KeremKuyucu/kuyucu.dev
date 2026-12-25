@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useMemo, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -14,19 +15,10 @@ import { SiGoogleplay } from "react-icons/si";
 import { getCategoryInfo, getProjectsByCategory } from "@/app/data/projects";
 import { Project, ProjectPlatform } from "@/app/types";
 import { translations, Language } from "@/app/data/translations";
+import { useGithubRepos, type GithubRepoMeta } from "@/lib/use-github-repos";
 
 interface ProjectsSectionProps {
   lang?: Language;
-}
-
-interface GithubRepoMeta {
-  lastCommit: string;
-  isArchived: boolean;
-  stars: number;
-  forks: number;
-  language: string | null;
-  isPrivate: boolean;
-  watchers: number;
 }
 
 type PlatformFilter = "all" | ProjectPlatform;
@@ -60,6 +52,10 @@ const ExpressiveProjectCard: React.FC<ExpressiveProjectCardProps> = ({
   const isPrivate = ghData?.isPrivate ?? project.isPrivate;
 
   const isWide = layout === "wide";
+  const imageSizes =
+    layout === "medium"
+      ? "(min-width: 1320px) 400px, (min-width: 768px) 30vw, 90vw"
+      : "(min-width: 1320px) 610px, (min-width: 768px) 45vw, 90vw";
   const stageAspect =
     layout === "large"
       ? "aspect-[16/10]"
@@ -96,13 +92,14 @@ const ExpressiveProjectCard: React.FC<ExpressiveProjectCardProps> = ({
         </span>
 
         <div
-          className={`w-full ${stageAspect} rounded-[16px] overflow-hidden bg-md-showcase-card shadow-sm`}
+          className={`relative w-full ${stageAspect} rounded-[16px] overflow-hidden bg-md-showcase-card shadow-sm`}
         >
-          <img
+          <Image
             src={imageError ? fallbackImage : project.imageUrl}
             alt={project.altText}
-            loading="lazy"
-            className="w-full h-full object-cover object-top transition-transform duration-300 ease-out group-hover:scale-[1.02]"
+            fill
+            sizes={imageSizes}
+            className="object-cover object-top transition-transform duration-300 ease-out group-hover:scale-[1.02]"
             onError={() => setImageError(true)}
           />
         </div>
@@ -240,9 +237,105 @@ const ExpressiveProjectCard: React.FC<ExpressiveProjectCardProps> = ({
   );
 };
 
+const FeaturedProject: React.FC<Omit<ExpressiveProjectCardProps, "layout">> = ({
+  project,
+  categorySlug,
+  ghData,
+  lang,
+}) => {
+  const [imageError, setImageError] = useState(false);
+  const t = translations[lang].projects;
+  const detailHref =
+    lang === "tr" ? `/tr/projects/${categorySlug}` : `/projects/${categorySlug}`;
+  const quietButton =
+    "inline-flex items-center gap-2 h-12 px-5 rounded-full border border-current text-sm font-semibold hover:rounded-[14px] m3-shape-transition";
+
+  return (
+    <article className="mb-4 rounded-[32px] overflow-hidden bg-md-primary text-md-on-primary grid grid-cols-1 lg:grid-cols-12">
+      <Link
+        href={detailHref}
+        tabIndex={-1}
+        aria-hidden="true"
+        className="block lg:col-span-7 xl:col-span-8 aspect-[16/10] lg:aspect-auto lg:min-h-[500px] relative"
+      >
+        <Image
+          src={imageError ? fallbackImage : project.imageUrl}
+          alt=""
+          fill
+          sizes="(min-width: 1320px) 890px, (min-width: 1024px) 65vw, 100vw"
+          className="object-cover object-left-top"
+          onError={() => setImageError(true)}
+        />
+      </Link>
+
+      <div className="lg:col-span-5 xl:col-span-4 p-6 sm:p-9 flex flex-col">
+        <h3 className="text-5xl sm:text-6xl lg:text-5xl xl:text-6xl font-extrabold tracking-[-0.05em] leading-none">
+          <Link href={detailHref}>{project.title}</Link>
+        </h3>
+        <p className="mt-5 text-base sm:text-lg leading-relaxed">{project.description}</p>
+
+        <ul className="mt-6 space-y-2.5 text-sm sm:text-base font-medium">
+          {project.features.map((feature) => (
+            <li key={feature} className="flex items-start gap-2.5">
+              <Check className="w-5 h-5 shrink-0 mt-0.5" aria-hidden="true" />
+              <span>{feature}</span>
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-auto pt-8">
+          {ghData?.lastCommit && (
+            <p className="mb-4 flex items-center gap-3 text-sm">
+              {ghData.stars > 0 && (
+                <span className="inline-flex items-center gap-1">
+                  <Star className="w-4 h-4" aria-hidden="true" />
+                  {ghData.stars}
+                </span>
+              )}
+              <span>
+                {t.lastCommit}: {ghData.lastCommit}
+              </span>
+            </p>
+          )}
+          <div className="flex flex-wrap gap-2">
+            {project.viewLink && (
+              <a
+                href={project.viewLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 h-12 px-6 rounded-full bg-md-on-primary text-md-primary text-sm font-bold hover:rounded-[14px] m3-shape-transition"
+              >
+                <span>{t.viewProject}</span>
+                <ExternalLink className="w-4 h-4" aria-hidden="true" />
+              </a>
+            )}
+            {project.playStoreLink && (
+              <a
+                href={project.playStoreLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={quietButton}
+              >
+                <SiGoogleplay className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span>Google Play</span>
+              </a>
+            )}
+            <Link href={detailHref} className={quietButton}>
+              {t.details}
+            </Link>
+          </div>
+        </div>
+      </div>
+    </article>
+  );
+};
+
+/** Shown large above the grid while no platform filter is active. */
+const FEATURED_SLUG = "geogame";
+
 const ProjectsSection: React.FC<ProjectsSectionProps> = ({ lang = "en" }) => {
   const [filter, setFilter] = useState<PlatformFilter>("all");
-  const [githubData, setGithubData] = useState<Record<string, GithubRepoMeta>>({});
+  const githubData = useGithubRepos(lang);
 
   const t = translations[lang].projects;
   const projectsByCategory = useMemo(() => getProjectsByCategory(lang), [lang]);
@@ -259,45 +352,30 @@ const ProjectsSection: React.FC<ProjectsSectionProps> = ({ lang = "en" }) => {
     [projectsByCategory, categoryInfo]
   );
 
-  useEffect(() => {
-    const repoNames = allProjects
-      .map(({ project }) =>
-        project.githubLink ? extractRepoName(project.githubLink) : null
-      )
-      .filter((name): name is string => name !== null);
-
-    if (repoNames.length === 0) return;
-
-    let active = true;
-    fetch(`/api/github?repos=${repoNames.join(",")}&lang=${lang}`)
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
-        if (active && data) setGithubData(data);
-      })
-      .catch(() => {
-        // Keep static card info
-      });
-
-    return () => {
-      active = false;
-    };
-  }, [allProjects, lang]);
-
+  const featured =
+    filter === "all"
+      ? allProjects.find(({ categorySlug }) => categorySlug === FEATURED_SLUG)
+      : undefined;
   const displayedProjects =
     filter === "all"
-      ? allProjects
+      ? allProjects.filter((entry) => entry !== featured)
       : allProjects.filter(({ project }) => project.platform === filter);
 
-  const filterOptions: PlatformFilter[] = ["all", "mobile", "desktop", "web"];
+  const getGhData = (project: Project) => {
+    const repoName = project.githubLink ? extractRepoName(project.githubLink) : null;
+    return repoName ? githubData[repoName] : undefined;
+  };
+
+  const filterOptions: PlatformFilter[] = ["all", "mobile", "desktop", "web", "hardware"];
 
   const getBentoConfig = (
     index: number,
     total: number
   ): { spanClass: string; layout: "large" | "medium" | "wide" } => {
-    if (filter === "all" && total >= 6) {
-      if (index < 2) return { spanClass: "md:col-span-3", layout: "large" };
-      if (index < 5) return { spanClass: "md:col-span-2", layout: "medium" };
-      return { spanClass: "md:col-span-6", layout: "wide" };
+    if (total === 5) {
+      return index < 2
+        ? { spanClass: "md:col-span-3", layout: "large" }
+        : { spanClass: "md:col-span-2", layout: "medium" };
     }
     if (total === 1) return { spanClass: "md:col-span-6", layout: "wide" };
     if (total === 2) return { spanClass: "md:col-span-3", layout: "large" };
@@ -321,7 +399,7 @@ const ProjectsSection: React.FC<ProjectsSectionProps> = ({ lang = "en" }) => {
           <div
             role="group"
             aria-label={t.sectionTitle}
-            className="inline-flex items-center gap-[3px] self-start md:self-auto"
+            className="inline-flex max-w-full shrink-0 items-center gap-[3px] overflow-x-auto self-start md:self-auto"
           >
             {filterOptions.map((option, idx) => {
               const selected = filter === option;
@@ -341,13 +419,13 @@ const ProjectsSection: React.FC<ProjectsSectionProps> = ({ lang = "en" }) => {
                   type="button"
                   onClick={() => setFilter(option)}
                   aria-pressed={selected}
-                  className={`inline-flex items-center gap-1.5 h-10 px-4 sm:px-5 text-sm font-medium m3-shape-transition cursor-pointer ${shapeClass} ${
+                  className={`inline-flex items-center gap-1.5 h-10 px-3 sm:px-5 text-[13px] sm:text-sm font-medium whitespace-nowrap m3-shape-transition cursor-pointer ${shapeClass} ${
                     selected
                       ? "bg-md-showcase-pill-active text-md-showcase-pill-active-on"
                       : "bg-md-showcase-pill text-md-showcase-pill-on hover:opacity-90"
                   }`}
                 >
-                  {selected && <Check className="w-4 h-4" aria-hidden="true" />}
+                  {selected && <Check className="hidden sm:block w-4 h-4" aria-hidden="true" />}
                   <span>{t.filters[option]}</span>
                 </button>
               );
@@ -355,12 +433,18 @@ const ProjectsSection: React.FC<ProjectsSectionProps> = ({ lang = "en" }) => {
           </div>
         </div>
 
-        {/* 2 + 3 + Wide Bento Grid */}
+        {featured && (
+          <FeaturedProject
+            project={featured.project}
+            categorySlug={featured.categorySlug}
+            ghData={getGhData(featured.project)}
+            lang={lang}
+          />
+        )}
+
+        {/* Bento grid: 2 + 3 for five cards, 3 per row otherwise */}
         <div className="grid grid-cols-1 md:grid-cols-6 gap-4">
           {displayedProjects.map(({ project, categorySlug }, index) => {
-            const repoName = project.githubLink
-              ? extractRepoName(project.githubLink)
-              : null;
             const { spanClass, layout } = getBentoConfig(
               index,
               displayedProjects.length
@@ -371,7 +455,7 @@ const ProjectsSection: React.FC<ProjectsSectionProps> = ({ lang = "en" }) => {
                 <ExpressiveProjectCard
                   project={project}
                   categorySlug={categorySlug}
-                  ghData={repoName ? githubData[repoName] : undefined}
+                  ghData={getGhData(project)}
                   lang={lang}
                   layout={layout}
                 />

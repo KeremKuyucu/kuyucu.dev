@@ -14,15 +14,7 @@ import {
   User,
 } from "lucide-react";
 import { translations, Language } from "@/app/data/translations";
-
-type M3Seed = "lavender" | "sage" | "ocean" | "terracotta";
-
-const SEEDS: { id: M3Seed; label: string; swatch: string }[] = [
-  { id: "lavender", label: "Lavender", swatch: "#9A82DB" },
-  { id: "sage", label: "Sage", swatch: "#6AA873" },
-  { id: "ocean", label: "Ocean", swatch: "#6B9BF2" },
-  { id: "terracotta", label: "Terracotta", swatch: "#DC8267" },
-];
+import { DEFAULT_SEED, SEEDS, readStoredSeed, storeSeed, type M3Seed } from "@/lib/theme-seed";
 
 interface NavbarProps {
   showLangSwitcher?: boolean;
@@ -37,7 +29,7 @@ const Navbar: React.FC<NavbarProps> = ({ showLangSwitcher = true }) => {
   const { resolvedTheme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
   const [activeSection, setActiveSection] = useState<string>("top");
-  const [seed, setSeed] = useState<M3Seed>("lavender");
+  const [seed, setSeed] = useState<M3Seed>(DEFAULT_SEED);
   const [paletteOpen, setPaletteOpen] = useState(false);
 
   const homePath = isTr ? "/tr" : "/";
@@ -46,19 +38,7 @@ const Navbar: React.FC<NavbarProps> = ({ showLangSwitcher = true }) => {
 
   useEffect(() => {
     setMounted(true);
-    try {
-      const saved = localStorage.getItem("m3-seed") as M3Seed | null;
-      if (saved && SEEDS.some((s) => s.id === saved)) {
-        setSeed(saved);
-        if (saved === "lavender") {
-          document.documentElement.removeAttribute("data-m3-seed");
-        } else {
-          document.documentElement.setAttribute("data-m3-seed", saved);
-        }
-      }
-    } catch {
-      // Ignore storage errors
-    }
+    setSeed(readStoredSeed());
   }, []);
 
   useEffect(() => {
@@ -85,16 +65,7 @@ const Navbar: React.FC<NavbarProps> = ({ showLangSwitcher = true }) => {
   const applySeed = (nextSeed: M3Seed) => {
     setSeed(nextSeed);
     setPaletteOpen(false);
-    if (nextSeed === "lavender") {
-      document.documentElement.removeAttribute("data-m3-seed");
-    } else {
-      document.documentElement.setAttribute("data-m3-seed", nextSeed);
-    }
-    try {
-      localStorage.setItem("m3-seed", nextSeed);
-    } catch {
-      // Ignore storage errors
-    }
+    storeSeed(nextSeed);
   };
 
   const toggleTheme = () => {

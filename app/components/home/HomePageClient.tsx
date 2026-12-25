@@ -19,13 +19,7 @@ export default function HomePageClient({ lang = "en" }: HomePageClientProps) {
       <div className="md:pl-[88px] flex flex-col min-h-screen">
         <main className="flex-1">
           <HeroSection lang={lang} />
-          <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
-            <WavyDivider />
-          </div>
           <ProjectsSection lang={lang} />
-          <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
-            <WavyDivider />
-          </div>
           <AboutSection lang={lang} />
           <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
             <WavyDivider />

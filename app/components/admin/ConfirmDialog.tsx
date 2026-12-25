@@ -127,7 +127,7 @@ export function ConfirmProvider({ children }: { children: React.ReactNode }) {
                                 onClick={() => closeWith(true)}
                                 className={`h-10 px-5 rounded-full text-sm font-bold transition-opacity hover:opacity-90 cursor-pointer ${
                                     state.destructive
-                                        ? "bg-md-error text-white"
+                                        ? "bg-md-error text-md-on-error"
                                         : "bg-md-primary text-md-on-primary"
                                 }`}
                             >

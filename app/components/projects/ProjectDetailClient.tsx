@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowLeft,
@@ -17,7 +18,9 @@ import { SiGoogleplay } from "react-icons/si";
 import Navbar from "@/app/components/layout/Navbar";
 import FooterComponent from "@/app/components/layout/Footer";
 import { Project, CategoryInfo } from "@/app/types";
+import { getProjectImageSize } from "@/app/data/projects";
 import { translations, Language } from "@/app/data/translations";
+import { useGithubRepos } from "@/lib/use-github-repos";
 
 const fallbackImage = "/imgs/errorimage.webp";
 
@@ -26,18 +29,6 @@ interface ProjectDetailClientProps {
   categoryInfo: CategoryInfo;
   projects: Project[];
   lang?: Language;
-}
-
-interface GithubData {
-  [key: string]: {
-    lastCommit: string;
-    isArchived: boolean;
-    stars: number;
-    forks: number;
-    language: string | null;
-    isPrivate: boolean;
-    watchers: number;
-  };
 }
 
 interface LightboxImage {
@@ -57,10 +48,11 @@ const ProjectDetailClient: React.FC<ProjectDetailClientProps> = ({
   projects,
   lang = "en",
 }) => {
-  const [githubData, setGithubData] = useState<GithubData>({});
+  const githubData = useGithubRepos(lang);
   const [imageErrors, setImageErrors] = useState<Record<number, boolean>>({});
   const [lightbox, setLightbox] = useState<LightboxImage | null>(null);
   const t = translations[lang].projects;
+  const lightboxSize = lightbox ? getProjectImageSize(lightbox.src) : null;
 
   useEffect(() => {
     if (!lightbox) return;
@@ -75,27 +67,6 @@ const ProjectDetailClient: React.FC<ProjectDetailClientProps> = ({
       window.removeEventListener("keydown", onKeyDown);
     };
   }, [lightbox]);
-
-  useEffect(() => {
-    const repoNames = projects
-      .map((p) => (p.githubLink ? extractRepoName(p.githubLink) : null))
-      .filter((name): name is string => name !== null);
-    if (repoNames.length === 0) return;
-
-    let active = true;
-    fetch(`/api/github?repos=${repoNames.join(",")}&lang=${lang}`)
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
-        if (active && data) setGithubData(data);
-      })
-      .catch(() => {
-        // Keep static fallback
-      });
-
-    return () => {
-      active = false;
-    };
-  }, [projects, lang]);
 
   const getGhData = (githubLink?: string) => {
     if (!githubLink) return null;
@@ -156,9 +127,12 @@ const ProjectDetailClient: React.FC<ProjectDetailClientProps> = ({
                         aria-label={`${project.title} — ${t.zoom}`}
                         className="group relative w-full cursor-zoom-in rounded-[18px] overflow-hidden bg-md-showcase-card shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-md-primary"
                       >
-                        <img
+                        <Image
                           src={resolvedSrc}
                           alt={project.altText}
+                          {...getProjectImageSize(resolvedSrc)}
+                          sizes="(min-width: 1320px) 600px, (min-width: 1024px) 45vw, 90vw"
+                          priority={index === 0}
                           className="w-full h-auto max-h-[440px] object-contain"
                           onError={() =>
                             setImageErrors((prev) => ({ ...prev, [index]: true }))
@@ -335,13 +309,13 @@ const ProjectDetailClient: React.FC<ProjectDetailClientProps> = ({
         <FooterComponent />
       </div>
 
-      {lightbox && (
+      {lightbox && lightboxSize && (
         <div
           role="dialog"
           aria-modal="true"
           aria-label={lightbox.title}
           onClick={() => setLightbox(null)}
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-8 bg-black/80 cursor-zoom-out"
+          className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-8 bg-black/80 cursor-zoom-out"
         >
           <button
             type="button"
@@ -354,12 +328,18 @@ const ProjectDetailClient: React.FC<ProjectDetailClientProps> = ({
 
           <div
             onClick={(e) => e.stopPropagation()}
-            className="max-w-5xl w-full flex flex-col items-center cursor-default"
+            className="flex flex-col items-center cursor-default"
+            // As large as the screen allows, without outgrowing its height
+            style={{
+              width: `min(100%, 1400px, ${((82 * lightboxSize.width) / lightboxSize.height).toFixed(1)}vh)`,
+            }}
           >
-            <img
+            <Image
               src={lightbox.src}
               alt={lightbox.alt}
-              className="max-h-[82vh] w-auto max-w-full object-contain rounded-[24px] bg-md-showcase p-2"
+              {...lightboxSize}
+              sizes="(min-width: 1464px) 1400px, 100vw"
+              className="w-full h-auto rounded-[16px] sm:rounded-[24px]"
             />
             <p className="mt-3 text-sm font-medium text-white">
               {lightbox.title}

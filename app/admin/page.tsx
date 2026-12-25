@@ -35,15 +35,7 @@ import { getAuthHeaders } from "@/lib/auth-headers";
 import { Toaster } from "@/components/ui/sonner";
 import { toast } from "sonner";
 import { ConfirmProvider } from "@/app/components/admin/ConfirmDialog";
-
-type M3Seed = "lavender" | "sage" | "ocean" | "terracotta";
-
-const SEEDS: { id: M3Seed; label: string; swatch: string }[] = [
-    { id: "lavender", label: "Lavender", swatch: "#9A82DB" },
-    { id: "sage", label: "Sage", swatch: "#6AA873" },
-    { id: "ocean", label: "Ocean", swatch: "#6B9BF2" },
-    { id: "terracotta", label: "Terracotta", swatch: "#DC8267" },
-];
+import { DEFAULT_SEED, SEEDS, readStoredSeed, storeSeed, type M3Seed } from "@/lib/theme-seed";
 
 // --- Props interface for all admin module components ---
 interface AdminModuleProps {
@@ -227,7 +219,7 @@ function AdminDashboardContent() {
     const searchParams = useSearchParams();
     const { resolvedTheme, setTheme } = useTheme();
     const [mounted, setMounted] = useState(false);
-    const [seed, setSeed] = useState<M3Seed>("lavender");
+    const [seed, setSeed] = useState<M3Seed>(DEFAULT_SEED);
     const [paletteOpen, setPaletteOpen] = useState(false);
 
     const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -329,34 +321,13 @@ function AdminDashboardContent() {
     // Restore M3 seed from localStorage
     useEffect(() => {
         setMounted(true);
-        try {
-            const saved = localStorage.getItem("m3-seed") as M3Seed | null;
-            if (saved && SEEDS.some((s) => s.id === saved)) {
-                setSeed(saved);
-                if (saved === "lavender") {
-                    document.documentElement.removeAttribute("data-m3-seed");
-                } else {
-                    document.documentElement.setAttribute("data-m3-seed", saved);
-                }
-            }
-        } catch {
-            // Ignore storage errors
-        }
+        setSeed(readStoredSeed());
     }, []);
 
     const applySeed = (nextSeed: M3Seed) => {
         setSeed(nextSeed);
         setPaletteOpen(false);
-        if (nextSeed === "lavender") {
-            document.documentElement.removeAttribute("data-m3-seed");
-        } else {
-            document.documentElement.setAttribute("data-m3-seed", nextSeed);
-        }
-        try {
-            localStorage.setItem("m3-seed", nextSeed);
-        } catch {
-            // Ignore storage errors
-        }
+        storeSeed(nextSeed);
     };
 
     const toggleTheme = () => {
@@ -613,8 +584,8 @@ function AdminDashboardContent() {
                                     <h2 className="text-sm font-bold tracking-tight text-md-on-surface leading-tight">
                                         Kerem KK
                                     </h2>
-                                    <div className="flex items-center gap-1.5 text-[11px] text-md-on-surface-variant mt-0.5">
-                                        <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0" />
+                                    <div className="flex items-center gap-1.5 text-xs text-md-on-surface-variant mt-0.5">
+                                        <span className="w-2 h-2 rounded-full bg-md-success animate-pulse shrink-0" />
                                         <span className="truncate max-w-[130px]" title={userEmail ?? undefined}>
                                             {userEmail ?? "Yönetici"}
                                         </span>
@@ -637,7 +608,7 @@ function AdminDashboardContent() {
                     {/* Navigation Items */}
                     <nav className="p-3 space-y-1">
                         {!isSidebarCollapsed && (
-                            <div className="px-3 py-2 text-[11px] font-bold uppercase tracking-wider text-md-on-surface-variant">
+                            <div className="px-3 py-2 text-xs font-bold uppercase tracking-wider text-md-on-surface-variant">
                                 Modüller
                             </div>
                         )}
@@ -664,7 +635,7 @@ function AdminDashboardContent() {
                                             <span className="truncate flex-1 text-left">{module.label}</span>
                                             {count > 0 && (
                                                 <span
-                                                    className={`px-2 py-0.5 rounded-full text-[11px] font-bold leading-none shrink-0 ${
+                                                    className={`px-2 py-0.5 rounded-full text-xs font-bold leading-none shrink-0 ${
                                                         isAlert
                                                             ? "bg-md-error-container text-md-on-error-container"
                                                             : "bg-md-primary text-md-on-primary"
@@ -892,7 +863,7 @@ function AdminDashboardContent() {
                                             <span className="flex-1 text-left truncate">{module.label}</span>
                                             {count > 0 && (
                                                 <span
-                                                    className={`px-2 py-0.5 rounded-full text-[11px] font-bold leading-none shrink-0 ${
+                                                    className={`px-2 py-0.5 rounded-full text-xs font-bold leading-none shrink-0 ${
                                                         isAlert
                                                             ? "bg-md-error-container text-md-on-error-container"
                                                             : "bg-md-primary text-md-on-primary"
@@ -956,7 +927,7 @@ function AdminDashboardContent() {
                             <span>Yenile</span>
                         </button>
                         <span className="px-3 py-1.5 rounded-full bg-md-secondary-container text-md-on-secondary-container font-bold inline-flex items-center gap-2">
-                            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                            <span className="w-2 h-2 rounded-full bg-md-success animate-pulse" />
                             Canlı Bağlantı
                         </span>
                     </div>

@@ -703,7 +703,7 @@ export default function BseuAnnouncementsManager({
             {(!envStatus.discordWebhookConfigured ||
                 !envStatus.resendConfigured ||
                 !envStatus.cronSecretConfigured) && (
-                <div className="p-4 rounded-[20px] bg-amber-500/10 border border-amber-500/30 text-amber-900 dark:text-amber-200 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-medium">
+                <div className="p-4 rounded-[20px] bg-md-warning/10 border border-md-warning/30 text-md-on-warning-container flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-medium">
                     <span className="inline-flex items-center gap-1.5 font-bold">
                         <AlertTriangle className="w-4 h-4" />
                         Ortam Değişkeni Durumu:
@@ -760,7 +760,7 @@ export default function BseuAnnouncementsManager({
                                     title="Kopyala"
                                 >
                                     {copiedKey === "cron-url" ? (
-                                        <Check className="w-3.5 h-3.5 text-emerald-500" />
+                                        <Check className="w-3.5 h-3.5 text-md-success" />
                                     ) : (
                                         <Copy className="w-3.5 h-3.5" />
                                     )}
@@ -785,7 +785,7 @@ export default function BseuAnnouncementsManager({
                                     title="Kopyala"
                                 >
                                     {copiedKey === "cron-hdr" ? (
-                                        <Check className="w-3.5 h-3.5 text-emerald-500" />
+                                        <Check className="w-3.5 h-3.5 text-md-success" />
                                     ) : (
                                         <Copy className="w-3.5 h-3.5" />
                                     )}
@@ -826,11 +826,11 @@ export default function BseuAnnouncementsManager({
                         </p>
                         <p className="mt-1 text-sm font-bold flex items-center gap-1.5">
                             {settings.discord_enabled && envStatus.discordWebhookConfigured ? (
-                                <span className="text-emerald-600 dark:text-emerald-400 inline-flex items-center gap-1.5">
+                                <span className="text-md-success inline-flex items-center gap-1.5">
                                     <CheckCircle2 className="w-4 h-4" /> Aktif & Hazır
                                 </span>
                             ) : !envStatus.discordWebhookConfigured ? (
-                                <span className="text-amber-600 dark:text-amber-400 inline-flex items-center gap-1.5">
+                                <span className="text-md-warning inline-flex items-center gap-1.5">
                                     <AlertTriangle className="w-4 h-4" /> Webhook Eksik
                                 </span>
                             ) : (
@@ -872,11 +872,11 @@ export default function BseuAnnouncementsManager({
                         </p>
                         {settings.last_status && (
                             <span
-                                className={`mt-1 inline-flex items-center gap-1 text-[11px] font-bold ${
+                                className={`mt-1 inline-flex items-center gap-1 text-xs font-bold ${
                                     settings.last_status === "ok"
-                                        ? "text-emerald-600 dark:text-emerald-400"
+                                        ? "text-md-success "
                                         : settings.last_status === "partial"
-                                          ? "text-amber-600 dark:text-amber-400"
+                                          ? "text-md-warning "
                                           : "text-md-error"
                                 }`}
                             >
@@ -962,7 +962,7 @@ export default function BseuAnnouncementsManager({
                                     Kaydet
                                 </button>
                             </div>
-                            <p className="text-[11px] text-md-on-surface-variant">
+                            <p className="text-xs text-md-on-surface-variant">
                                 Boş bırakılırsa rol etiketi atılmaz.
                             </p>
                         </div>
@@ -1116,7 +1116,7 @@ export default function BseuAnnouncementsManager({
                                                             {rec.name || rec.email}
                                                         </span>
                                                         {!rec.enabled && (
-                                                            <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-md-surface-container text-md-on-surface-variant">
+                                                            <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-md-surface-container text-md-on-surface-variant">
                                                                 Pasif
                                                             </span>
                                                         )}
@@ -1158,7 +1158,7 @@ export default function BseuAnnouncementsManager({
                                         </div>
 
                                         {sources.length > 0 && (
-                                            <div className="flex flex-wrap items-center gap-1.5 pl-7 text-[11px]">
+                                            <div className="flex flex-wrap items-center gap-1.5 pl-7 text-xs">
                                                 <button
                                                     type="button"
                                                     onClick={() =>
@@ -1294,7 +1294,7 @@ export default function BseuAnnouncementsManager({
                                         </a>
 
                                         <div className="p-3 rounded-[14px] bg-md-surface-container text-xs space-y-1">
-                                            <div className="text-[10px] font-bold uppercase tracking-wide text-md-on-surface-variant">
+                                            <div className="text-[11px] font-bold uppercase tracking-wide text-md-on-surface-variant">
                                                 Son Duyuru
                                             </div>
                                             {topItem ? (
@@ -1313,7 +1313,7 @@ export default function BseuAnnouncementsManager({
                                             )}
                                         </div>
 
-                                        <div className="flex items-center justify-between text-[11px] text-md-on-surface-variant">
+                                        <div className="flex items-center justify-between text-xs text-md-on-surface-variant">
                                             <span>
                                                 {src.known_ids.length} kayıtlı ID
                                             </span>
@@ -1322,7 +1322,7 @@ export default function BseuAnnouncementsManager({
                                                     src.last_status === "error"
                                                         ? "text-md-error font-semibold"
                                                         : src.last_status === "ok"
-                                                          ? "text-emerald-600 dark:text-emerald-400 font-semibold"
+                                                          ? "text-md-success font-semibold"
                                                           : ""
                                                 }
                                             >
@@ -1332,19 +1332,19 @@ export default function BseuAnnouncementsManager({
                                             </span>
                                         </div>
                                         {src.last_error && (
-                                            <p className="text-[11px] text-md-error font-mono break-all">
+                                            <p className="text-xs text-md-error font-mono break-all">
                                                 {src.last_error}
                                             </p>
                                         )}
                                     </div>
 
-                                    <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-md-outline-variant/30 text-[11px]">
+                                    <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-md-outline-variant/30 text-xs">
                                         <button
                                             type="button"
                                             onClick={() => handleToggleSourceFlag(src, "enabled")}
                                             className={`px-2.5 py-1 rounded-full font-bold cursor-pointer ${
                                                 src.enabled
-                                                    ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
+                                                    ? "bg-md-success/15 text-md-success "
                                                     : "bg-md-surface-container text-md-on-surface-variant"
                                             }`}
                                         >
@@ -1447,7 +1447,7 @@ export default function BseuAnnouncementsManager({
                                     className="p-4 rounded-[18px] bg-md-surface-container-high flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                                 >
                                     <div className="min-w-0 space-y-1">
-                                        <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+                                        <div className="flex flex-wrap items-center gap-1.5 text-xs">
                                             <span
                                                 className="px-2 py-0.5 rounded-full font-bold text-white"
                                                 style={{
@@ -1476,11 +1476,11 @@ export default function BseuAnnouncementsManager({
                                             <ExternalLink className="w-3.5 h-3.5 shrink-0" />
                                         </a>
 
-                                        <div className="flex flex-wrap items-center gap-2 text-[11px]">
+                                        <div className="flex flex-wrap items-center gap-2 text-xs">
                                             <span
                                                 className={`inline-flex items-center gap-1 font-semibold ${
                                                     log.notified_discord
-                                                        ? "text-emerald-600 dark:text-emerald-400"
+                                                        ? "text-md-success "
                                                         : "text-md-on-surface-variant"
                                                 }`}
                                             >
@@ -1490,7 +1490,7 @@ export default function BseuAnnouncementsManager({
                                             <span
                                                 className={`inline-flex items-center gap-1 font-semibold ${
                                                     log.notified_emails.length > 0
-                                                        ? "text-emerald-600 dark:text-emerald-400"
+                                                        ? "text-md-success "
                                                         : "text-md-on-surface-variant"
                                                 }`}
                                             >

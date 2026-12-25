@@ -1,6 +1,6 @@
 import type { IconType } from "react-icons";
 
-export type ProjectPlatform = "mobile" | "desktop" | "web";
+export type ProjectPlatform = "mobile" | "desktop" | "web" | "hardware";
 
 export interface Project {
   imageUrl: string;

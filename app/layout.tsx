@@ -4,31 +4,29 @@ import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
 import WebsiteVisitorTracker from "@/app/components/analytics/WebsiteVisitorTracker";
 import { ThemeProvider } from "@/app/components/providers/ThemeProvider";
+import { SEED_INIT_SCRIPT } from "@/lib/theme-seed";
 import HtmlLangSync from "@/app/components/layout/HtmlLangSync";
 
-const productSans = localFont({
-  variable: "--font-product-sans",
+// Plus Jakarta Sans (variable, 200–800), self-hosted so dev and build work offline.
+const jakarta = localFont({
+  variable: "--font-jakarta",
+  src: "./fonts/PlusJakartaSans-latin.woff2",
+  weight: "200 800",
   display: "swap",
-  src: [
+});
+
+// ğ, ş, İ and friends. No Arial fallback here: it would win over the Latin file.
+const jakartaExt = localFont({
+  variable: "--font-jakarta-ext",
+  src: "./fonts/PlusJakartaSans-latin-ext.woff2",
+  weight: "200 800",
+  display: "swap",
+  adjustFontFallback: false,
+  declarations: [
     {
-      path: "../public/fonts/product-sans/Product Sans Regular.ttf",
-      weight: "400",
-      style: "normal",
-    },
-    {
-      path: "../public/fonts/product-sans/Product Sans Italic.ttf",
-      weight: "400",
-      style: "italic",
-    },
-    {
-      path: "../public/fonts/product-sans/Product Sans Bold.ttf",
-      weight: "700",
-      style: "normal",
-    },
-    {
-      path: "../public/fonts/product-sans/Product Sans Bold Italic.ttf",
-      weight: "700",
-      style: "italic",
+      prop: "unicode-range",
+      value:
+        "U+0100-0130, U+0132-0151, U+0154-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20AB, U+20AD-20C4",
     },
   ],
 });
@@ -83,10 +81,11 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={productSans.variable}
+      className={`${jakarta.variable} ${jakartaExt.variable}`}
       suppressHydrationWarning
     >
       <body className="antialiased bg-md-surface text-md-on-surface selection:bg-md-primary-container selection:text-md-on-primary-container">
+        <script dangerouslySetInnerHTML={{ __html: SEED_INIT_SCRIPT }} />
         <ThemeProvider
           attribute="class"
           defaultTheme="system"

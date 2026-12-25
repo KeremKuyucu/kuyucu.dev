@@ -475,10 +475,10 @@ export default function ErrorLogsManager({ authToken }: ErrorLogsManagerProps) {
     // Platform icon
     const getPlatformIcon = (platform: string) => {
         const p = (platform || "").toLowerCase();
-        if (p.includes("android")) return <FaAndroid size="1em" className="text-emerald-500" />;
+        if (p.includes("android")) return <FaAndroid size="1em" className="text-md-success" />;
         if (p.includes("ios") || p.includes("apple") || p.includes("macos")) return <FaApple size="1em" className="text-md-on-surface-variant" />;
-        if (p.includes("windows")) return <FaWindows size="1em" className="text-sky-500" />;
-        if (p.includes("linux")) return <FaLinux size="1em" className="text-amber-500" />;
+        if (p.includes("windows")) return <FaWindows size="1em" className="text-md-info" />;
+        if (p.includes("linux")) return <FaLinux size="1em" className="text-md-warning" />;
         return <FaGlobe size="1em" className="text-md-primary" />;
     };
 
@@ -489,12 +489,12 @@ export default function ErrorLogsManager({ authToken }: ErrorLogsManagerProps) {
             return "bg-md-tertiary-container/60 text-md-tertiary border-md-tertiary/30";
         }
         if (a === "okey-defteri") {
-            return "bg-emerald-500/10 text-emerald-400 border-emerald-500/30";
+            return "bg-md-success/10 text-md-success border-md-success/30";
         }
         if (a === "website") {
-            return "bg-blue-500/10 text-blue-400 border-blue-500/30";
+            return "bg-md-info/10 text-md-info border-md-info/30";
         }
-        return "bg-md-surface-container-high text-zinc-300 border-md-outline-variant/50";
+        return "bg-md-surface-container-high text-md-on-surface-variant border-md-outline-variant/50";
     };
 
     const sqlCreateTableScript = `-- Supabase SQL Editor'da çalıştırınız:
@@ -523,7 +523,7 @@ create index if not exists idx_app_error_logs_uid on public.app_error_logs (uid)
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                     <h2 className="text-2xl font-bold text-md-on-surface flex items-center gap-2.5">
-                        <span className="p-2 rounded-xl bg-red-500/10 text-red-500 border border-red-500/20">
+                        <span className="p-2 rounded-xl bg-md-error/10 text-md-error border border-md-error/20">
                             <FaBug size="1em" className="text-xl" />
                         </span>
                         Hata Analizi & Logları
@@ -577,9 +577,9 @@ create index if not exists idx_app_error_logs_uid on public.app_error_logs (uid)
                     <button
                         onClick={() => fetchErrorLogs(true)}
                         disabled={isLoading || isRefreshing}
-                        className="px-3.5 py-2 rounded-xl bg-md-surface-container-high text-md-on-surface border border-md-outline-variant/40 dark:border-white/10 hover:bg-md-surface-container-highest flex items-center gap-2 text-sm font-medium transition shadow-sm"
+                        className="px-3.5 py-2 rounded-xl bg-md-surface-container-high text-md-on-surface border border-md-outline-variant/40 hover:bg-md-surface-container-highest flex items-center gap-2 text-sm font-medium transition shadow-sm"
                     >
-                        <FaSync size="1em" className={isRefreshing ? "animate-spin text-red-500" : ""} />
+                        <FaSync size="1em" className={isRefreshing ? "animate-spin text-md-error" : ""} />
                         Yenile
                     </button>
 
@@ -587,7 +587,7 @@ create index if not exists idx_app_error_logs_uid on public.app_error_logs (uid)
                         <button
                             onClick={handleDeleteSelected}
                             disabled={isDeleting}
-                            className="px-3.5 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white flex items-center gap-2 text-sm font-medium transition shadow-sm shadow-red-500/20"
+                            className="px-3.5 py-2 rounded-full bg-md-error hover:bg-md-error/90 text-md-on-error flex items-center gap-2 text-sm font-medium transition"
                         >
                             <FaTrash size="1em" />
                             Seçilenleri Sil ({selectedIds.size})
@@ -598,7 +598,7 @@ create index if not exists idx_app_error_logs_uid on public.app_error_logs (uid)
                         <button
                             onClick={handleClearAll}
                             disabled={isDeleting}
-                            className="px-3.5 py-2 rounded-xl bg-red-500/10 hover:bg-red-500/20 text-red-400 border border-red-500/30 flex items-center gap-2 text-sm font-medium transition"
+                            className="px-3.5 py-2 rounded-xl bg-md-error/10 hover:bg-md-error/20 text-md-error border border-md-error/30 flex items-center gap-2 text-sm font-medium transition"
                         >
                             <FaTrash size="1em" />
                             Tümünü Temizle
@@ -609,15 +609,15 @@ create index if not exists idx_app_error_logs_uid on public.app_error_logs (uid)
 
             {/* Error Alert Banner */}
             {error && (
-                <div className="p-4 rounded-2xl bg-red-500/10 border border-red-500/30 text-red-700 dark:text-red-300 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="p-4 rounded-2xl bg-md-error/10 border border-md-error/30 text-md-error flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div className="flex items-start sm:items-center gap-2.5 text-sm">
-                        <FaExclamationTriangle size="1em" className="text-red-500 shrink-0 mt-0.5 sm:mt-0" />
+                        <FaExclamationTriangle size="1em" className="text-md-error shrink-0 mt-0.5 sm:mt-0" />
                         <span>{error}</span>
                     </div>
                     <button
                         onClick={() => fetchErrorLogs(false)}
                         disabled={isLoading || isRefreshing}
-                        className="px-3.5 py-1.5 rounded-xl bg-red-600 hover:bg-red-700 disabled:opacity-50 text-white text-xs font-semibold flex items-center gap-1.5 transition shrink-0 self-start sm:self-auto"
+                        className="px-3.5 py-1.5 rounded-full bg-md-error hover:bg-md-error/90 disabled:opacity-50 text-md-on-error text-xs font-semibold flex items-center gap-1.5 transition shrink-0 self-start sm:self-auto"
                     >
                         <FaSync size="1em" className={isLoading || isRefreshing ? "animate-spin" : ""} />
                         Tekrar Dene
@@ -627,25 +627,25 @@ create index if not exists idx_app_error_logs_uid on public.app_error_logs (uid)
 
             {/* Table Missing Alert */}
             {tableMissing && (
-                <div className="p-5 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-200 space-y-3">
+                <div className="p-5 rounded-2xl bg-md-warning/10 border border-md-warning/30 text-md-warning space-y-3">
                     <div className="flex items-center justify-between">
-                        <div className="flex items-center gap-2.5 font-bold text-amber-400 text-base">
+                        <div className="flex items-center gap-2.5 font-bold text-md-warning text-base">
                             <FaDatabase size="1em" />
                             <span>Supabase Tablosu Bulunamadı (`app_error_logs`)</span>
                         </div>
                         <button
                             onClick={() => copyToClipboard(sqlCreateTableScript, "sql")}
-                            className="px-3 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 text-xs font-semibold flex items-center gap-1.5 transition"
+                            className="px-3 py-1.5 rounded-lg bg-md-warning/20 hover:bg-md-warning/30 text-md-warning text-xs font-semibold flex items-center gap-1.5 transition"
                         >
                             {copiedField === "sql" ? <FaCheck size="1em" /> : <FaCopy size="1em" />}
                             SQL&apos;i Kopyala
                         </button>
                     </div>
-                    <p className="text-xs text-amber-200/80 leading-relaxed">
+                    <p className="text-xs text-md-warning leading-relaxed">
                         Hata kayıtlarını Supabase üzerinde tutabilmek için <strong>app_error_logs</strong> tablosunun oluşturulması gerekmektedir.
                         Aşağıdaki SQL betiğini Supabase SQL Editor&apos;e yapıştırıp çalıştırarak tablonuzu tek tıkla oluşturabilirsiniz:
                     </p>
-                    <pre className="p-3 bg-black/40 rounded-xl font-mono text-[11px] overflow-x-auto text-amber-300/90 border border-amber-500/20">
+                    <pre className="p-3 bg-md-surface-container-highest rounded-xl font-mono text-xs overflow-x-auto text-md-warning border border-md-warning/20">
                         {sqlCreateTableScript}
                     </pre>
                 </div>
@@ -653,10 +653,10 @@ create index if not exists idx_app_error_logs_uid on public.app_error_logs (uid)
 
             {/* Statistics Cards */}
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-                <div className="p-5 rounded-2xl bg-md-surface-container border border-md-outline-variant/30 dark:border-white/5 shadow-sm">
+                <div className="p-5 rounded-2xl bg-md-surface-container border border-md-outline-variant/30">
                     <div className="flex items-center justify-between">
                         <span className="text-xs font-semibold text-md-on-surface-variant">Toplam Hata</span>
-                        <div className="p-2 rounded-xl bg-red-500/10 text-red-500">
+                        <div className="p-2 rounded-xl bg-md-error/10 text-md-error">
                             <FaExclamationTriangle size="1em" />
                         </div>
                     </div>
@@ -668,10 +668,10 @@ create index if not exists idx_app_error_logs_uid on public.app_error_logs (uid)
                     </div>
                 </div>
 
-                <div className="p-5 rounded-2xl bg-md-surface-container border border-md-outline-variant/30 dark:border-white/5 shadow-sm">
+                <div className="p-5 rounded-2xl bg-md-surface-container border border-md-outline-variant/30">
                     <div className="flex items-center justify-between">
                         <span className="text-xs font-semibold text-md-on-surface-variant">Son 24 Saat</span>
-                        <div className="p-2 rounded-xl bg-amber-500/10 text-amber-500">
+                        <div className="p-2 rounded-xl bg-md-warning/10 text-md-warning">
                             <FaClock size="1em" />
                         </div>
                     </div>
@@ -683,7 +683,7 @@ create index if not exists idx_app_error_logs_uid on public.app_error_logs (uid)
                     </div>
                 </div>
 
-                <div className="p-5 rounded-2xl bg-md-surface-container border border-md-outline-variant/30 dark:border-white/5 shadow-sm">
+                <div className="p-5 rounded-2xl bg-md-surface-container border border-md-outline-variant/30">
                     <div className="flex items-center justify-between">
                         <span className="text-xs font-semibold text-md-on-surface-variant">Etkilenen Kullanıcı</span>
                         <div className="p-2 rounded-xl bg-md-primary/10 text-md-primary">
@@ -698,10 +698,10 @@ create index if not exists idx_app_error_logs_uid on public.app_error_logs (uid)
                     </div>
                 </div>
 
-                <div className="p-5 rounded-2xl bg-md-surface-container border border-md-outline-variant/30 dark:border-white/5 shadow-sm">
+                <div className="p-5 rounded-2xl bg-md-surface-container border border-md-outline-variant/30">
                     <div className="flex items-center justify-between">
                         <span className="text-xs font-semibold text-md-on-surface-variant">En Çok Hata Veren</span>
-                        <div className="p-2 rounded-xl bg-rose-500/10 text-rose-500">
+                        <div className="p-2 rounded-xl bg-md-error/10 text-md-error">
                             <FaFire size="1em" />
                         </div>
                     </div>
@@ -716,10 +716,10 @@ create index if not exists idx_app_error_logs_uid on public.app_error_logs (uid)
 
             {/* Top Error Patterns / Sık Karşılaşılan Hatalar */}
             {topErrorPatterns.length > 0 && (
-                <div className="p-5 rounded-2xl bg-md-surface-container border border-md-outline-variant/30 dark:border-white/5 shadow-sm space-y-3">
+                <div className="p-5 rounded-2xl bg-md-surface-container border border-md-outline-variant/30 space-y-3">
                     <div className="flex items-center justify-between">
                         <h3 className="font-bold text-sm text-md-on-surface flex items-center gap-2">
-                            <FaFire size="1em" className="text-red-500" />
+                            <FaFire size="1em" className="text-md-error" />
                             En Sık Karşılaşılan Hata Tipleri
                         </h3>
                         <span className="text-xs text-md-on-surface-variant">İlk 5 Hata Şablonu</span>
@@ -735,25 +735,25 @@ create index if not exists idx_app_error_logs_uid on public.app_error_logs (uid)
                                         setSearchQuery(pat.event);
                                         setCurrentPage(1);
                                     }}
-                                    className="p-3 rounded-xl bg-md-surface-container-low border border-md-outline-variant/30 dark:border-white/5 hover:border-red-500/40 text-left transition space-y-2 group"
+                                    className="p-3 rounded-xl bg-md-surface-container-low border border-md-outline-variant/30 hover:border-md-error/40 text-left transition space-y-2 group"
                                 >
                                     <div className="flex items-center justify-between gap-2">
-                                        <span className={`px-2 py-0.5 rounded-md text-[10px] font-bold border ${getAppBadge(pat.app)}`}>
+                                        <span className={`px-2 py-0.5 rounded-md text-[11px] font-bold border ${getAppBadge(pat.app)}`}>
                                             {pat.app}
                                         </span>
-                                        <span className="text-xs font-bold text-red-500 flex items-center gap-1">
+                                        <span className="text-xs font-bold text-md-error flex items-center gap-1">
                                             {pat.count} kez ({percent}%)
                                         </span>
                                     </div>
                                     <div className="font-mono text-xs font-bold text-md-on-surface truncate">
                                         {pat.event}
                                     </div>
-                                    <p className="text-[11px] text-md-on-surface-variant line-clamp-1">
+                                    <p className="text-xs text-md-on-surface-variant line-clamp-1">
                                         {pat.sampleMessage}
                                     </p>
                                     <div className="w-full bg-md-surface-container-highest h-1 rounded-full overflow-hidden">
                                         <div
-                                            className="bg-red-500 h-full rounded-full transition-all"
+                                            className="bg-md-error h-full rounded-full transition-all"
                                             style={{ width: `${percent}%` }}
                                         />
                                     </div>
@@ -765,7 +765,7 @@ create index if not exists idx_app_error_logs_uid on public.app_error_logs (uid)
             )}
 
             {/* Filter Bar */}
-            <div className="p-4 rounded-2xl bg-md-surface-container border border-md-outline-variant/30 dark:border-white/5 shadow-sm flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
+            <div className="p-4 rounded-2xl bg-md-surface-container border border-md-outline-variant/30 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
                 {/* Search */}
                 <div className="relative flex-1">
                     <FaSearch size="1em" className="absolute left-3.5 top-1/2 -translate-y-1/2 text-md-on-surface-variant text-sm" />
@@ -777,7 +777,7 @@ create index if not exists idx_app_error_logs_uid on public.app_error_logs (uid)
                             setSearchQuery(e.target.value);
                             setCurrentPage(1);
                         }}
-                        className="w-full pl-10 pr-4 py-2 rounded-xl bg-md-surface-container-high border border-md-outline-variant/40 dark:border-white/5 text-md-on-surface placeholder-md-on-surface-variant/60 text-sm focus:outline-none focus:border-red-500 transition"
+                        className="w-full pl-10 pr-4 py-2 rounded-xl bg-md-surface-container-high border border-md-outline-variant/40 text-md-on-surface placeholder-md-on-surface-variant/60 text-sm focus:outline-none focus:border-md-error transition"
                     />
                     {searchQuery && (
                         <button
@@ -801,7 +801,7 @@ create index if not exists idx_app_error_logs_uid on public.app_error_logs (uid)
                             setSelectedApp(e.target.value);
                             setCurrentPage(1);
                         }}
-                        className="px-3 py-2 rounded-xl bg-md-surface-container-high border border-md-outline-variant/40 dark:border-white/5 text-md-on-surface text-xs font-semibold focus:outline-none focus:border-red-500"
+                        className="px-3 py-2 rounded-xl bg-md-surface-container-high border border-md-outline-variant/40 text-md-on-surface text-xs font-semibold focus:outline-none focus:border-md-error"
                     >
                         <option value="all">Tüm Uygulamalar</option>
                         {uniqueApps.map((a) => (
@@ -818,7 +818,7 @@ create index if not exists idx_app_error_logs_uid on public.app_error_logs (uid)
                             setSelectedPlatform(e.target.value);
                             setCurrentPage(1);
                         }}
-                        className="px-3 py-2 rounded-xl bg-md-surface-container-high border border-md-outline-variant/40 dark:border-white/5 text-md-on-surface text-xs font-semibold focus:outline-none focus:border-red-500"
+                        className="px-3 py-2 rounded-xl bg-md-surface-container-high border border-md-outline-variant/40 text-md-on-surface text-xs font-semibold focus:outline-none focus:border-md-error"
                     >
                         <option value="all">Tüm Platformlar</option>
                         {uniquePlatforms.map((p) => (
@@ -832,7 +832,7 @@ create index if not exists idx_app_error_logs_uid on public.app_error_logs (uid)
                     <select
                         value={fetchLimit}
                         onChange={(e) => setFetchLimit(e.target.value)}
-                        className="px-3 py-2 rounded-xl bg-md-surface-container-high border border-md-outline-variant/40 dark:border-white/5 text-md-on-surface text-xs font-semibold focus:outline-none focus:border-red-500"
+                        className="px-3 py-2 rounded-xl bg-md-surface-container-high border border-md-outline-variant/40 text-md-on-surface text-xs font-semibold focus:outline-none focus:border-md-error"
                     >
                         <option value="100">100 Kayıt</option>
                         <option value="300">300 Kayıt</option>
@@ -843,17 +843,17 @@ create index if not exists idx_app_error_logs_uid on public.app_error_logs (uid)
             </div>
 
             {/* Error Logs Table */}
-            <div className="rounded-2xl bg-md-surface-container border border-md-outline-variant/30 dark:border-white/5 shadow-sm overflow-hidden">
+            <div className="rounded-2xl bg-md-surface-container border border-md-outline-variant/30 overflow-hidden">
                 <div className="overflow-x-auto">
                     <table className="w-full text-left text-xs">
-                        <thead className="bg-md-surface-container-high text-md-on-surface-variant border-b border-md-outline-variant/30 dark:border-white/5 font-semibold">
+                        <thead className="bg-md-surface-container-high text-md-on-surface-variant border-b border-md-outline-variant/30 font-semibold">
                             <tr>
                                 <th className="p-3.5 pl-4 w-10">
                                     <input
                                         type="checkbox"
                                         checked={isAllPageSelected}
                                         onChange={toggleSelectAll}
-                                        className="rounded border-md-outline-variant text-red-600 focus:ring-red-500"
+                                        className="rounded border-md-outline-variant text-md-error focus:ring-md-error"
                                     />
                                 </th>
                                 <th className="p-3.5 whitespace-nowrap">Zaman</th>
@@ -866,22 +866,22 @@ create index if not exists idx_app_error_logs_uid on public.app_error_logs (uid)
                             </tr>
                         </thead>
 
-                        <tbody className="divide-y divide-gray-100 dark:divide-white/5">
+                        <tbody className="divide-y divide-md-outline-variant/40 ">
                             {isLoading ? (
                                 <tr>
                                     <td colSpan={8} className="p-12 text-center text-md-on-surface-variant">
-                                        <FaSync size="1em" className="animate-spin text-2xl mx-auto text-red-500 mb-2" />
+                                        <FaSync size="1em" className="animate-spin text-2xl mx-auto text-md-error mb-2" />
                                         Hata kayıtları yükleniyor...
                                     </td>
                                 </tr>
                             ) : error && paginatedLogs.length === 0 ? (
                                 <tr>
-                                    <td colSpan={8} className="p-12 text-center text-red-500 dark:text-red-400 space-y-3">
+                                    <td colSpan={8} className="p-12 text-center text-md-error space-y-3">
                                         <FaExclamationTriangle size="1em" className="text-3xl mx-auto" />
                                         <p className="text-sm font-medium">{error}</p>
                                         <button
                                             onClick={() => fetchErrorLogs(false)}
-                                            className="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-semibold inline-flex items-center gap-1.5 transition"
+                                            className="px-4 py-2 rounded-full bg-md-error hover:bg-md-error/90 text-md-on-error text-xs font-semibold inline-flex items-center gap-1.5 transition"
                                         >
                                             <FaSync size="1em" />
                                             Tekrar Dene
@@ -891,7 +891,7 @@ create index if not exists idx_app_error_logs_uid on public.app_error_logs (uid)
                             ) : paginatedLogs.length === 0 ? (
                                 <tr>
                                     <td colSpan={8} className="p-12 text-center text-md-on-surface-variant">
-                                        <FaCheck size="1em" className="text-3xl text-emerald-500 mx-auto mb-2" />
+                                        <FaCheck size="1em" className="text-3xl text-md-success mx-auto mb-2" />
                                         Kayıtlı hata bulunamadı. Tebrikler, her şey yolunda görünüyor!
                                     </td>
                                 </tr>
@@ -905,7 +905,7 @@ create index if not exists idx_app_error_logs_uid on public.app_error_logs (uid)
                                         <tr
                                             key={log.id}
                                             className={`hover:bg-md-surface-container-low dark:hover:bg-md-surface-container-high transition group ${
-                                                isSelected ? "bg-red-500/5 dark:bg-red-500/10" : ""
+                                                isSelected ? "bg-md-error/5 " : ""
                                             }`}
                                         >
                                             <td className="p-3.5 pl-4">
@@ -913,16 +913,16 @@ create index if not exists idx_app_error_logs_uid on public.app_error_logs (uid)
                                                     type="checkbox"
                                                     checked={isSelected}
                                                     onChange={() => toggleSelectOne(log.id)}
-                                                    className="rounded border-md-outline-variant text-red-600 focus:ring-red-500"
+                                                    className="rounded border-md-outline-variant text-md-error focus:ring-md-error"
                                                 />
                                             </td>
 
                                             {/* Zaman */}
                                             <td className="p-3.5 whitespace-nowrap">
-                                                <div className="font-semibold text-gray-900 text-md-on-surface">
+                                                <div className="font-semibold text-md-on-surface">
                                                     {formatted}
                                                 </div>
-                                                <div className={`text-[10px] ${relative.includes("Gelecek") ? "text-amber-500 font-bold" : "text-md-on-surface-variant"}`}>
+                                                <div className={`text-[11px] ${relative.includes("Gelecek") ? "text-md-warning font-bold" : "text-md-on-surface-variant"}`}>
                                                     {relative}
                                                 </div>
                                             </td>
@@ -936,7 +936,7 @@ create index if not exists idx_app_error_logs_uid on public.app_error_logs (uid)
 
                                             {/* Olay */}
                                             <td className="p-3.5 whitespace-nowrap">
-                                                <span className="px-2 py-0.5 rounded-md text-[11px] font-mono font-bold bg-red-500/10 text-red-400 border border-red-500/20">
+                                                <span className="px-2 py-0.5 rounded-md text-xs font-mono font-bold bg-md-error/10 text-md-error border border-md-error/20">
                                                     {log.event}
                                                 </span>
                                             </td>
@@ -945,14 +945,14 @@ create index if not exists idx_app_error_logs_uid on public.app_error_logs (uid)
                                             <td className="p-3.5 max-w-xs md:max-w-md">
                                                 <p
                                                     onClick={() => setSelectedLog(log)}
-                                                    className="text-md-on-surface font-mono font-medium line-clamp-2 hover:text-red-400 cursor-pointer transition"
+                                                    className="text-md-on-surface font-mono font-medium line-clamp-2 hover:text-md-error cursor-pointer transition"
                                                     title={log.message}
                                                 >
                                                     {log.message}
                                                 </p>
                                                 {log.stack_trace && (
-                                                    <span className="text-[10px] text-red-400/80 font-mono flex items-center gap-1 mt-0.5">
-                                                        <FaCode size="1em" className="text-[9px]" /> Stack trace mevcut
+                                                    <span className="text-[11px] text-md-error font-mono flex items-center gap-1 mt-0.5">
+                                                        <FaCode size="1em" className="text-[11px]" /> Stack trace mevcut
                                                     </span>
                                                 )}
                                             </td>
@@ -964,7 +964,7 @@ create index if not exists idx_app_error_logs_uid on public.app_error_logs (uid)
                                                         <span className="font-bold text-md-on-surface block">
                                                             {userInfo.name}
                                                         </span>
-                                                        <span className="font-mono text-[10px] text-md-on-surface-variant">
+                                                        <span className="font-mono text-[11px] text-md-on-surface-variant">
                                                             {log.uid.slice(0, 12)}...
                                                         </span>
                                                     </div>
@@ -981,7 +981,7 @@ create index if not exists idx_app_error_logs_uid on public.app_error_logs (uid)
                                                     {getPlatformIcon(log.platform)}
                                                     <span className="capitalize">{log.platform}</span>
                                                 </div>
-                                                <span className="text-[10px] font-mono text-md-on-surface-variant">
+                                                <span className="text-[11px] font-mono text-md-on-surface-variant">
                                                     {log.ip_address || "Bilinmiyor"}
                                                 </span>
                                             </td>
@@ -997,7 +997,7 @@ create index if not exists idx_app_error_logs_uid on public.app_error_logs (uid)
                                                     </button>
                                                     <button
                                                         onClick={() => handleDeleteSingle(log.id)}
-                                                        className="p-1.5 rounded-lg text-md-on-surface-variant hover:text-red-500 hover:bg-red-500/10 transition"
+                                                        className="p-1.5 rounded-lg text-md-on-surface-variant hover:text-md-error hover:bg-md-error/10 transition"
                                                         title="Sil"
                                                     >
                                                         <FaTrash size="1em" />
@@ -1013,7 +1013,7 @@ create index if not exists idx_app_error_logs_uid on public.app_error_logs (uid)
                 </div>
 
                 {/* Pagination footer */}
-                <div className="p-4 border-t border-md-outline-variant/30 dark:border-white/5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-md-on-surface-variant">
+                <div className="p-4 border-t border-md-outline-variant/30 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-md-on-surface-variant">
                     <div>
                         Toplam <strong>{filteredLogs.length}</strong> hata listeleniyor (Sayfa {currentPage} / {totalPages})
                     </div>
@@ -1049,19 +1049,19 @@ create index if not exists idx_app_error_logs_uid on public.app_error_logs (uid)
                     onClick={() => setSelectedLog(null)}
                 >
                     <div
-                        className="bg-md-surface-container border border-md-outline-variant/40 dark:border-white/10 rounded-3xl w-full max-w-3xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden"
+                        className="bg-md-surface-container border border-md-outline-variant/40 rounded-3xl w-full max-w-3xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden"
                         onClick={(e) => e.stopPropagation()}
                     >
                         {/* Modal Header */}
-                        <div className="p-5 md:p-6 border-b border-md-outline-variant/30 dark:border-white/5 flex items-center justify-between bg-gradient-to-r from-red-500/10 to-rose-500/10">
+                        <div className="p-5 md:p-6 border-b border-md-outline-variant/30 flex items-center justify-between bg-md-error/10">
                             <div className="flex items-center gap-3">
-                                <div className="w-10 h-10 rounded-xl bg-red-600 text-white flex items-center justify-center text-lg shadow-md shadow-red-500/30 shrink-0">
+                                <div className="w-10 h-10 rounded-xl bg-md-error text-md-on-error flex items-center justify-center text-lg shadow-md shrink-0">
                                     <FaBug size="1em" />
                                 </div>
                                 <div>
                                     <div className="flex items-center gap-2">
                                         <h3 className="font-bold text-lg text-md-on-surface">Hata Raporu</h3>
-                                        <span className="px-2 py-0.5 rounded-lg text-xs font-mono font-bold bg-red-500/20 text-red-400 border border-red-500/30">
+                                        <span className="px-2 py-0.5 rounded-lg text-xs font-mono font-bold bg-md-error/20 text-md-error border border-md-error/30">
                                             {selectedLog.event}
                                         </span>
                                     </div>
@@ -1083,14 +1083,14 @@ create index if not exists idx_app_error_logs_uid on public.app_error_logs (uid)
                         <div className="p-5 md:p-6 overflow-y-auto space-y-5 text-xs">
                             {/* Meta Grid */}
                             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                                <div className="p-3 bg-md-surface-container-low rounded-2xl border border-md-outline-variant/30 dark:border-white/5">
+                                <div className="p-3 bg-md-surface-container-low rounded-2xl border border-md-outline-variant/30">
                                     <span className="text-md-on-surface-variant font-semibold block mb-1">Uygulama</span>
                                     <span className="font-bold text-md-on-surface text-sm">
                                         {selectedLog.app_name}
                                     </span>
                                 </div>
 
-                                <div className="p-3 bg-md-surface-container-low rounded-2xl border border-md-outline-variant/30 dark:border-white/5">
+                                <div className="p-3 bg-md-surface-container-low rounded-2xl border border-md-outline-variant/30">
                                     <span className="text-md-on-surface-variant font-semibold block mb-1">Platform</span>
                                     <span className="font-bold text-md-on-surface text-sm capitalize flex items-center gap-1.5">
                                         {getPlatformIcon(selectedLog.platform)}
@@ -1098,14 +1098,14 @@ create index if not exists idx_app_error_logs_uid on public.app_error_logs (uid)
                                     </span>
                                 </div>
 
-                                <div className="p-3 bg-md-surface-container-low rounded-2xl border border-md-outline-variant/30 dark:border-white/5">
+                                <div className="p-3 bg-md-surface-container-low rounded-2xl border border-md-outline-variant/30">
                                     <span className="text-md-on-surface-variant font-semibold block mb-1">IP Adresi</span>
                                     <span className="font-bold text-md-on-surface font-mono">
                                         {selectedLog.ip_address || "Bilinmiyor"}
                                     </span>
                                 </div>
 
-                                <div className="p-3 bg-md-surface-container-low rounded-2xl border border-md-outline-variant/30 dark:border-white/5">
+                                <div className="p-3 bg-md-surface-container-low rounded-2xl border border-md-outline-variant/30">
                                     <span className="text-md-on-surface-variant font-semibold block mb-1">Zaman</span>
                                     <span className="font-bold text-md-on-surface">
                                         {selectedLog.created_at
@@ -1116,24 +1116,24 @@ create index if not exists idx_app_error_logs_uid on public.app_error_logs (uid)
                             </div>
 
                             {/* User Info */}
-                            <div className="p-4 bg-md-surface-container-low rounded-2xl border border-md-outline-variant/30 dark:border-white/5 flex items-center justify-between">
+                            <div className="p-4 bg-md-surface-container-low rounded-2xl border border-md-outline-variant/30 flex items-center justify-between">
                                 <div>
-                                    <span className="text-md-on-surface-variant font-semibold block text-[11px]">Kullanıcı / Cihaz UID</span>
+                                    <span className="text-md-on-surface-variant font-semibold block text-xs">Kullanıcı / Cihaz UID</span>
                                     <span className="font-mono text-md-on-surface font-bold text-sm block mt-0.5">
                                         {selectedLog.uid}
                                     </span>
                                     {usersMap[selectedLog.uid] && (
-                                        <span className="text-emerald-500 font-semibold text-xs block mt-0.5">
+                                        <span className="text-md-success font-semibold text-xs block mt-0.5">
                                             ✓ Kayıtlı Hesap: {usersMap[selectedLog.uid].name} ({usersMap[selectedLog.uid].email})
                                         </span>
                                     )}
                                 </div>
                                 <button
                                     onClick={() => copyToClipboard(selectedLog.uid, "uid")}
-                                    className="p-2 rounded-xl bg-white bg-md-surface-container-highest text-md-on-surface-variant hover:text-white transition"
+                                    className="p-2 rounded-xl bg-md-surface-container-highest text-md-on-surface-variant hover:text-md-on-surface transition"
                                     title="UID Kopyala"
                                 >
-                                    {copiedField === "uid" ? <FaCheck size="1em" className="text-emerald-500" /> : <FaCopy size="1em" />}
+                                    {copiedField === "uid" ? <FaCheck size="1em" className="text-md-success" /> : <FaCopy size="1em" />}
                                 </button>
                             </div>
 
@@ -1141,18 +1141,18 @@ create index if not exists idx_app_error_logs_uid on public.app_error_logs (uid)
                             <div className="space-y-1.5">
                                 <div className="flex items-center justify-between">
                                     <span className="font-bold text-md-on-surface flex items-center gap-1.5">
-                                        <FaExclamationTriangle size="1em" className="text-red-500" />
+                                        <FaExclamationTriangle size="1em" className="text-md-error" />
                                         Hata Mesajı
                                     </span>
                                     <button
                                         onClick={() => copyToClipboard(selectedLog.message, "message")}
-                                        className="text-red-400 hover:text-red-300 flex items-center gap-1 font-semibold"
+                                        className="text-md-error hover:text-md-error flex items-center gap-1 font-semibold"
                                     >
                                         {copiedField === "message" ? <FaCheck size="1em" /> : <FaCopy size="1em" />}
                                         Kopyala
                                     </button>
                                 </div>
-                                <div className="p-4 rounded-2xl bg-red-500/10 border border-red-500/20 text-red-200 font-mono text-xs leading-relaxed break-words whitespace-pre-wrap">
+                                <div className="p-4 rounded-2xl bg-md-error/10 border border-md-error/20 text-md-error font-mono text-xs leading-relaxed break-words whitespace-pre-wrap">
                                     {selectedLog.message}
                                 </div>
                             </div>
@@ -1173,7 +1173,7 @@ create index if not exists idx_app_error_logs_uid on public.app_error_logs (uid)
                                             Kopyala
                                         </button>
                                     </div>
-                                    <pre className="p-4 rounded-2xl bg-black/60 border border-white/5 text-md-on-surface-variant font-mono text-[11px] leading-relaxed overflow-x-auto max-h-60">
+                                    <pre className="p-4 rounded-2xl bg-md-surface-container-highest border border-md-outline-variant/30 text-md-on-surface-variant font-mono text-xs leading-relaxed overflow-x-auto max-h-60">
                                         {selectedLog.stack_trace}
                                     </pre>
                                 </div>
@@ -1200,7 +1200,7 @@ create index if not exists idx_app_error_logs_uid on public.app_error_logs (uid)
                                             Kopyala
                                         </button>
                                     </div>
-                                    <pre className="p-4 rounded-2xl bg-black/60 border border-white/5 text-indigo-300 font-mono text-[11px] leading-relaxed overflow-x-auto max-h-48">
+                                    <pre className="p-4 rounded-2xl bg-md-surface-container-highest border border-md-outline-variant/30 text-md-primary font-mono text-xs leading-relaxed overflow-x-auto max-h-48">
                                         {JSON.stringify(selectedLog.metadata, null, 2)}
                                     </pre>
                                 </div>
@@ -1209,8 +1209,8 @@ create index if not exists idx_app_error_logs_uid on public.app_error_logs (uid)
                             {/* User Agent */}
                             {selectedLog.user_agent && (
                                 <div className="space-y-1">
-                                    <span className="text-md-on-surface-variant font-semibold block text-[11px]">User Agent</span>
-                                    <p className="p-3 bg-md-surface-container-low rounded-xl font-mono text-[11px] text-md-on-surface-variant break-all border border-md-outline-variant/30 dark:border-white/5">
+                                    <span className="text-md-on-surface-variant font-semibold block text-xs">User Agent</span>
+                                    <p className="p-3 bg-md-surface-container-low rounded-xl font-mono text-xs text-md-on-surface-variant break-all border border-md-outline-variant/30">
                                         {selectedLog.user_agent}
                                     </p>
                                 </div>
@@ -1218,10 +1218,10 @@ create index if not exists idx_app_error_logs_uid on public.app_error_logs (uid)
                         </div>
 
                         {/* Modal Footer */}
-                        <div className="p-4 border-t border-md-outline-variant/30 dark:border-white/5 flex items-center justify-between bg-md-surface-container-low">
+                        <div className="p-4 border-t border-md-outline-variant/30 flex items-center justify-between bg-md-surface-container-low">
                             <button
                                 onClick={() => handleDeleteSingle(selectedLog.id)}
-                                className="px-4 py-2 rounded-xl bg-red-500/10 hover:bg-red-500/20 text-red-500 font-semibold flex items-center gap-2 transition"
+                                className="px-4 py-2 rounded-xl bg-md-error/10 hover:bg-md-error/20 text-md-error font-semibold flex items-center gap-2 transition"
                             >
                                 <FaTrash size="1em" />
                                 Bu Kaydı Sil

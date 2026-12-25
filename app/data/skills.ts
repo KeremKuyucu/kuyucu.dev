@@ -1,8 +1,10 @@
 import type { IconType } from "react-icons";
 import {
+  SiArduino,
   SiC,
   SiCplusplus,
   SiDart,
+  SiEspressif,
   SiFirebase,
   SiFlutter,
   SiNextdotjs,
@@ -23,6 +25,8 @@ export const skills: SkillItem[] = [
   { name: "Dart", icon: SiDart },
   { name: "C++", icon: SiCplusplus },
   { name: "C", icon: SiC },
+  { name: "ESP32", icon: SiEspressif },
+  { name: "Arduino", icon: SiArduino },
   { name: "Next.js", icon: SiNextdotjs },
   { name: "TypeScript", icon: SiTypescript },
   { name: "Node.js", icon: SiNodedotjs },

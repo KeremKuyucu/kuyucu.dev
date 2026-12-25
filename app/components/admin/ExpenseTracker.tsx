@@ -667,9 +667,9 @@ export default function ExpenseTracker({
         }
 
         return sortDirection === "asc" ? (
-            <FaArrowUp size="1em" className="text-[9px]" />
+            <FaArrowUp size="1em" className="text-[11px]" />
         ) : (
-            <FaArrowDown size="1em" className="text-[9px]" />
+            <FaArrowDown size="1em" className="text-[11px]" />
         );
     };
 
@@ -863,11 +863,11 @@ export default function ExpenseTracker({
 
                 {/* Total */}
 
-                <div className="bg-md-surface-container backdrop-blur-xl rounded-2xl border border-white/20 border-md-outline-variant/30 p-5 shadow-sm">
+                <div className="bg-md-surface-container rounded-2xl border border-md-outline-variant/30 p-5">
 
                     <div className="flex items-center gap-3 mb-3">
 
-                        <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-violet-500 to-purple-600 flex items-center justify-center text-white shadow-md shadow-none">
+                        <div className="w-10 h-10 rounded-xl flex items-center justify-center text-md-on-primary bg-md-primary">
                             <FaWallet size="1em" className="text-sm" />
                         </div>
 
@@ -892,11 +892,11 @@ export default function ExpenseTracker({
 
                 {/* Filtered total */}
 
-                <div className="bg-md-surface-container backdrop-blur-xl rounded-2xl border border-white/20 border-md-outline-variant/30 p-5 shadow-sm">
+                <div className="bg-md-surface-container rounded-2xl border border-md-outline-variant/30 p-5">
 
                     <div className="flex items-center gap-3 mb-3">
 
-                        <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center text-white shadow-md shadow-amber-500/20">
+                        <div className="w-10 h-10 rounded-xl flex items-center justify-center text-md-on-warning shadow-md bg-md-warning">
                             <FaExchangeAlt size="1em" className="text-sm" />
                         </div>
 
@@ -924,11 +924,11 @@ export default function ExpenseTracker({
 
                 {/* Top category */}
 
-                <div className="bg-md-surface-container backdrop-blur-xl rounded-2xl border border-white/20 border-md-outline-variant/30 p-5 shadow-sm">
+                <div className="bg-md-surface-container rounded-2xl border border-md-outline-variant/30 p-5">
 
                     <div className="flex items-center gap-3 mb-3">
 
-                        <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-white shadow-md shadow-emerald-500/20">
+                        <div className="w-10 h-10 rounded-xl flex items-center justify-center text-md-on-success shadow-md bg-md-success">
                             <FaChartPie size="1em" className="text-sm" />
                         </div>
 
@@ -956,7 +956,7 @@ export default function ExpenseTracker({
 
             {/* ───────────────── Upload Area ───────────────── */}
 
-            <div className="bg-md-surface-container backdrop-blur-xl rounded-2xl border border-white/20 border-md-outline-variant/30 p-6 shadow-sm">
+            <div className="bg-md-surface-container rounded-2xl border border-md-outline-variant/30 p-6">
 
                 <div className="flex items-center gap-3 mb-4">
 
@@ -967,10 +967,10 @@ export default function ExpenseTracker({
                     </h2>
                 </div>
 
-                <div className="mb-4 p-3.5 rounded-xl bg-emerald-50/80 dark:bg-emerald-950/20 border border-emerald-200/60 dark:border-emerald-800/40 space-y-2.5">
+                <div className="mb-4 p-3.5 rounded-xl bg-md-success-container border border-md-success/60 space-y-2.5">
                     <div className="flex items-start gap-2.5">
-                        <FaShieldAlt size="1em" className="text-emerald-600 dark:text-emerald-400 mt-0.5 flex-shrink-0" />
-                        <p className="text-xs text-emerald-800 dark:text-emerald-300 leading-relaxed">
+                        <FaShieldAlt size="1em" className="text-md-success mt-0.5 flex-shrink-0" />
+                        <p className="text-xs text-md-on-success-container leading-relaxed">
                             <strong>Otomatik Kişisel Bilgi Sansürleme Aktif:</strong>{" "}
                             Excel ve PDF ekstrelerindeki IBAN, kart numarası, T.C. kimlik no, hesap/müşteri/abone no, e-posta, telefon, adres ve ad-soyad bilgileri AI&apos;ya gönderilmeden önce otomatik olarak sansürlenir. Görsellerde ise göndermeden önce karartma aracı açılır ve EXIF bilgileri silinir.
                         </p>
@@ -979,7 +979,7 @@ export default function ExpenseTracker({
                     <div className="pt-1">
                         <label
                             htmlFor="custom-redact-terms"
-                            className="block text-[11px] font-medium text-emerald-800/80 dark:text-emerald-300/80 mb-1"
+                            className="block text-xs font-medium text-md-on-success-container mb-1"
                         >
                             Ek sansürlenecek kelimeler (opsiyonel — virgülle ayırın, örn. Ad Soyad, şirket, adres):
                         </label>
@@ -991,7 +991,7 @@ export default function ExpenseTracker({
                                 handleCustomRedactTermsChange(e.target.value)
                             }
                             placeholder="Örn: Ad Soyad, Mahalle Adı..."
-                            className="w-full px-3 py-1.5 text-xs rounded-lg bg-white/90 bg-md-surface-container border border-emerald-200 dark:border-emerald-800/50 text-md-on-surface placeholder:text-md-on-surface-variant focus:outline-none focus:ring-2 focus:ring-emerald-500/40"
+                            className="w-full px-3 py-1.5 text-xs rounded-lg bg-md-surface-container border border-md-success/30 text-md-on-surface placeholder:text-md-on-surface-variant focus:outline-none focus:ring-2 focus:ring-md-success/40"
                         />
                     </div>
                 </div>
@@ -1058,14 +1058,14 @@ export default function ExpenseTracker({
                 </div>
 
                 {redactionNotice && (
-                    <div className="mt-4 p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/20 border border-emerald-200/60 dark:border-emerald-800/40 text-xs text-emerald-700 dark:text-emerald-300 flex items-center gap-2">
-                        <FaShieldAlt size="1em" className="flex-shrink-0 text-emerald-500" />
+                    <div className="mt-4 p-3 rounded-xl bg-md-success-container border border-md-success/60 text-xs text-md-success flex items-center gap-2">
+                        <FaShieldAlt size="1em" className="flex-shrink-0 text-md-success" />
                         <span>{redactionNotice}</span>
                     </div>
                 )}
 
                 {extractError && (
-                    <div className="mt-4 p-3 rounded-xl bg-red-50 dark:bg-red-900/10 border border-red-200/50 dark:border-red-800/30 text-sm text-red-600 dark:text-red-400 flex items-center gap-2">
+                    <div className="mt-4 p-3 rounded-xl bg-md-error-container border border-md-error/50 text-sm text-md-error flex items-center gap-2">
                         <FaTimes size="1em" className="flex-shrink-0" />
                         {extractError}
                     </div>
@@ -1087,7 +1087,7 @@ export default function ExpenseTracker({
                                 </h3>
 
                                 {skippedDuplicates > 0 && (
-                                    <p className="text-xs text-amber-600 dark:text-amber-400 mt-0.5">
+                                    <p className="text-xs text-md-warning mt-0.5">
                                         {skippedDuplicates} kayıt zaten mevcut olduğu için atlandı.
                                     </p>
                                 )}
@@ -1121,7 +1121,7 @@ export default function ExpenseTracker({
                                         ).length ===
                                         0
                                     }
-                                    className="flex items-center gap-2 px-4 py-2 bg-md-primary hover:opacity-90 disabled:opacity-50 text-white rounded-xl text-sm font-bold transition-all shadow-md shadow-none"
+                                    className="flex items-center gap-2 px-4 py-2 bg-md-primary hover:opacity-90 disabled:opacity-50 text-md-on-primary rounded-full text-sm font-bold transition-all"
                                 >
                                     {isSaving ? (
                                         <FaSpinner size="1em" className="animate-spin" />
@@ -1168,7 +1168,7 @@ export default function ExpenseTracker({
                                                 }`}
                                             >
                                                 {previewRows.every((row) => !row._excluded) ? (
-                                                    <FaCheck size="1em" className="text-[10px]" />
+                                                    <FaCheck size="1em" className="text-[11px]" />
                                                 ) : previewRows.some((row) => !row._excluded) ? (
                                                     <span className="w-2 h-0.5 bg-md-primary block rounded" />
                                                 ) : null}
@@ -1225,7 +1225,7 @@ export default function ExpenseTracker({
                                                             }`}
                                                     >
                                                         {!row._excluded && (
-                                                            <FaCheck size="1em" className="text-[10px]" />
+                                                            <FaCheck size="1em" className="text-[11px]" />
                                                         )}
                                                     </button>
                                                 </td>
@@ -1434,7 +1434,7 @@ export default function ExpenseTracker({
                                                                     row._tempId
                                                                 )
                                                             }
-                                                            className="p-1.5 rounded-lg hover:bg-red-50 dark:hover:bg-red-900/10 text-md-on-surface-variant hover:text-red-500 transition-colors"
+                                                            className="p-1.5 rounded-lg hover:bg-md-error/10 text-md-on-surface-variant hover:text-md-error transition-colors"
                                                             title="Kaldır"
                                                         >
                                                             <FaTrash size="1em" className="text-xs" />
@@ -1455,7 +1455,7 @@ export default function ExpenseTracker({
 
             {/* ───────────────── Expenses ───────────────── */}
 
-            <div className="bg-md-surface-container backdrop-blur-xl rounded-2xl border border-white/20 border-md-outline-variant/30 p-6 shadow-sm">
+            <div className="bg-md-surface-container rounded-2xl border border-md-outline-variant/30 p-6">
 
                 {/* Header */}
 
@@ -1660,7 +1660,7 @@ export default function ExpenseTracker({
                                 )
                             }
                             className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold transition-all border whitespace-nowrap ${showRealValues
-                                ? "bg-amber-50 dark:bg-amber-900/10 text-amber-600 dark:text-amber-400 border-amber-200 dark:border-amber-800/30"
+                                ? "bg-md-warning-container text-md-warning border-md-warning/30 "
                                 : "bg-md-surface-container-high text-md-on-surface-variant border-md-outline-variant/50"
                                 }`}
                             title="TÜFE düzeltmeli reel değeri göster"
@@ -1681,7 +1681,7 @@ export default function ExpenseTracker({
                     {(searchQuery ||
                         categoryFilter !== "all") && (
                             <span className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-md-primary-container/40 text-md-primary text-xs font-medium">
-                                <FaSearch size="1em" className="text-[9px]" />
+                                <FaSearch size="1em" className="text-[11px]" />
 
                                 Filtre aktif
                             </span>
@@ -1728,7 +1728,7 @@ export default function ExpenseTracker({
 
                     {showRealValues &&
                         latestCpiPeriod && (
-                            <span className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-amber-50 dark:bg-amber-900/10 text-amber-600 dark:text-amber-400 text-xs">
+                            <span className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-md-warning-container text-md-warning text-xs">
                                 TÜFE baz:
                                 {" "}
                                 {latestCpiPeriod}
@@ -1740,12 +1740,12 @@ export default function ExpenseTracker({
 
                 {showRealValues &&
                     !stats.realAvailable && (
-                        <div className="mb-4 p-3 rounded-xl bg-blue-50 dark:bg-blue-900/10 border border-blue-200/50 dark:border-blue-800/30 text-xs text-blue-600 dark:text-blue-400 flex items-center gap-2">
+                        <div className="mb-4 p-3 rounded-xl bg-md-info-container border border-md-info/50 text-xs text-md-info flex items-center gap-2">
 
                             <FaInfoCircle size="1em" className="flex-shrink-0" />
 
                             TÜFE verisi bulunamadı.{" "}
-                            <code className="px-1 py-0.5 rounded bg-blue-100 dark:bg-blue-900/30">
+                            <code className="px-1 py-0.5 rounded bg-md-info-container ">
                                 cpi_indices
                             </code>{" "}
                             tablosuna endeks
@@ -1965,7 +1965,7 @@ export default function ExpenseTracker({
                                                     {showRealValues &&
                                                         realValue !==
                                                         null && (
-                                                            <span className="block text-[10px] font-normal text-md-on-surface-variant">
+                                                            <span className="block text-[11px] font-normal text-md-on-surface-variant">
                                                                 nom.{" "}
                                                                 {formatCurrency(
                                                                     Number(
@@ -1989,7 +1989,7 @@ export default function ExpenseTracker({
                                                                     isUpdatingExpense ||
                                                                     !editingDescription.trim()
                                                                 }
-                                                                className="p-1.5 rounded-lg hover:bg-emerald-50 dark:hover:bg-emerald-900/10 text-md-on-surface-variant hover:text-emerald-500 disabled:opacity-50 transition-colors"
+                                                                className="p-1.5 rounded-lg hover:bg-md-success/10 text-md-on-surface-variant hover:text-md-success disabled:opacity-50 transition-colors"
                                                                 title="Kaydet"
                                                             >
                                                                 {isUpdatingExpense ? (
@@ -2048,7 +2048,7 @@ export default function ExpenseTracker({
                                                                     editingExpenseId !==
                                                                     null
                                                                 }
-                                                                className="p-1.5 rounded-lg hover:bg-red-50 dark:hover:bg-red-900/10 text-md-on-surface-variant hover:text-red-500 disabled:opacity-50 transition-colors"
+                                                                className="p-1.5 rounded-lg hover:bg-md-error/10 text-md-on-surface-variant hover:text-md-error disabled:opacity-50 transition-colors"
                                                                 title="Sil"
                                                             >
                                                                 {deletingId ===

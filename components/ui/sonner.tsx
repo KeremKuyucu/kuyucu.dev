@@ -13,13 +13,13 @@ const Toaster = ({ ...props }: ToasterProps) => {
       className="toaster group"
       icons={{
         success: (
-          <CircleCheckIcon className="size-4 text-emerald-500" />
+          <CircleCheckIcon className="size-4 text-md-success" />
         ),
         info: (
           <InfoIcon className="size-4 text-md-primary" />
         ),
         warning: (
-          <TriangleAlertIcon className="size-4 text-amber-500" />
+          <TriangleAlertIcon className="size-4 text-md-warning" />
         ),
         error: (
           <OctagonXIcon className="size-4 text-md-error" />

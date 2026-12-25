@@ -68,25 +68,25 @@ const AboutSection: React.FC<AboutSectionProps> = ({ lang = "en" }) => {
 
           {/* Right: Recognition Highlight + Icon Tech Stack */}
           <div className="lg:col-span-5 flex flex-col gap-4">
-            <div className="rounded-[28px] bg-md-primary-container text-md-on-primary-container p-6 sm:p-7 flex items-center justify-between gap-4">
+            <div className="flex-1 rounded-[28px] bg-md-board text-md-board-on p-6 sm:p-8 flex flex-col-reverse justify-between gap-8">
               <div>
-                <p className="text-xs font-bold uppercase tracking-wider opacity-80">
+                <p className="text-sm font-semibold text-md-board-live">
                   {t.achievementLabel}
                 </p>
-                <p className="mt-1 text-2xl font-bold leading-snug">
+                <p className="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight leading-[1.08] text-balance">
                   {t.achievementValue}
                 </p>
-                <p className="mt-1.5 text-xs sm:text-sm opacity-85 leading-relaxed">
+                <p className="mt-3 text-sm sm:text-base text-md-board-muted leading-relaxed">
                   {t.achievementDetail}
                 </p>
               </div>
 
-              <ScallopedBadge className="w-16 h-16 text-md-primary">
-                <Award className="w-7 h-7 text-md-on-primary" aria-hidden="true" />
+              <ScallopedBadge className="w-20 h-20 text-md-board-live">
+                <Award className="w-9 h-9 text-md-board-live-on" aria-hidden="true" />
               </ScallopedBadge>
             </div>
 
-            <div className="flex-1 rounded-[28px] bg-md-surface-container p-6 sm:p-7">
+            <div className="rounded-[28px] bg-md-surface-container p-6 sm:p-7">
               <h3 className="text-base font-bold text-md-on-surface mb-4">
                 {t.skillsTitle}
               </h3>

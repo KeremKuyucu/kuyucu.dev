@@ -270,16 +270,16 @@ export default function OverviewDashboard({ authToken, onNavigate }: OverviewDas
 
             {/* Upcoming Renewals Alert Banner (if any within 14 days) */}
             {subscriptionStats.upcoming.length > 0 && (
-                <div className="p-4 md:p-5 rounded-2xl bg-amber-500/10 border border-amber-500/30 backdrop-blur-md flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+                <div className="p-4 md:p-5 rounded-2xl bg-md-warning/10 border border-md-warning/30 backdrop-blur-md flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
                     <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0 text-lg">
+                        <div className="w-10 h-10 rounded-xl bg-md-warning/20 text-md-warning flex items-center justify-center shrink-0 text-lg">
                             <FaBell size="1em" />
                         </div>
                         <div>
-                            <h4 className="text-sm font-bold text-amber-900 dark:text-amber-200">
+                            <h4 className="text-sm font-bold text-md-on-warning-container ">
                                 Yaklaşan Abonelik Yenilemeleri ({subscriptionStats.upcoming.length})
                             </h4>
-                            <p className="text-xs text-amber-700 dark:text-amber-300/80">
+                            <p className="text-xs text-md-warning ">
                                 Önümüzdeki 14 gün içinde ödemesi gerçekleşecek aboneliklerin bulunuyor.
                             </p>
                         </div>
@@ -289,16 +289,16 @@ export default function OverviewDashboard({ authToken, onNavigate }: OverviewDas
                         {subscriptionStats.upcoming.slice(0, 2).map(sub => (
                             <span
                                 key={sub.id}
-                                className="px-3 py-1 rounded-lg bg-amber-500/20 text-amber-900 dark:text-amber-200 text-xs font-semibold"
+                                className="px-3 py-1 rounded-lg bg-md-warning/20 text-md-on-warning-container text-xs font-semibold"
                             >
                                 {sub.name} ({formatCurrency(sub.price, sub.currency)}) &bull; {sub.renewal_date}
                             </span>
                         ))}
                         <button
                             onClick={() => navigateTo("subscriptions")}
-                            className="ml-auto md:ml-2 text-xs font-bold text-amber-700 dark:text-amber-300 hover:underline flex items-center gap-1"
+                            className="ml-auto md:ml-2 text-xs font-bold text-md-warning hover:underline flex items-center gap-1"
                         >
-                            Tümünü Gör <FaArrowRight size="1em" className="text-[10px]" />
+                            Tümünü Gör <FaArrowRight size="1em" className="text-[11px]" />
                         </button>
                     </div>
                 </div>
@@ -309,14 +309,14 @@ export default function OverviewDashboard({ authToken, onNavigate }: OverviewDas
                 {/* 1. Harcamalar */}
                 <div
                     onClick={() => navigateTo("expenses")}
-                    className="group cursor-pointer p-5 rounded-2xl bg-md-surface-container border border-md-outline-variant/40 hover:border-md-primary/60 hover:shadow-lg hover:shadow-none transition-all flex flex-col justify-between"
+                    className="group cursor-pointer p-5 rounded-2xl bg-md-surface-container border border-md-outline-variant/40 hover:border-md-primary/60 hover:shadow-none transition-all flex flex-col justify-between"
                 >
                     <div className="flex justify-between items-start">
-                        <div className="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center text-lg group-hover:scale-110 transition-transform">
+                        <div className="w-10 h-10 rounded-xl bg-md-success/10 text-md-success flex items-center justify-center text-lg group-hover:scale-110 transition-transform">
                             <FaWallet size="1em" />
                         </div>
-                        <span className="text-[11px] font-bold text-md-on-surface-variant group-hover:text-emerald-500 transition-colors flex items-center gap-1">
-                            Bu Ay <FaChevronRight size="1em" className="text-[9px]" />
+                        <span className="text-xs font-bold text-md-on-surface-variant group-hover:text-md-success transition-colors flex items-center gap-1">
+                            Bu Ay <FaChevronRight size="1em" className="text-[11px]" />
                         </span>
                     </div>
                     <div className="mt-4">
@@ -333,14 +333,14 @@ export default function OverviewDashboard({ authToken, onNavigate }: OverviewDas
                 {/* 2. Abonelikler */}
                 <div
                     onClick={() => navigateTo("subscriptions")}
-                    className="group cursor-pointer p-5 rounded-2xl bg-md-surface-container border border-md-outline-variant/40 hover:border-md-primary/60 hover:shadow-lg hover:shadow-none transition-all flex flex-col justify-between"
+                    className="group cursor-pointer p-5 rounded-2xl bg-md-surface-container border border-md-outline-variant/40 hover:border-md-primary/60 hover:shadow-none transition-all flex flex-col justify-between"
                 >
                     <div className="flex justify-between items-start">
-                        <div className="w-10 h-10 rounded-xl bg-blue-500/10 text-blue-500 flex items-center justify-center text-lg group-hover:scale-110 transition-transform">
+                        <div className="w-10 h-10 rounded-xl bg-md-info/10 text-md-info flex items-center justify-center text-lg group-hover:scale-110 transition-transform">
                             <FaCreditCard size="1em" />
                         </div>
-                        <span className="text-[11px] font-bold text-md-on-surface-variant group-hover:text-blue-500 transition-colors flex items-center gap-1">
-                            Aktif <FaChevronRight size="1em" className="text-[9px]" />
+                        <span className="text-xs font-bold text-md-on-surface-variant group-hover:text-md-info transition-colors flex items-center gap-1">
+                            Aktif <FaChevronRight size="1em" className="text-[11px]" />
                         </span>
                     </div>
                     <div className="mt-4">
@@ -359,14 +359,14 @@ export default function OverviewDashboard({ authToken, onNavigate }: OverviewDas
                 {/* 3. Mesajlar */}
                 <div
                     onClick={() => navigateTo("messages")}
-                    className="group cursor-pointer p-5 rounded-2xl bg-md-surface-container border border-md-outline-variant/40 hover:border-md-primary/60 hover:shadow-lg hover:shadow-none transition-all flex flex-col justify-between"
+                    className="group cursor-pointer p-5 rounded-2xl bg-md-surface-container border border-md-outline-variant/40 hover:border-md-primary/60 hover:shadow-none transition-all flex flex-col justify-between"
                 >
                     <div className="flex justify-between items-start">
                         <div className="w-10 h-10 rounded-xl bg-md-primary-container text-md-on-primary-container flex items-center justify-center text-lg group-hover:scale-110 transition-transform">
                             <FaEnvelope size="1em" />
                         </div>
-                        <span className="text-[11px] font-bold text-md-on-surface-variant group-hover:text-md-primary transition-colors flex items-center gap-1">
-                            Gelen <FaChevronRight size="1em" className="text-[9px]" />
+                        <span className="text-xs font-bold text-md-on-surface-variant group-hover:text-md-primary transition-colors flex items-center gap-1">
+                            Gelen <FaChevronRight size="1em" className="text-[11px]" />
                         </span>
                     </div>
                     <div className="mt-4">
@@ -385,24 +385,24 @@ export default function OverviewDashboard({ authToken, onNavigate }: OverviewDas
                 {/* 4. Monitör */}
                 <div
                     onClick={() => navigateTo("monitor")}
-                    className="group cursor-pointer p-5 rounded-2xl bg-md-surface-container border border-md-outline-variant/40 hover:border-md-primary/60 hover:shadow-lg hover:shadow-none transition-all flex flex-col justify-between"
+                    className="group cursor-pointer p-5 rounded-2xl bg-md-surface-container border border-md-outline-variant/40 hover:border-md-primary/60 hover:shadow-none transition-all flex flex-col justify-between"
                 >
                     <div className="flex justify-between items-start">
-                        <div className="w-10 h-10 rounded-xl bg-cyan-500/10 text-cyan-500 flex items-center justify-center text-lg group-hover:scale-110 transition-transform">
+                        <div className="w-10 h-10 rounded-xl bg-md-info/10 text-md-info flex items-center justify-center text-lg group-hover:scale-110 transition-transform">
                             <FaServer size="1em" />
                         </div>
-                        <span className="text-[11px] font-bold text-md-on-surface-variant group-hover:text-cyan-500 transition-colors flex items-center gap-1">
-                            Sağlık <FaChevronRight size="1em" className="text-[9px]" />
+                        <span className="text-xs font-bold text-md-on-surface-variant group-hover:text-md-info transition-colors flex items-center gap-1">
+                            Sağlık <FaChevronRight size="1em" className="text-[11px]" />
                         </span>
                     </div>
                     <div className="mt-4">
                         <div className="text-2xl font-black text-md-on-surface tracking-tight flex items-center gap-2">
                             <span>{monitorStats.active}/{monitorStats.total}</span>
-                            <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
+                            <span className="w-2.5 h-2.5 rounded-full bg-md-success animate-pulse" />
                         </div>
                         <div className="text-xs text-md-on-surface-variant mt-1 flex items-center justify-between">
                             <span>Monitör Projesi</span>
-                            <span className="font-semibold text-emerald-600 dark:text-emerald-400">Çalışıyor</span>
+                            <span className="font-semibold text-md-success ">Çalışıyor</span>
                         </div>
                     </div>
                 </div>
@@ -410,14 +410,14 @@ export default function OverviewDashboard({ authToken, onNavigate }: OverviewDas
                 {/* 5. Kısa Linkler */}
                 <div
                     onClick={() => navigateTo("links")}
-                    className="group cursor-pointer p-5 rounded-2xl bg-md-surface-container border border-md-outline-variant/40 hover:border-md-primary/60 hover:shadow-lg hover:shadow-none transition-all flex flex-col justify-between"
+                    className="group cursor-pointer p-5 rounded-2xl bg-md-surface-container border border-md-outline-variant/40 hover:border-md-primary/60 hover:shadow-none transition-all flex flex-col justify-between"
                 >
                     <div className="flex justify-between items-start">
                         <div className="w-10 h-10 rounded-xl bg-md-tertiary-container/60 text-md-tertiary flex items-center justify-center text-lg group-hover:scale-110 transition-transform">
                             <FaLink size="1em" />
                         </div>
-                        <span className="text-[11px] font-bold text-md-on-surface-variant group-hover:text-md-tertiary transition-colors flex items-center gap-1">
-                            Linkler <FaChevronRight size="1em" className="text-[9px]" />
+                        <span className="text-xs font-bold text-md-on-surface-variant group-hover:text-md-tertiary transition-colors flex items-center gap-1">
+                            Linkler <FaChevronRight size="1em" className="text-[11px]" />
                         </span>
                     </div>
                     <div className="mt-4">
@@ -434,14 +434,14 @@ export default function OverviewDashboard({ authToken, onNavigate }: OverviewDas
                 {/* 6. Notlar */}
                 <div
                     onClick={() => navigateTo("notes")}
-                    className="group cursor-pointer p-5 rounded-2xl bg-md-surface-container border border-md-outline-variant/40 hover:border-md-primary/60 hover:shadow-lg hover:shadow-none transition-all flex flex-col justify-between"
+                    className="group cursor-pointer p-5 rounded-2xl bg-md-surface-container border border-md-outline-variant/40 hover:border-md-primary/60 hover:shadow-none transition-all flex flex-col justify-between"
                 >
                     <div className="flex justify-between items-start">
-                        <div className="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-500 flex items-center justify-center text-lg group-hover:scale-110 transition-transform">
+                        <div className="w-10 h-10 rounded-xl bg-md-warning/10 text-md-warning flex items-center justify-center text-lg group-hover:scale-110 transition-transform">
                             <FaStickyNote size="1em" />
                         </div>
-                        <span className="text-[11px] font-bold text-md-on-surface-variant group-hover:text-amber-500 transition-colors flex items-center gap-1">
-                            Notlar <FaChevronRight size="1em" className="text-[9px]" />
+                        <span className="text-xs font-bold text-md-on-surface-variant group-hover:text-md-warning transition-colors flex items-center gap-1">
+                            Notlar <FaChevronRight size="1em" className="text-[11px]" />
                         </span>
                     </div>
                     <div className="mt-4">
@@ -457,7 +457,7 @@ export default function OverviewDashboard({ authToken, onNavigate }: OverviewDas
             </div>
 
             {/* Quick Actions Panel */}
-            <div className="bg-md-surface-container rounded-3xl p-6 border border-md-outline-variant/40/80 backdrop-blur-xl">
+            <div className="bg-md-surface-container rounded-3xl p-6 border border-md-outline-variant/40/80">
                 <h3 className="text-base font-bold text-md-on-surface mb-4 flex items-center gap-2">
                     <FaBolt size="1em" className="text-md-primary" /> Hızlı Eylemler (Quick Actions)
                 </h3>
@@ -466,11 +466,11 @@ export default function OverviewDashboard({ authToken, onNavigate }: OverviewDas
                         onClick={() => navigateTo("notes")}
                         className="flex flex-col items-center justify-center p-4 rounded-2xl bg-md-surface-container-low hover:bg-md-primary-container/50 dark:hover:bg-md-primary-container/40 border border-md-outline-variant/40 hover:border-md-primary/40 transition-all text-center group"
                     >
-                        <div className="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-500 flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
+                        <div className="w-10 h-10 rounded-xl bg-md-warning/10 text-md-warning flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
                             <FaStickyNote size="1em" />
                         </div>
                         <span className="text-xs font-bold text-md-on-surface">Hızlı Not Al</span>
-                        <span className="text-[10px] text-md-on-surface-variant mt-0.5">Notlar modülüne git</span>
+                        <span className="text-[11px] text-md-on-surface-variant mt-0.5">Notlar modülüne git</span>
                     </button>
 
                     <button
@@ -481,40 +481,40 @@ export default function OverviewDashboard({ authToken, onNavigate }: OverviewDas
                             <FaLink size="1em" />
                         </div>
                         <span className="text-xs font-bold text-md-on-surface">Kısa Link Üret</span>
-                        <span className="text-[10px] text-md-on-surface-variant mt-0.5">/go/link oluştur</span>
+                        <span className="text-[11px] text-md-on-surface-variant mt-0.5">/go/link oluştur</span>
                     </button>
 
                     <button
                         onClick={() => navigateTo("expenses")}
                         className="flex flex-col items-center justify-center p-4 rounded-2xl bg-md-surface-container-low hover:bg-md-primary-container/50 dark:hover:bg-md-primary-container/40 border border-md-outline-variant/40 hover:border-md-primary/40 transition-all text-center group"
                     >
-                        <div className="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
+                        <div className="w-10 h-10 rounded-xl bg-md-success/10 text-md-success flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
                             <FaWallet size="1em" />
                         </div>
                         <span className="text-xs font-bold text-md-on-surface">Harcama Ekle</span>
-                        <span className="text-[10px] text-md-on-surface-variant mt-0.5">AI Fiş veya manuel</span>
+                        <span className="text-[11px] text-md-on-surface-variant mt-0.5">AI Fiş veya manuel</span>
                     </button>
 
                     <button
                         onClick={() => navigateTo("subscriptions")}
                         className="flex flex-col items-center justify-center p-4 rounded-2xl bg-md-surface-container-low hover:bg-md-primary-container/50 dark:hover:bg-md-primary-container/40 border border-md-outline-variant/40 hover:border-md-primary/40 transition-all text-center group"
                     >
-                        <div className="w-10 h-10 rounded-xl bg-blue-500/10 text-blue-500 flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
+                        <div className="w-10 h-10 rounded-xl bg-md-info/10 text-md-info flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
                             <FaCreditCard size="1em" />
                         </div>
                         <span className="text-xs font-bold text-md-on-surface">Abonelik Yönet</span>
-                        <span className="text-[10px] text-md-on-surface-variant mt-0.5">Yenileme & ödemeler</span>
+                        <span className="text-[11px] text-md-on-surface-variant mt-0.5">Yenileme & ödemeler</span>
                     </button>
 
                     <button
                         onClick={() => navigateTo("monitor")}
                         className="flex flex-col items-center justify-center p-4 rounded-2xl bg-md-surface-container-low hover:bg-md-primary-container/50 dark:hover:bg-md-primary-container/40 border border-md-outline-variant/40 hover:border-md-primary/40 transition-all text-center group col-span-2 sm:col-span-1"
                     >
-                        <div className="w-10 h-10 rounded-xl bg-cyan-500/10 text-cyan-500 flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
+                        <div className="w-10 h-10 rounded-xl bg-md-info/10 text-md-info flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
                             <FaServer size="1em" />
                         </div>
                         <span className="text-xs font-bold text-md-on-surface">Sistemleri Test Et</span>
-                        <span className="text-[10px] text-md-on-surface-variant mt-0.5">Uptime & Supabase</span>
+                        <span className="text-[11px] text-md-on-surface-variant mt-0.5">Uptime & Supabase</span>
                     </button>
                 </div>
             </div>
@@ -522,17 +522,17 @@ export default function OverviewDashboard({ authToken, onNavigate }: OverviewDas
             {/* Two Column Detailed Section: Recent Expenses & Top Links */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 {/* Son Harcamalar */}
-                <div className="bg-md-surface-container rounded-3xl p-6 border border-md-outline-variant/40/80 backdrop-blur-xl flex flex-col justify-between">
+                <div className="bg-md-surface-container rounded-3xl p-6 border border-md-outline-variant/40/80 flex flex-col justify-between">
                     <div>
                         <div className="flex justify-between items-center mb-4">
                             <h3 className="text-base font-bold text-md-on-surface flex items-center gap-2">
-                                <FaWallet size="1em" className="text-emerald-500" /> Son Harcamalar
+                                <FaWallet size="1em" className="text-md-success" /> Son Harcamalar
                             </h3>
                             <button
                                 onClick={() => navigateTo("expenses")}
                                 className="text-xs font-bold text-md-primary hover:underline flex items-center gap-1"
                             >
-                                Tümünü Gör <FaArrowRight size="1em" className="text-[10px]" />
+                                Tümünü Gör <FaArrowRight size="1em" className="text-[11px]" />
                             </button>
                         </div>
 
@@ -565,7 +565,7 @@ export default function OverviewDashboard({ authToken, onNavigate }: OverviewDas
                 </div>
 
                 {/* Popüler Kısa Linkler */}
-                <div className="bg-md-surface-container rounded-3xl p-6 border border-md-outline-variant/40/80 backdrop-blur-xl flex flex-col justify-between">
+                <div className="bg-md-surface-container rounded-3xl p-6 border border-md-outline-variant/40/80 flex flex-col justify-between">
                     <div>
                         <div className="flex justify-between items-center mb-4">
                             <h3 className="text-base font-bold text-md-on-surface flex items-center gap-2">
@@ -575,7 +575,7 @@ export default function OverviewDashboard({ authToken, onNavigate }: OverviewDas
                                 onClick={() => navigateTo("links")}
                                 className="text-xs font-bold text-md-primary hover:underline flex items-center gap-1"
                             >
-                                Tümünü Gör <FaArrowRight size="1em" className="text-[10px]" />
+                                Tümünü Gör <FaArrowRight size="1em" className="text-[11px]" />
                             </button>
                         </div>
 
@@ -615,7 +615,7 @@ export default function OverviewDashboard({ authToken, onNavigate }: OverviewDas
             {/* Son Mesajlar & Notlar Preview */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 {/* Son Gelen İletişim Mesajları */}
-                <div className="bg-md-surface-container rounded-3xl p-6 border border-md-outline-variant/40/80 backdrop-blur-xl">
+                <div className="bg-md-surface-container rounded-3xl p-6 border border-md-outline-variant/40/80">
                     <div className="flex justify-between items-center mb-4">
                         <h3 className="text-base font-bold text-md-on-surface flex items-center gap-2">
                             <FaEnvelope size="1em" className="text-md-primary" /> Son İletişim Mesajları
@@ -624,7 +624,7 @@ export default function OverviewDashboard({ authToken, onNavigate }: OverviewDas
                             onClick={() => navigateTo("messages")}
                             className="text-xs font-bold text-md-primary hover:underline flex items-center gap-1"
                         >
-                            Tüm Mesajlar <FaArrowRight size="1em" className="text-[10px]" />
+                            Tüm Mesajlar <FaArrowRight size="1em" className="text-[11px]" />
                         </button>
                     </div>
 
@@ -644,7 +644,7 @@ export default function OverviewDashboard({ authToken, onNavigate }: OverviewDas
                                         <div className="font-semibold text-xs text-md-on-surface truncate">
                                             {msg.name} ({msg.email})
                                         </div>
-                                        <span className="text-[10px] text-md-on-surface-variant shrink-0">
+                                        <span className="text-[11px] text-md-on-surface-variant shrink-0">
                                             {new Date(msg.timestamp).toLocaleDateString("tr-TR")}
                                         </span>
                                     </div>
@@ -661,16 +661,16 @@ export default function OverviewDashboard({ authToken, onNavigate }: OverviewDas
                 </div>
 
                 {/* Son Güncellenen Notlar */}
-                <div className="bg-md-surface-container rounded-3xl p-6 border border-md-outline-variant/40/80 backdrop-blur-xl">
+                <div className="bg-md-surface-container rounded-3xl p-6 border border-md-outline-variant/40/80">
                     <div className="flex justify-between items-center mb-4">
                         <h3 className="text-base font-bold text-md-on-surface flex items-center gap-2">
-                            <FaStickyNote size="1em" className="text-amber-500" /> Hızlı Notlar
+                            <FaStickyNote size="1em" className="text-md-warning" /> Hızlı Notlar
                         </h3>
                         <button
                             onClick={() => navigateTo("notes")}
                             className="text-xs font-bold text-md-primary hover:underline flex items-center gap-1"
                         >
-                            Not Defterine Git <FaArrowRight size="1em" className="text-[10px]" />
+                            Not Defterine Git <FaArrowRight size="1em" className="text-[11px]" />
                         </button>
                     </div>
 

@@ -32,6 +32,7 @@ export interface TranslationDictionary {
       mobile: string;
       desktop: string;
       web: string;
+      hardware: string;
     };
     details: string;
     live: string;
@@ -116,6 +117,7 @@ export const translations: Record<Language, TranslationDictionary> = {
         mobile: "Mobile",
         desktop: "Desktop",
         web: "Web",
+        hardware: "Hardware",
       },
       details: "Details",
       live: "Live",
@@ -225,6 +227,7 @@ export const translations: Record<Language, TranslationDictionary> = {
         mobile: "Mobil",
         desktop: "Masaüstü",
         web: "Web",
+        hardware: "Donanım",
       },
       details: "Detaylar",
       live: "Canlı",

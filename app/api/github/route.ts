@@ -21,6 +21,7 @@ interface GitHubRepoData {
 
 interface RepoInfo {
     lastCommit: string;
+    pushedAt: string | null;
     isArchived: boolean;
     stars: number;
     forks: number;
@@ -92,6 +93,7 @@ function isSameHostHeader(headerUrl: string | null, host: string): boolean {
 function makeFallbackRepoInfo(lang: 'en' | 'tr', isPrivate: boolean): RepoInfo {
     return {
         lastCommit: lang === 'tr' ? 'Bilinmiyor' : 'Unknown',
+        pushedAt: null,
         isArchived: false,
         stars: 0,
         forks: 0,
@@ -127,6 +129,7 @@ async function fetchRepoInfo(
                 transientError: false,
                 info: {
                     lastCommit: getRelativeTime(data.pushed_at, lang),
+                    pushedAt: data.pushed_at ?? null,
                     isArchived: Boolean(data.archived),
                     stars: Number(data.stargazers_count) || 0,
                     forks: Number(data.forks_count) || 0,

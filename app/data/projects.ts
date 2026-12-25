@@ -12,6 +12,11 @@ export const categoryInfoEN: { [key: string]: CategoryInfo } = {
     slug: "copilot-button",
     description: "C++20 Win32 tray utility that remaps the Windows Copilot key to mic, media, and custom actions.",
   },
+  AkilliTermostat: {
+    name: "Smart Thermostat",
+    slug: "akilli-termostat",
+    description: "ESP32 thermostat that controls a boiler with reverse-engineered 433 MHz signals.",
+  },
   OkeyDefteri: {
     name: "Okey Defteri",
     slug: "okey-defteri",
@@ -40,6 +45,11 @@ export const categoryInfoTR: { [key: string]: CategoryInfo } = {
     slug: "copilot-button",
     description: "Windows Copilot tuşunu mikrofon, medya ve özel eylemlere dönüştüren C++20 Win32 aracı.",
   },
+  AkilliTermostat: {
+    name: "Akıllı Termostat",
+    slug: "akilli-termostat",
+    description: "Tersine mühendislikle çözülen 433 MHz sinyalleriyle kombiyi kontrol eden ESP32 termostat.",
+  },
   OkeyDefteri: {
     name: "Okey Defteri",
     slug: "okey-defteri",
@@ -60,7 +70,7 @@ export const categoryInfoTR: { [key: string]: CategoryInfo } = {
 export const projectsByCategoryEN: { [key: string]: Project[] } = {
   GeoGame: [
     {
-      imageUrl: "/imgs/projects/geogame.png",
+      imageUrl: "/imgs/projects/geogame.jpg",
       altText: "GeoGame screen",
       platform: "mobile",
       title: "GeoGame",
@@ -99,6 +109,26 @@ export const projectsByCategoryEN: { [key: string]: Project[] } = {
       ],
       techStack: ["C++", "Win32 API", "Windows"],
       githubLink: "https://github.com/KeremKuyucu/copilot-button",
+    },
+  ],
+  AkilliTermostat: [
+    {
+      imageUrl: "/imgs/projects/akilli-termostat.png",
+      altText: "Illustration: the original thermostat and an ESP32 sending the same 433 MHz signal to a boiler",
+      platform: "hardware",
+      title: "Smart Thermostat",
+      description:
+        "ESP32 thermostat that controls my home boiler by replaying the 433 MHz signals I reverse-engineered from the original thermostat.",
+      longDescription:
+        "I captured the on and off signals of the wireless thermostat at home and had an ESP32 send the same ones, so the boiler itself needed no wiring or modification. A DHT11 sensor drives the heating with hysteresis, and SinricPro adds Alexa and Google Home control. If the sensor fails, the automation shuts the boiler off. It is a prototype: it worked at home, but it is out of service since its RF transmitter broke.",
+      features: [
+        "433 MHz signal capture & replay",
+        "Alexa & Google Home control",
+        "Safe shutdown on sensor failure",
+        "Short-cycle protection for the boiler",
+      ],
+      techStack: ["ESP32", "C++", "Arduino", "SinricPro"],
+      githubLink: "https://github.com/KeremKuyucu/akilli-termostat",
     },
   ],
   OkeyDefteri: [
@@ -187,7 +217,7 @@ export const projectsByCategoryEN: { [key: string]: Project[] } = {
 export const projectsByCategoryTR: { [key: string]: Project[] } = {
   GeoGame: [
     {
-      imageUrl: "/imgs/projects/geogame.png",
+      imageUrl: "/imgs/projects/geogame.jpg",
       altText: "GeoGame ekran görüntüsü",
       platform: "mobile",
       title: "GeoGame",
@@ -226,6 +256,26 @@ export const projectsByCategoryTR: { [key: string]: Project[] } = {
       ],
       techStack: ["C++", "Win32 API", "Windows"],
       githubLink: "https://github.com/KeremKuyucu/copilot-button",
+    },
+  ],
+  AkilliTermostat: [
+    {
+      imageUrl: "/imgs/projects/akilli-termostat.png",
+      altText: "Çizim: orijinal termostat ve ESP32, kombiye aynı 433 MHz sinyalini gönderiyor",
+      platform: "hardware",
+      title: "Akıllı Termostat",
+      description:
+        "Evdeki termostatın 433 MHz sinyallerini tersine mühendislikle çözüp kombiyi aynı sinyallerle kontrol eden ESP32 termostat.",
+      longDescription:
+        "Evdeki kablosuz termostatın açma ve kapatma sinyallerini yakaladım, aynılarını ESP32 ile gönderdim. Böylece kombiye kablo çekmek ya da içini açmak gerekmedi. Isıtmayı DHT11 sensörü histerezisle yönetiyor, SinricPro ile Alexa ve Google Home desteği var. Sensör arızalanırsa otomasyon kombiyi kapatıyor. Bir prototip: evde çalıştı, RF vericisi bozulduğu için şu an devrede değil.",
+      features: [
+        "433 MHz sinyal yakalama ve yeniden gönderme",
+        "Alexa ve Google Home ile kontrol",
+        "Sensör arızasında güvenli kapanma",
+        "Kombiyi sık aç/kapadan koruma",
+      ],
+      techStack: ["ESP32", "C++", "Arduino", "SinricPro"],
+      githubLink: "https://github.com/KeremKuyucu/akilli-termostat",
     },
   ],
   OkeyDefteri: [
@@ -374,3 +424,17 @@ export const getAllProjectGithubRepos = (): string[] => {
     });
   return Array.from(repos);
 };
+
+/** Intrinsic pixel sizes, so next/image can reserve the right space. */
+const PROJECT_IMAGE_SIZES: Record<string, { width: number; height: number }> = {
+  "/imgs/projects/geogame.jpg": { width: 1920, height: 1080 },
+  "/imgs/projects/copilotbutton.jpg": { width: 1376, height: 768 },
+  "/imgs/projects/akilli-termostat.png": { width: 1280, height: 800 },
+  "/imgs/projects/okeydefteri.png": { width: 1024, height: 972 },
+  "/imgs/projects/discordstorage.png": { width: 899, height: 708 },
+  "/imgs/projects/discordstorageshare.png": { width: 1024, height: 640 },
+  "/imgs/projects/egl-yillik.png": { width: 1024, height: 640 },
+};
+
+export const getProjectImageSize = (src: string) =>
+  PROJECT_IMAGE_SIZES[src] ?? { width: 1024, height: 768 };

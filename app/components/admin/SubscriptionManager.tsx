@@ -53,12 +53,12 @@ interface SubscriptionManagerProps {
 }
 
 const CATEGORIES: Record<string, { label: string; icon: React.ElementType; color: string; bg: string }> = {
-    hosting: { label: "Sunucu & Hosting", icon: FaServer, color: "text-blue-500", bg: "bg-blue-50 dark:bg-blue-950/40 border-blue-200 dark:border-blue-900/40" },
+    hosting: { label: "Sunucu & Hosting", icon: FaServer, color: "text-md-info", bg: "bg-md-info-container border-md-info/30 " },
     domain: { label: "Alan Adı (Domain)", icon: FaGlobe, color: "text-md-tertiary", bg: "bg-md-tertiary-container/60 border-md-outline-variant/40" },
-    dev_tools: { label: "Yazılım & Araçlar", icon: FaCode, color: "text-emerald-500", bg: "bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-900/40" },
+    dev_tools: { label: "Yazılım & Araçlar", icon: FaCode, color: "text-md-success", bg: "bg-md-success-container border-md-success/30 " },
     ai: { label: "Yapay Zeka (AI)", icon: FaRobot, color: "text-md-tertiary", bg: "bg-md-tertiary-container/60 border-md-outline-variant/40" },
-    service: { label: "SaaS & Hizmet", icon: FaCloud, color: "text-cyan-500", bg: "bg-cyan-50 dark:bg-cyan-950/40 border-cyan-200 dark:border-cyan-900/40" },
-    entertainment: { label: "Medya & Eğlence", icon: FaMusic, color: "text-rose-500", bg: "bg-rose-50 dark:bg-rose-950/40 border-rose-200 dark:border-rose-900/40" },
+    service: { label: "SaaS & Hizmet", icon: FaCloud, color: "text-md-info", bg: "bg-md-info-container border-md-info/30 " },
+    entertainment: { label: "Medya & Eğlence", icon: FaMusic, color: "text-md-error", bg: "bg-md-error-container border-md-error/30 " },
     other: { label: "Diğer", icon: FaLayerGroup, color: "text-md-on-surface-variant", bg: "bg-md-surface-container-high border-md-outline-variant/50" }
 };
 
@@ -350,7 +350,7 @@ export default function SubscriptionManager({ authToken }: SubscriptionManagerPr
     return (
         <div className="space-y-6">
             {/* Top Bar */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-md-surface-container backdrop-blur-xl p-5 rounded-2xl border border-md-outline-variant/40 shadow-sm">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-md-surface-container p-5 rounded-2xl border border-md-outline-variant/40">
                 <div className="flex items-center gap-3">
                     <div className="w-10 h-10 rounded-xl bg-md-primary-container/60 bg-md-primary-container/60 text-md-primary flex items-center justify-center text-lg">
                         <FaCreditCard size="1em" />
@@ -415,7 +415,7 @@ export default function SubscriptionManager({ authToken }: SubscriptionManagerPr
                     </button>
                     <button
                         onClick={handleOpenCreateModal}
-                        className="flex items-center gap-2 px-5 py-3 bg-md-primary text-white rounded-xl font-bold text-sm shadow-lg shadow-indigo-500/25 hover:shadow-indigo-500/40 hover:scale-[1.02] active:scale-[0.98] transition-all"
+                        className="flex items-center gap-2 px-5 py-3 bg-md-primary text-md-on-primary rounded-full font-bold text-sm hover:scale-[1.02] active:scale-[0.98] transition-all"
                     >
                         <FaPlus size="1em" /> Yeni Abonelik Ekle
                     </button>
@@ -424,12 +424,12 @@ export default function SubscriptionManager({ authToken }: SubscriptionManagerPr
 
             {/* Table Missing Alert */}
             {tableMissing && (
-                <div className="p-5 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/50 rounded-2xl text-amber-900 dark:text-amber-200 flex items-start gap-4">
-                    <FaExclamationCircle size="1em" className="text-2xl flex-shrink-0 text-amber-600 mt-1" />
+                <div className="p-5 bg-md-warning-container border border-md-warning/30 rounded-2xl text-md-on-warning-container flex items-start gap-4">
+                    <FaExclamationCircle size="1em" className="text-2xl flex-shrink-0 text-md-warning mt-1" />
                     <div className="space-y-1 text-sm">
                         <h4 className="font-bold text-base">Veritabanı Tablosu Henüz Oluşturulmamış</h4>
-                        <p className="text-amber-800 dark:text-amber-300/90">
-                            Abonelikler modülünü kullanabilmek için <code className="px-2 py-0.5 rounded bg-amber-200/50 dark:bg-amber-900/50 font-mono">lib/supabase/schema_links_subscriptions.sql</code> dosyasındaki SQL kodunu Supabase &gt; SQL Editor alanında çalıştırın.
+                        <p className="text-md-on-warning-container ">
+                            Abonelikler modülünü kullanabilmek için <code className="px-2 py-0.5 rounded bg-md-warning-container font-mono">lib/supabase/schema_links_subscriptions.sql</code> dosyasındaki SQL kodunu Supabase &gt; SQL Editor alanında çalıştırın.
                         </p>
                     </div>
                 </div>
@@ -437,7 +437,7 @@ export default function SubscriptionManager({ authToken }: SubscriptionManagerPr
 
             {/* General Error Message */}
             {errorMessage && !tableMissing && (
-                <div className="p-4 bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-800 rounded-xl text-red-600 dark:text-red-400 text-sm font-medium flex items-center justify-between">
+                <div className="p-4 bg-md-error-container border border-md-error/30 rounded-xl text-md-error text-sm font-medium flex items-center justify-between">
                     <span>{errorMessage}</span>
                     <button onClick={() => fetchSubscriptions()} className="underline hover:no-underline text-xs">Tekrar Dene</button>
                 </div>
@@ -445,10 +445,10 @@ export default function SubscriptionManager({ authToken }: SubscriptionManagerPr
 
             {/* Financial Overview Cards */}
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-                <div className="bg-md-surface-container backdrop-blur-xl p-5 rounded-2xl border border-md-outline-variant/40 shadow-sm">
+                <div className="bg-md-surface-container p-5 rounded-2xl border border-md-outline-variant/40">
                     <div className="flex items-center justify-between text-md-on-surface-variant mb-2">
                         <span className="text-xs font-semibold uppercase tracking-wider">Aylık Sabit Maliyet</span>
-                        <FaMoneyBillWave size="1em" className="text-emerald-500 text-sm" />
+                        <FaMoneyBillWave size="1em" className="text-md-success text-sm" />
                     </div>
                     <div className="text-2xl font-extrabold text-md-on-surface">
                         {metrics.monthlyTRY > 0 && `${metrics.monthlyTRY.toLocaleString("tr-TR")} ₺`}
@@ -461,20 +461,20 @@ export default function SubscriptionManager({ authToken }: SubscriptionManagerPr
                     </div>
                 </div>
 
-                <div className="bg-md-surface-container backdrop-blur-xl p-5 rounded-2xl border border-md-outline-variant/40 shadow-sm">
+                <div className="bg-md-surface-container p-5 rounded-2xl border border-md-outline-variant/40">
                     <div className="flex items-center justify-between text-md-on-surface-variant mb-2">
                         <span className="text-xs font-semibold uppercase tracking-wider">7 Gün İçinde</span>
-                        <FaClock size="1em" className="text-amber-500 text-sm" />
+                        <FaClock size="1em" className="text-md-warning text-sm" />
                     </div>
                     <div className="text-2xl font-extrabold text-md-on-surface">
                         {metrics.upcoming7Days}
                     </div>
-                    <div className="text-xs text-amber-600 dark:text-amber-400 mt-1 font-medium">
+                    <div className="text-xs text-md-warning mt-1 font-medium">
                         {metrics.upcoming7Days > 0 ? "Yaklaşan yenileme var!" : "Yakında ödeme yok"}
                     </div>
                 </div>
 
-                <div className="bg-md-surface-container backdrop-blur-xl p-5 rounded-2xl border border-md-outline-variant/40 shadow-sm">
+                <div className="bg-md-surface-container p-5 rounded-2xl border border-md-outline-variant/40">
                     <div className="flex items-center justify-between text-md-on-surface-variant mb-2">
                         <span className="text-xs font-semibold uppercase tracking-wider">30 Gün İçinde</span>
                         <FaCalendarCheck size="1em" className="text-md-primary text-sm" />
@@ -487,10 +487,10 @@ export default function SubscriptionManager({ authToken }: SubscriptionManagerPr
                     </div>
                 </div>
 
-                <div className="bg-md-surface-container backdrop-blur-xl p-5 rounded-2xl border border-md-outline-variant/40 shadow-sm">
+                <div className="bg-md-surface-container p-5 rounded-2xl border border-md-outline-variant/40">
                     <div className="flex items-center justify-between text-md-on-surface-variant mb-2">
                         <span className="text-xs font-semibold uppercase tracking-wider">Aktif Servisler</span>
-                        <FaLayerGroup size="1em" className="text-blue-500 text-sm" />
+                        <FaLayerGroup size="1em" className="text-md-info text-sm" />
                     </div>
                     <div className="text-2xl font-extrabold text-md-on-surface">
                         {metrics.activeCount} <span className="text-sm font-normal text-md-on-surface-variant">/ {subscriptions.length}</span>
@@ -567,7 +567,7 @@ export default function SubscriptionManager({ authToken }: SubscriptionManagerPr
                     <p className="text-sm font-medium">Abonelikler yükleniyor...</p>
                 </div>
             ) : filteredSubs.length === 0 ? (
-                <div className="py-16 text-center bg-white/40 bg-md-surface-container-low rounded-3xl border border-dashed border-md-outline-variant border-md-outline-variant/40 p-8">
+                <div className="py-16 text-center bg-md-surface-container-low rounded-3xl border border-dashed border-md-outline-variant border-md-outline-variant/40 p-8">
                     <div className="w-16 h-16 rounded-2xl bg-md-primary-container text-md-primary flex items-center justify-center text-2xl mx-auto mb-4">
                         <FaCreditCard size="1em" />
                     </div>
@@ -580,7 +580,7 @@ export default function SubscriptionManager({ authToken }: SubscriptionManagerPr
                     {!searchQuery && (
                         <button
                             onClick={handleOpenCreateModal}
-                            className="inline-flex items-center gap-2 px-5 py-2.5 bg-md-primary hover:opacity-90 text-md-on-primary rounded-xl text-sm font-bold shadow-md transition-all"
+                            className="inline-flex items-center gap-2 px-5 py-2.5 bg-md-primary hover:opacity-90 text-md-on-primary rounded-full text-sm font-bold transition-all"
                         >
                             <FaPlus size="1em" /> İlk Aboneliği Ekle
                         </button>
@@ -594,20 +594,20 @@ export default function SubscriptionManager({ authToken }: SubscriptionManagerPr
                         const CategoryIcon = categoryMeta.icon;
 
                         // Countdown styling
-                        let badgeBg = "bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 border-emerald-200 dark:border-emerald-800/40";
+                        let badgeBg = "bg-md-success-container text-md-success border-md-success/30 ";
                         let badgeText = `${days} gün kaldı`;
 
                         if (sub.status !== "active") {
                             badgeBg = "bg-md-surface-container-high text-md-on-surface-variant border-md-outline-variant/50";
                             badgeText = sub.status === "paused" ? "Duraklatıldı" : "İptal Edildi";
                         } else if (days < 0) {
-                            badgeBg = "bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400 border-red-200 dark:border-red-800/40";
+                            badgeBg = "bg-md-error-container text-md-error border-md-error/30 ";
                             badgeText = `${Math.abs(days)} gün geçti!`;
                         } else if (days === 0) {
-                            badgeBg = "bg-rose-500 text-white animate-pulse font-extrabold shadow-sm";
+                            badgeBg = "bg-md-error text-md-on-error animate-pulse font-extrabold shadow-sm";
                             badgeText = "Bugün Yenileniyor!";
                         } else if (days <= 3) {
-                            badgeBg = "bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-400 border-amber-200 dark:border-amber-800/40 font-bold";
+                            badgeBg = "bg-md-warning-container text-md-warning border-md-warning/30 font-bold";
                             badgeText = `${days} gün kaldı!`;
                         }
 
@@ -622,7 +622,7 @@ export default function SubscriptionManager({ authToken }: SubscriptionManagerPr
                             <div
                                 key={sub.id}
                                 className={`flex flex-col justify-between bg-md-surface-container backdrop-blur-xl p-5 rounded-2xl border transition-all hover:shadow-md ${sub.status === "active"
-                                    ? "border-md-outline-variant/40 hover:border-md-primary/40 dark:hover:border-indigo-800/60"
+                                    ? "border-md-outline-variant/40 hover:border-md-primary/40 "
                                     : "border-md-outline-variant/30 opacity-60 bg-md-surface-container-low"
                                     }`}
                             >
@@ -637,7 +637,7 @@ export default function SubscriptionManager({ authToken }: SubscriptionManagerPr
                                                 <h3 className="font-bold text-base text-md-on-surface leading-tight">
                                                     {sub.name}
                                                 </h3>
-                                                <span className="text-[11px] text-md-on-surface-variant">
+                                                <span className="text-xs text-md-on-surface-variant">
                                                     {categoryMeta.label}
                                                 </span>
                                             </div>
@@ -664,7 +664,7 @@ export default function SubscriptionManager({ authToken }: SubscriptionManagerPr
                                         <div className="flex items-center justify-between">
                                             <span className="text-md-on-surface-variant">Yenileme Tarihi:</span>
                                             <span className="font-semibold text-md-on-surface flex items-center gap-1">
-                                                <FaCalendarAlt size="1em" className="text-[10px] text-md-primary" />
+                                                <FaCalendarAlt size="1em" className="text-[11px] text-md-primary" />
                                                 {new Date(sub.renewal_date).toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" })}
                                             </span>
                                         </div>
@@ -679,7 +679,7 @@ export default function SubscriptionManager({ authToken }: SubscriptionManagerPr
                                         )}
 
                                         {sub.notes && (
-                                            <p className="text-[11px] text-md-on-surface-variant italic bg-md-surface-container-low p-2 rounded-lg mt-2">
+                                            <p className="text-xs text-md-on-surface-variant italic bg-md-surface-container-low p-2 rounded-lg mt-2">
                                                 {sub.notes}
                                             </p>
                                         )}
@@ -693,10 +693,10 @@ export default function SubscriptionManager({ authToken }: SubscriptionManagerPr
                                         <button
                                             onClick={() => handleAdvanceCycle(sub)}
                                             disabled={advancingId === sub.id}
-                                            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/50 rounded-xl text-xs font-bold transition-all disabled:opacity-50"
+                                            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-md-success-container text-md-success hover:bg-md-success/20 rounded-xl text-xs font-bold transition-all disabled:opacity-50"
                                             title="Ödendi olarak işaretle ve bir sonraki döneme ilerlet"
                                         >
-                                            <FaForward size="1em" className={advancingId === sub.id ? "animate-pulse" : "text-[10px]"} />
+                                            <FaForward size="1em" className={advancingId === sub.id ? "animate-pulse" : "text-[11px]"} />
                                             <span>Ödendi</span>
                                         </button>
 
@@ -728,7 +728,7 @@ export default function SubscriptionManager({ authToken }: SubscriptionManagerPr
                                         <button
                                             onClick={() => handleDeleteSub(sub.id)}
                                             disabled={deletingId === sub.id}
-                                            className="p-2 bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400 hover:bg-red-100 rounded-xl text-xs transition-colors disabled:opacity-50"
+                                            className="p-2 bg-md-error-container text-md-error hover:bg-md-error/20 rounded-xl text-xs transition-colors disabled:opacity-50"
                                             title="Sil"
                                         >
                                             <FaTrash size="1em" className={deletingId === sub.id ? "animate-spin" : ""} />
@@ -748,7 +748,7 @@ export default function SubscriptionManager({ authToken }: SubscriptionManagerPr
                         {/* Header */}
                         <div className="flex items-center justify-between p-6 border-b border-md-outline-variant/30">
                             <div className="flex items-center gap-3">
-                                <div className="w-10 h-10 rounded-xl bg-md-primary text-white flex items-center justify-center">
+                                <div className="w-10 h-10 rounded-xl bg-md-primary text-md-on-primary flex items-center justify-center">
                                     <FaCreditCard size="1em" />
                                 </div>
                                 <div>
@@ -771,7 +771,7 @@ export default function SubscriptionManager({ authToken }: SubscriptionManagerPr
                         {/* Form */}
                         <form onSubmit={handleSubmitForm} className="p-6 space-y-4 max-h-[80vh] overflow-y-auto">
                             {modalError && (
-                                <div className="p-3 bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800 rounded-xl text-red-600 dark:text-red-400 text-xs font-semibold">
+                                <div className="p-3 bg-md-error-container border border-md-error/30 rounded-xl text-md-error text-xs font-semibold">
                                     {modalError}
                                 </div>
                             )}
@@ -944,7 +944,7 @@ export default function SubscriptionManager({ authToken }: SubscriptionManagerPr
                                 <button
                                     type="submit"
                                     disabled={isSubmitting}
-                                    className="px-6 py-2.5 rounded-xl font-bold text-sm bg-md-primary hover:opacity-90 text-md-on-primary shadow-lg shadow-indigo-500/30 transition-all disabled:opacity-50"
+                                    className="px-6 py-2.5 rounded-full font-bold text-sm bg-md-primary hover:opacity-90 text-md-on-primary transition-all disabled:opacity-50"
                                 >
                                     {isSubmitting ? "Kaydediliyor..." : editingSub ? "Güncelle" : "Ekle"}
                                 </button>

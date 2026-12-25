@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import {
   ArrowDown,
@@ -12,7 +12,8 @@ import {
   Smartphone,
 } from "lucide-react";
 import { translations, Language } from "@/app/data/translations";
-import DiscordStatusBadge from "@/app/components/DiscordStatusBadge";
+import { useGithubRepos } from "@/lib/use-github-repos";
+import CircuitTraces from "@/app/components/home/CircuitTraces";
 
 interface HeroSectionProps {
   lang?: Language;
@@ -31,14 +32,9 @@ interface FocusDetail {
   projectLabel: string;
 }
 
-interface LatestRepoInfo {
-  repo: string;
-  lastCommit: string;
-}
-
 const HeroSection: React.FC<HeroSectionProps> = ({ lang = "en" }) => {
   const [activeTrack, setActiveTrack] = useState<FocusTrack>("mobile");
-  const [latestRepo, setLatestRepo] = useState<LatestRepoInfo | null>(null);
+  const repos = useGithubRepos(lang);
   const t = translations[lang].hero;
   const isTr = lang === "tr";
 
@@ -117,92 +113,58 @@ const HeroSection: React.FC<HeroSectionProps> = ({ lang = "en" }) => {
   const currentTrack =
     tracks.find((item) => item.id === activeTrack) || tracks[0];
 
-  useEffect(() => {
-    let active = true;
-    const repos = [
-      "KeremKuyucu/GeoGame",
-      "KeremKuyucu/copilot-button",
-      "KeremKuyucu/OkeyDefteri",
-    ];
-    fetch(`/api/github?repos=${repos.join(",")}&lang=${lang}`)
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data: Record<string, { lastCommit?: string }> | null) => {
-        if (!active || !data) return;
-        for (const repo of repos) {
-          const entry = data[repo];
-          if (entry?.lastCommit) {
-            setLatestRepo({
-              repo: repo.split("/")[1] || repo,
-              lastCommit: entry.lastCommit,
-            });
-            break;
-          }
-        }
-      })
-      .catch(() => {
-        // Ignore transient network errors
-      });
-    return () => {
-      active = false;
-    };
-  }, [lang]);
+  const latestRepo = useMemo(() => {
+    const [latest] = Object.entries(repos)
+      .filter(([, info]) => info.pushedAt)
+      .sort(([, a], [, b]) => b.pushedAt!.localeCompare(a.pushedAt!));
+    return latest
+      ? { repo: latest[0].split("/")[1], lastCommit: latest[1].lastCommit }
+      : null;
+  }, [repos]);
 
   const projectHref = isTr
     ? `/tr/projects/${currentTrack.slug}`
     : `/projects/${currentTrack.slug}`;
 
+  const activeIndex = tracks.indexOf(currentTrack);
+
   return (
     <section id="top" className="px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-4">
-      <div className="max-w-[1320px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-4">
-        {/* Left: Expressive Display Surface */}
-        <div className="lg:col-span-7 rounded-[32px] bg-md-surface-container p-7 sm:p-10 lg:p-12 flex flex-col justify-between">
-          <div>
-            <div className="flex flex-wrap items-center gap-2 mb-7">
-              <DiscordStatusBadge lang={lang} />
-              <span className="inline-flex items-center h-8 px-3.5 rounded-full bg-md-primary-container text-md-on-primary-container text-xs font-medium">
-                {isTr ? "BŞEÜ · EEM" : "BŞEÜ · EEE"}
+      {/* The hero is a circuit board: name in silkscreen, one chip, three outputs */}
+      <div className="on-board relative max-w-[1320px] mx-auto rounded-[32px] bg-md-board text-md-board-on p-6 sm:p-10 lg:p-14 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-14">
+        <MountingHole className="top-4 left-4" />
+        <MountingHole className="top-4 right-4" />
+        <MountingHole className="bottom-4 left-4" />
+        <MountingHole className="bottom-4 right-4" />
+
+        <div className="flex flex-col justify-center">
+          <h1 className="text-[clamp(3.5rem,8.2vw,7rem)] font-extrabold tracking-[-0.055em] leading-[0.9]">
+            {t.name.split(" ").map((word) => (
+              <span key={word} className="block">
+                {word}{" "}
               </span>
-            </div>
+            ))}
+          </h1>
 
-            <h1 className="text-5xl sm:text-6xl lg:text-[4.25rem] font-bold tracking-[-0.03em] leading-[1.03] text-md-on-surface">
-              {t.name}
-            </h1>
+          <p className="mt-9 text-lg sm:text-xl font-semibold text-md-board-live text-balance">
+            {t.role}
+          </p>
 
-            <p className="mt-4 text-lg sm:text-xl font-medium text-md-primary">
-              {t.role}
-            </p>
+          <p className="mt-3 text-base sm:text-lg text-md-board-muted leading-relaxed max-w-xl">
+            {t.summary}
+          </p>
 
-            <p className="mt-4 text-base sm:text-lg text-md-on-surface-variant leading-relaxed max-w-2xl">
-              {t.summary}
-            </p>
-          </div>
-
-          {/* M3 Expressive Split Button + Tonal Button */}
-          <div className="mt-9 flex flex-wrap items-center gap-3">
-            <div className="inline-flex items-center gap-[2px]">
-              <a
-                href="#projects"
-                className="inline-flex items-center gap-2 h-12 pl-6 pr-5 rounded-l-full rounded-r-[8px] hover:rounded-full m3-shape-transition bg-md-primary text-md-on-primary text-sm font-medium"
-              >
-                <span>{t.primaryCta}</span>
-                <ArrowDown className="w-4 h-4" aria-hidden="true" />
-              </a>
-              <a
-                href="https://github.com/KeremKuyucu"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={t.githubCta}
-                title={t.githubCta}
-                className="inline-flex items-center gap-1.5 h-12 pl-4 pr-5 rounded-l-[8px] rounded-r-full hover:rounded-full m3-shape-transition bg-md-primary text-md-on-primary text-sm font-medium"
-              >
-                <span>{t.githubCta}</span>
-                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-              </a>
-            </div>
-
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <a
+              href="#projects"
+              className="inline-flex items-center gap-2 h-12 px-6 rounded-full hover:rounded-[14px] m3-shape-transition bg-md-board-live text-md-board-live-on text-sm font-bold"
+            >
+              <span>{t.primaryCta}</span>
+              <ArrowDown className="w-4 h-4" aria-hidden="true" />
+            </a>
             <a
               href="#contact"
-              className="inline-flex items-center gap-2 h-12 px-6 rounded-full bg-md-secondary-container text-md-on-secondary-container hover:opacity-90 text-sm font-medium transition-opacity"
+              className="inline-flex items-center gap-2 h-12 px-6 rounded-full hover:rounded-[14px] m3-shape-transition bg-md-board-raised text-md-board-on text-sm font-semibold"
             >
               <Mail className="w-4 h-4" aria-hidden="true" />
               <span>{t.contactCta}</span>
@@ -210,99 +172,94 @@ const HeroSection: React.FC<HeroSectionProps> = ({ lang = "en" }) => {
           </div>
         </div>
 
-        {/* Right: High-Contrast Pastel Showcase Stage (m3.material.io Expressive card style) */}
-        <div className="lg:col-span-5 rounded-[32px] bg-md-showcase text-md-showcase-on p-6 sm:p-7 flex flex-col justify-between gap-5">
-          {/* Interactive M3 Expressive Floating Toolbar */}
+        <div className="flex flex-col justify-center gap-6 min-w-0">
           <div className="flex items-center">
             <div
-              role="tablist"
+              aria-hidden="true"
+              className="relative z-10 shrink-0 w-[84px] h-[108px] sm:w-[116px] sm:h-[124px] rounded-[14px] bg-md-board-on text-md-board flex items-center justify-center text-3xl sm:text-4xl font-extrabold tracking-[-0.06em]"
+            >
+              <span className="absolute top-2.5 left-2.5 w-2 h-2 rounded-full bg-md-board" />
+              KK
+            </div>
+
+            <CircuitTraces active={activeIndex} />
+
+            <div
+              role="group"
               aria-label={isTr ? "Çalışma alanları" : "Focus areas"}
-              className="inline-flex items-center gap-1 p-1.5 rounded-full bg-md-showcase-pill"
+              className="shrink-0"
             >
               {tracks.map((track) => {
                 const Icon = track.icon;
                 const selected = track.id === activeTrack;
                 return (
-                  <button
-                    key={track.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={selected}
-                    onClick={() => setActiveTrack(track.id)}
-                    className={`inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full text-xs sm:text-sm font-medium m3-shape-transition cursor-pointer ${
-                      selected
-                        ? "bg-md-showcase-pill-active text-md-showcase-pill-active-on shadow-xs"
-                        : "text-md-showcase-pill-on hover:bg-md-showcase-card/50"
-                    }`}
-                  >
-                    <Icon className="w-4 h-4" aria-hidden="true" />
-                    <span>{track.label}</span>
-                  </button>
+                  <div key={track.id} className="h-20 flex items-center">
+                    <button
+                      type="button"
+                      aria-pressed={selected}
+                      onClick={() => setActiveTrack(track.id)}
+                      className={`inline-flex items-center gap-2 h-14 w-[124px] sm:w-[148px] px-4 sm:px-5 text-sm sm:text-base font-semibold m3-shape-transition cursor-pointer ${
+                        selected
+                          ? "rounded-full bg-md-board-live text-md-board-live-on"
+                          : "rounded-[14px] bg-md-board-raised text-md-board-on hover:rounded-full"
+                      }`}
+                    >
+                      <Icon className="w-[18px] h-[18px] shrink-0" aria-hidden="true" />
+                      <span>{track.label}</span>
+                    </button>
+                  </div>
                 );
               })}
             </div>
           </div>
 
-          {/* Active Track Preview Surface */}
-          <div className="rounded-[24px] bg-md-showcase-card p-5 flex-1 flex flex-col justify-between">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-wider text-md-showcase-pill-active">
-                {currentTrack.label}
-              </p>
-              <h2 className="mt-1.5 text-xl font-bold text-md-showcase-on leading-snug">
-                {currentTrack.headline}
-              </h2>
-              <p className="mt-2 text-sm text-md-showcase-on/75 leading-relaxed">
+          <div className="rounded-[24px] bg-md-board-raised p-5 sm:p-6">
+            <div aria-live="polite" className="sm:min-h-[104px]">
+              <h2 className="text-xl font-bold leading-snug">{currentTrack.headline}</h2>
+              <p className="mt-1.5 text-sm sm:text-base text-md-board-muted leading-relaxed">
                 {currentTrack.detail}
               </p>
             </div>
-
-            <div className="mt-5 flex flex-wrap items-center justify-between gap-2">
-              <div className="flex flex-wrap gap-1.5">
-                {currentTrack.stack.map((tech) => (
-                  <span
-                    key={tech}
-                    className="px-2.5 py-1 rounded-full bg-md-showcase text-md-showcase-on text-xs font-medium"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+              <p className="text-sm font-medium text-md-board-muted">
+                {currentTrack.stack.join(", ")}
+              </p>
               <Link
                 href={projectHref}
-                className="inline-flex items-center gap-1 h-8 px-3.5 rounded-full bg-md-showcase-pill-active text-md-showcase-pill-active-on text-xs font-medium hover:opacity-90 transition-opacity"
+                className="inline-flex items-center gap-1.5 h-10 px-4 rounded-full bg-md-board-on text-md-board text-sm font-bold"
               >
                 <span>{currentTrack.projectLabel}</span>
-                <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
               </Link>
             </div>
           </div>
 
-          {/* Bottom Strip: Live GitHub Activity */}
           <a
             href="https://github.com/KeremKuyucu"
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-[20px] bg-md-showcase-pill/75 hover:bg-md-showcase-pill transition-colors px-4 py-3 flex items-center justify-between gap-3"
+            className="self-start inline-flex items-center gap-2 text-sm font-medium text-md-board-muted hover:text-md-board-on transition-colors"
           >
-            <div className="min-w-0">
-              <p className="text-[11px] font-bold uppercase tracking-wider text-md-showcase-pill-on/75 flex items-center gap-1">
-                <GitCommitHorizontal className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>{isTr ? "Son GitHub Aktivitesi" : "Latest GitHub Activity"}</span>
-              </p>
-              <p className="mt-0.5 text-sm font-bold text-md-showcase-pill-on truncate">
-                {latestRepo
-                  ? `${latestRepo.repo} · ${latestRepo.lastCommit}`
-                  : "github.com/KeremKuyucu"}
-              </p>
-            </div>
-            <ArrowUpRight className="w-4 h-4 text-md-showcase-pill-on shrink-0" aria-hidden="true" />
+            <GitCommitHorizontal className="w-4 h-4 shrink-0" aria-hidden="true" />
+            <span>
+              {latestRepo
+                ? isTr
+                  ? `GitHub'da son güncelleme: ${latestRepo.repo}, ${latestRepo.lastCommit}`
+                  : `Last pushed on GitHub: ${latestRepo.repo}, ${latestRepo.lastCommit}`
+                : "github.com/KeremKuyucu"}
+            </span>
           </a>
         </div>
       </div>
     </section>
   );
 };
+
+const MountingHole = ({ className }: { className: string }) => (
+  <span
+    aria-hidden="true"
+    className={`hidden sm:block absolute w-5 h-5 rounded-full border-[5px] border-md-board-live bg-md-surface ${className}`}
+  />
+);
 
 export default HeroSection;

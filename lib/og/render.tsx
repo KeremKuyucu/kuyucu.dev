@@ -9,6 +9,7 @@ import {
   getYearsOfExperience,
 } from "@/app/data/projects";
 import type { Language } from "@/app/data/translations";
+import type { ProjectPlatform } from "@/app/types";
 
 export const OG_SIZE = {
   width: 1200,
@@ -18,21 +19,21 @@ export const OG_SIZE = {
 export const OG_CONTENT_TYPE = "image/png";
 
 const COLORS = {
-  bg: "#141318",
-  surfaceLow: "#1b1a20",
-  surface: "#201f26",
-  surfaceHigh: "#2b2932",
-  border: "#36343f",
-  borderSoft: "rgba(202, 196, 208, 0.16)",
-  showcase: "#2a2438",
-  showcaseBorder: "rgba(208, 188, 255, 0.24)",
-  onSurface: "#e6e1e9",
-  onSurfaceVariant: "#c9c4d0",
-  outline: "#938f99",
-  outlineDim: "#5f5b66",
-  primary: "#d0bcff",
-  primaryContainer: "#4f378b",
-  onPrimaryContainer: "#eaddff",
+  bg: "#0e1411",
+  surfaceLow: "#141b17",
+  surface: "#19211c",
+  surfaceHigh: "#232d27",
+  border: "#2e3932",
+  borderSoft: "rgba(188, 200, 191, 0.16)",
+  showcase: "#0c3b2d",
+  showcaseBorder: "rgba(244, 166, 112, 0.28)",
+  onSurface: "#e1e8e2",
+  onSurfaceVariant: "#bcc8bf",
+  outline: "#88958c",
+  outlineDim: "#55625a",
+  primary: "#f2a873",
+  primaryContainer: "#6d3414",
+  onPrimaryContainer: "#ffdcc5",
 } as const;
 
 const TECH_COLORS: Record<string, string> = {
@@ -179,16 +180,18 @@ function truncateText(text: string, maxLength: number): string {
 }
 
 function formatPlatformLabel(
-  platform: "web" | "mobile" | "desktop",
+  platform: ProjectPlatform,
   lang: Language
 ): string {
   if (lang === "tr") {
     if (platform === "mobile") return "Mobil";
     if (platform === "desktop") return "Masaüstü";
+    if (platform === "hardware") return "Donanım";
     return "Web";
   }
   if (platform === "mobile") return "Mobile";
   if (platform === "desktop") return "Desktop";
+  if (platform === "hardware") return "Hardware";
   return "Web";
 }
 
@@ -229,7 +232,7 @@ function BackgroundGlows() {
           height: 640,
           borderRadius: 9999,
           backgroundImage:
-            "radial-gradient(circle, rgba(208, 188, 255, 0.16) 0%, rgba(208, 188, 255, 0) 68%)",
+            "radial-gradient(circle, rgba(242, 168, 115, 0.16) 0%, rgba(242, 168, 115, 0) 68%)",
         }}
       />
       <div
@@ -242,7 +245,7 @@ function BackgroundGlows() {
           height: 560,
           borderRadius: 9999,
           backgroundImage:
-            "radial-gradient(circle, rgba(103, 80, 164, 0.16) 0%, rgba(103, 80, 164, 0) 70%)",
+            "radial-gradient(circle, rgba(29, 102, 80, 0.16) 0%, rgba(29, 102, 80, 0) 70%)",
         }}
       />
     </div>
@@ -253,7 +256,7 @@ function LanguageColorBar({ techs }: { techs: string[] }) {
   const segments =
     techs.length > 0
       ? techs.map((t) => getTechColor(t))
-      : ["#d0bcff", "#6750a4", "#38bdf8", "#3ecf8e"];
+      : ["#f2a873", "#1d6650", "#38bdf8", "#3ecf8e"];
 
   return (
     <div
@@ -285,7 +288,7 @@ function GitHubIcon() {
       width="18"
       height="18"
       viewBox="0 0 24 24"
-      fill="#c9c4d0"
+      fill="#bcc8bf"
       style={{ flexShrink: 0 }}
     >
       <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
@@ -300,7 +303,7 @@ function GlobeIcon() {
       height="17"
       viewBox="0 0 24 24"
       fill="none"
-      stroke="#d0bcff"
+      stroke="#f2a873"
       strokeWidth="2"
       strokeLinecap="round"
       strokeLinejoin="round"
