@@ -18,7 +18,6 @@ import {
     ToggleRight as FaToggleOn,
     ToggleLeft as FaToggleOff,
     X as FaTimes,
-    AlertCircle as FaExclamationCircle,
     Calendar as FaCalendarAlt,
     TrendingUp as FaChartLine,
     Globe as FaGlobe,
@@ -48,7 +47,6 @@ export default function LinkManager({ authToken }: LinkManagerProps) {
     const [isLoading, setIsLoading] = useState<boolean>(true);
     const [isRefreshing, setIsRefreshing] = useState<boolean>(false);
     const [errorMessage, setErrorMessage] = useState<string>("");
-    const [tableMissing, setTableMissing] = useState<boolean>(false);
     const [searchQuery, setSearchQuery] = useState<string>("");
     const [filterStatus, setFilterStatus] = useState<"all" | "active" | "inactive">("all");
     const [sortBy, setSortBy] = useState<"created" | "clicks" | "title">("created");
@@ -82,7 +80,6 @@ export default function LinkManager({ authToken }: LinkManagerProps) {
         if (!isSilent) setIsLoading(true);
         setIsRefreshing(true);
         setErrorMessage("");
-        setTableMissing(false);
 
         try {
             const res = await fetch("/api/admin/links", {
@@ -93,9 +90,6 @@ export default function LinkManager({ authToken }: LinkManagerProps) {
             if (res.ok) {
                 setLinks(data.links || []);
             } else {
-                if (data.code === "42P01" || data.error?.includes("relation") || data.error?.includes("does not exist")) {
-                    setTableMissing(true);
-                }
                 setErrorMessage(data.error || "Linkler yüklenirken bir hata oluştu.");
             }
         } catch (err: any) {
@@ -324,21 +318,8 @@ export default function LinkManager({ authToken }: LinkManagerProps) {
                 </div>
             </div>
 
-            {/* Table Missing Alert */}
-            {tableMissing && (
-                <div className="p-5 bg-md-warning-container border border-md-warning/30 rounded-2xl text-md-on-warning-container flex items-start gap-4">
-                    <FaExclamationCircle size="1em" className="text-2xl flex-shrink-0 text-md-warning mt-1" />
-                    <div className="space-y-1 text-sm">
-                        <h4 className="font-bold text-base">Veritabanı Tablosu Henüz Oluşturulmamış</h4>
-                        <p className="text-md-on-warning-container ">
-                            Kısa linkler tablosunun aktifleşmesi için lütfen <code className="px-2 py-0.5 rounded bg-md-warning-container font-mono">lib/supabase/schema_links_subscriptions.sql</code> dosyasındaki SQL kodlarını Supabase Dashboard &gt; SQL Editor alanında çalıştırın.
-                        </p>
-                    </div>
-                </div>
-            )}
-
             {/* General Error Message */}
-            {errorMessage && !tableMissing && (
+            {errorMessage && (
                 <div className="p-4 bg-md-error-container border border-md-error/30 rounded-xl text-md-error text-sm font-medium flex items-center justify-between">
                     <span>{errorMessage}</span>
                     <button onClick={() => fetchLinks()} className="underline hover:no-underline text-xs">Tekrar Dene</button>

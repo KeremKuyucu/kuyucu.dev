@@ -116,8 +116,8 @@ export default function NotesManager({ authToken }: NotesManagerProps) {
             const isNew = !activeNote.id || activeNote.id === "new";
             const method = isNew ? "POST" : "PUT";
             const body = isNew
-                ? JSON.stringify({ encryptedContent: draftContent })
-                : JSON.stringify({ id: activeNote.id, encryptedContent: draftContent });
+                ? JSON.stringify({ content: draftContent })
+                : JSON.stringify({ id: activeNote.id, content: draftContent });
 
             const res = await fetch("/api/admin/notes", {
                 method,
@@ -264,7 +264,7 @@ export default function NotesManager({ authToken }: NotesManagerProps) {
                             </span>
                         </div>
                         <p className="text-xs text-md-on-surface-variant mt-0.5 truncate">
-                            Güvenli, şifreli ve anında senkronize olan özel not defteri
+                            Anında senkronize olan özel not defteri
                         </p>
                     </div>
                 </div>

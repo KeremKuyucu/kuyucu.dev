@@ -35,8 +35,7 @@ export async function GET(request: NextRequest) {
 
         if (error) {
             console.error("Short links fetch error:", error);
-            // Tablo henüz oluşturulmamışsa bilgilendirici hata ver
-            return NextResponse.json({ error: error.message, code: error.code }, { status: 500 });
+            return NextResponse.json({ error: error.message }, { status: 500 });
         }
 
         return NextResponse.json({ links: links || [] });

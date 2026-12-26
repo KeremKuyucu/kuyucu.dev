@@ -40,9 +40,9 @@ export async function POST(request: Request) {
     }
 
     try {
-        const { encryptedContent } = await request.json();
+        const { content } = await request.json();
 
-        if (!encryptedContent) {
+        if (!content) {
             return NextResponse.json({ error: "Content required" }, { status: 400 });
         }
 
@@ -50,7 +50,7 @@ export async function POST(request: Request) {
         const { data: newNote, error } = await supabase
             .from('notes')
             .insert({
-                content: encryptedContent,
+                content,
                 updated_at: new Date().toISOString()
             })
             .select()
@@ -79,9 +79,9 @@ export async function PUT(request: Request) {
     }
 
     try {
-        const { id, encryptedContent } = await request.json();
+        const { id, content } = await request.json();
 
-        if (!id || !encryptedContent) {
+        if (!id || !content) {
             return NextResponse.json({ error: "ID and content required" }, { status: 400 });
         }
 
@@ -89,7 +89,7 @@ export async function PUT(request: Request) {
         const { data: updatedNote, error } = await supabase
             .from('notes')
             .update({
-                content: encryptedContent,
+                content,
                 updated_at: new Date().toISOString()
             })
             .eq('id', id)
