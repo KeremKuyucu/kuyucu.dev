@@ -88,7 +88,7 @@ export default function AuthHomePage() {
                   Applications using this auth service
                 </h2>
                 <p className="text-sm sm:text-base text-md-on-surface-variant">
-                  Click any application to launch on Android, Windows, or open the web version.
+                  Click any application to launch it on Android or open the web version.
                 </p>
               </div>
               <AuthAppCards />

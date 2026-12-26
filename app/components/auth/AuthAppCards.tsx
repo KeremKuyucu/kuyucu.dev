@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { ArrowRight, ExternalLink, Globe, Rocket, Smartphone, Monitor } from "lucide-react";
+import { ArrowRight, ExternalLink, Globe, Rocket, Smartphone } from "lucide-react";
 import { apps, type AuthApp } from "@/app/data/auth-apps";
 
 export default function AuthAppCards() {
@@ -15,7 +15,6 @@ export default function AuthAppCards() {
     setTimeout(() => setLaunchingApp(null), 2000);
 
     const isAndroid = /android/i.test(navigator.userAgent);
-    const isWindows = /windows/i.test(navigator.userAgent);
 
     if (isAndroid) {
       // Android Intent scheme to launch installed app, falling back to webUrl
@@ -32,9 +31,6 @@ export default function AuthAppCards() {
           window.location.href = app.webUrl;
         }
       }, 1500);
-    } else if (isWindows && app.windowsProtocol) {
-      // Windows custom URI scheme registered in Windows registry (Software\Classes\com.keremkuyucu.geogame)
-      window.location.href = app.windowsProtocol;
     } else {
       // Desktop / iOS: Open web version in a new tab
       window.open(app.webUrl, "_blank", "noopener,noreferrer");
@@ -77,7 +73,7 @@ export default function AuthAppCards() {
                       {app.name}
                     </h3>
                     <p className="text-xs text-md-on-surface-variant">
-                      {app.windowsProtocol ? "Android, Windows & Web" : "Mobile & Web"}
+                      Android & Web
                     </p>
                   </div>
                 </div>
@@ -102,16 +98,6 @@ export default function AuthAppCards() {
                   <span className="truncate max-w-[175px]">{app.packageId}</span>
                 </span>
 
-                {app.windowsProtocol && (
-                  <span
-                    title={`Windows Protocol: ${app.windowsProtocol}`}
-                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-md-surface-container-high text-md-on-surface text-xs font-mono"
-                  >
-                    <Monitor className="w-3.5 h-3.5 text-md-primary shrink-0" aria-hidden="true" />
-                    <span>Windows</span>
-                  </span>
-                )}
-
                 <span
                   title={`Web URL: ${app.webUrl}`}
                   className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-md-secondary-container text-md-on-secondary-container text-xs font-mono"
@@ -135,18 +121,6 @@ export default function AuthAppCards() {
                 <Rocket className={`w-3.5 h-3.5 ${isLaunching ? "animate-bounce" : ""}`} aria-hidden="true" />
                 <span>{isLaunching ? "Opening..." : "Launch App"}</span>
               </button>
-
-              {app.windowsProtocol && (
-                <a
-                  href={app.windowsProtocol}
-                  title="Open Windows App"
-                  className="inline-flex items-center justify-center gap-1.5 h-10 px-3.5 rounded-full bg-md-surface-container-high hover:bg-md-secondary-container text-md-on-surface hover:text-md-on-secondary-container text-xs font-bold m3-shape-transition"
-                  onClick={(e) => e.stopPropagation()}
-                >
-                  <Monitor className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>Windows</span>
-                </a>
-              )}
 
               <a
                 href={app.webUrl}

@@ -9,7 +9,6 @@ export interface AuthApp {
   icon: string;
   packageId: string;
   webUrl: string;
-  windowsProtocol?: string;
 }
 
 // When adding an app here, also list its tables in lib/account/app-data.ts
@@ -23,7 +22,6 @@ export const apps: AuthApp[] = [
     icon: "/imgs/apps/geogame.webp",
     packageId: "com.keremkuyucu.geogame",
     webUrl: "https://geogame.kuyucu.dev/",
-    windowsProtocol: "com.keremkuyucu.geogame://",
   },
   {
     id: "okey_defteri",
