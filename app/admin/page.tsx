@@ -10,7 +10,6 @@ import {
     Bug,
     ChevronLeft,
     ChevronRight,
-    CreditCard,
     ExternalLink,
     LayoutGrid,
     Link2,
@@ -26,7 +25,6 @@ import {
     ShieldCheck,
     StickyNote,
     Sun,
-    Wallet,
     X,
 } from "lucide-react";
 import { FcGoogle } from "react-icons/fc";
@@ -119,16 +117,6 @@ const ErrorLogsManager = dynamic<AdminModuleProps>(
     { loading: () => <ModuleLoadingSkeleton />, ssr: false }
 );
 
-const ExpenseTracker = dynamic<AdminModuleProps>(
-    () => import("@/app/components/admin/ExpenseTracker"),
-    { loading: () => <ModuleLoadingSkeleton />, ssr: false }
-);
-
-const SubscriptionManager = dynamic<AdminModuleProps>(
-    () => import("@/app/components/admin/SubscriptionManager"),
-    { loading: () => <ModuleLoadingSkeleton />, ssr: false }
-);
-
 const LinkManager = dynamic<AdminModuleProps>(
     () => import("@/app/components/admin/LinkManager"),
     { loading: () => <ModuleLoadingSkeleton />, ssr: false }
@@ -182,18 +170,6 @@ const MODULES: AdminModule[] = [
         label: "Hata Analizi",
         icon: Bug,
         component: ErrorLogsManager,
-    },
-    {
-        id: "expenses",
-        label: "Harcamalar",
-        icon: Wallet,
-        component: ExpenseTracker,
-    },
-    {
-        id: "subscriptions",
-        label: "Abonelikler",
-        icon: CreditCard,
-        component: SubscriptionManager,
     },
     {
         id: "links",
@@ -273,10 +249,9 @@ function AdminDashboardContent() {
         const headers = getAuthHeaders(authToken);
 
         const loadBadgeCounts = async () => {
-            const [messagesRes, errorsRes, subsRes] = await Promise.allSettled([
+            const [messagesRes, errorsRes] = await Promise.allSettled([
                 fetch("/api/admin/messages", { headers }).then((r) => (r.ok ? r.json() : null)),
                 fetch("/api/admin/error-logs?limit=10", { headers }).then((r) => (r.ok ? r.json() : null)),
-                fetch("/api/admin/subscriptions", { headers }).then((r) => (r.ok ? r.json() : null)),
             ]);
 
             if (cancelled) return;
@@ -289,24 +264,6 @@ function AdminDashboardContent() {
 
             if (errorsRes.status === "fulfilled" && typeof errorsRes.value?.total_count === "number") {
                 next["error-logs"] = errorsRes.value.total_count;
-            }
-
-            if (subsRes.status === "fulfilled" && Array.isArray(subsRes.value?.subscriptions)) {
-                const now = new Date();
-                now.setHours(0, 0, 0, 0);
-                const limit = new Date(now);
-                limit.setDate(limit.getDate() + 14);
-
-                next.subscriptions = subsRes.value.subscriptions.filter(
-                    (s: { status?: string; renewal_date?: string }) => {
-                        if (s.status && s.status !== "active") return false;
-                        if (!s.renewal_date) return false;
-                        const d = new Date(s.renewal_date);
-                        if (Number.isNaN(d.getTime())) return false;
-                        d.setHours(0, 0, 0, 0);
-                        return d >= now && d <= limit;
-                    }
-                ).length;
             }
 
             setBadgeCounts(next);
@@ -616,7 +573,7 @@ function AdminDashboardContent() {
                             const isActive = activeTab === module.id;
                             const Icon = module.icon;
                             const count = badgeCounts[module.id] ?? 0;
-                            const isAlert = module.id === "error-logs" || module.id === "subscriptions";
+                            const isAlert = module.id === "error-logs";
                             return (
                                 <button
                                     key={module.id}
@@ -844,7 +801,7 @@ function AdminDashboardContent() {
                                     const isActive = activeTab === module.id;
                                     const Icon = module.icon;
                                     const count = badgeCounts[module.id] ?? 0;
-                                    const isAlert = module.id === "error-logs" || module.id === "subscriptions";
+                                    const isAlert = module.id === "error-logs";
                                     return (
                                         <button
                                             key={module.id}

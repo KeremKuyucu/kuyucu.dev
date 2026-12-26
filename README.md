@@ -20,8 +20,6 @@ Built with Next.js (App Router), React 19, TypeScript, Tailwind CSS v4, and Supa
     - **Notes & Messages** — Personal notes and contact form inbox.
     - **Analytics & AI Insights** — Visitor and application telemetry (`/api/logs`), IP lookup, and Gemini-powered aggregate insights (`/api/admin/analytics/ai-insights`) with PII redaction.
     - **Error Logs** — Application error ingestion (`/api/error-logs`) and inspection.
-    - **Expense Tracker** — Track expenses and extract transactions from PDFs, spreadsheets, and images using Google Gemini, `unpdf`, and `exceljs` with built-in PII redaction.
-    - **Subscriptions** — Recurring subscription tracking.
     - **Short Links** — Create and manage `/go/[slug]` redirects.
     - **Uptime Monitor** — Service health checks (`/api/monitor`), scheduled daily via Vercel Cron (`vercel.json`), with email alerts via Resend.
 
@@ -30,7 +28,7 @@ Built with Next.js (App Router), React 19, TypeScript, Tailwind CSS v4, and Supa
 - **Framework:** Next.js 15 (App Router, Turbopack), React 19, TypeScript 5
 - **Styling & Icons:** Tailwind CSS v4, `react-icons`, `@iconify/react`, `@fortawesome/fontawesome-svg-core`
 - **Database & Auth:** Supabase (`@supabase/supabase-js`, `@supabase/ssr`)
-- **AI & Document Processing:** Google GenAI (`@google/genai`), `unpdf`, `exceljs`
+- **AI:** Google GenAI (`@google/genai`)
 - **Email & Monitoring:** Resend HTTP API, Vercel Cron
 - **Analytics:** Vercel Analytics (`@vercel/analytics`)
 
@@ -86,7 +84,7 @@ Configure these in `.env.local` for local development (or in your hosting provid
 
 | Variable | Description |
 | --- | --- |
-| `GEMINI_API_KEY` | Google Gemini API key for analytics insights and expense extraction |
+| `GEMINI_API_KEY` | Google Gemini API key for analytics insights |
 | `AI_REDACT_TERMS` | *(Optional)* Comma-, semicolon-, or newline-separated extra terms to redact before sending data to AI |
 
 ### Monitoring & Email Alerts

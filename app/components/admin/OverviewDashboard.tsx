@@ -4,8 +4,6 @@ import React, { useState, useEffect, useCallback, useMemo } from "react";
 import { getAuthHeaders } from "@/lib/auth-headers";
 import {
     LayoutGrid as FaThLarge,
-    Wallet as FaWallet,
-    CreditCard as FaCreditCard,
     Mail as FaEnvelope,
     Server as FaServer,
     Link2 as FaLink,
@@ -21,7 +19,6 @@ import {
     ExternalLink as FaExternalLinkAlt,
     ShieldCheck as FaShieldAlt,
     ChevronRight as FaChevronRight,
-    Bell as FaBell,
     Zap as FaBolt,
     Layers as FaLayerGroup,
 } from "lucide-react";
@@ -29,26 +26,6 @@ import {
 interface OverviewDashboardProps {
     authToken: string;
     onNavigate?: (moduleId: string) => void;
-}
-
-interface SubscriptionItem {
-    id: string;
-    name: string;
-    category: string;
-    price: number;
-    currency: string;
-    billing_cycle: string;
-    renewal_date: string;
-    status: string;
-}
-
-interface ExpenseItem {
-    id: string;
-    date: string;
-    description: string;
-    amount: number;
-    currency?: string;
-    category: string;
 }
 
 interface MessageItem {
@@ -88,8 +65,6 @@ export default function OverviewDashboard({ authToken, onNavigate }: OverviewDas
     const [isRefreshing, setIsRefreshing] = useState(false);
 
     // Module states
-    const [subscriptions, setSubscriptions] = useState<SubscriptionItem[]>([]);
-    const [expenses, setExpenses] = useState<ExpenseItem[]>([]);
     const [messages, setMessages] = useState<MessageItem[]>([]);
     const [monitors, setMonitors] = useState<MonitorItem[]>([]);
     const [links, setLinks] = useState<LinkItem[]>([]);
@@ -105,27 +80,17 @@ export default function OverviewDashboard({ authToken, onNavigate }: OverviewDas
 
         try {
             const [
-                subsRes,
-                expensesRes,
                 messagesRes,
                 monitorsRes,
                 linksRes,
                 notesRes
             ] = await Promise.allSettled([
-                fetch("/api/admin/subscriptions", { headers }).then(r => r.json()),
-                fetch("/api/admin/expenses", { headers }).then(r => r.json()),
                 fetch("/api/admin/messages", { headers }).then(r => r.json()),
                 fetch("/api/admin/monitor", { headers }).then(r => r.json()),
                 fetch("/api/admin/links", { headers }).then(r => r.json()),
                 fetch("/api/admin/notes", { headers }).then(r => r.json())
             ]);
 
-            if (subsRes.status === "fulfilled" && subsRes.value?.subscriptions) {
-                setSubscriptions(subsRes.value.subscriptions);
-            }
-            if (expensesRes.status === "fulfilled" && expensesRes.value?.expenses) {
-                setExpenses(expensesRes.value.expenses);
-            }
             if (messagesRes.status === "fulfilled" && messagesRes.value?.messages) {
                 setMessages(messagesRes.value.messages);
             }
@@ -154,64 +119,12 @@ export default function OverviewDashboard({ authToken, onNavigate }: OverviewDas
 
     // --- Calculations ---
 
-    // 1. Current Month Expenses
-    const currentMonthExpenses = useMemo(() => {
-        const now = new Date();
-        const currentYearMonth = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
-        
-        const thisMonthList = expenses.filter(e => e.date?.startsWith(currentYearMonth));
-        const totalTry = thisMonthList
-            .filter(e => !e.currency || e.currency === "TRY")
-            .reduce((sum, e) => sum + (Number(e.amount) || 0), 0);
-        
-        return {
-            totalTry,
-            count: thisMonthList.length
-        };
-    }, [expenses]);
-
-    // 2. Active Subscriptions & Estimated Monthly Recurring Cost
-    const subscriptionStats = useMemo(() => {
-        const activeSubs = subscriptions.filter(s => s.status === "active");
-        let monthlyTotalTry = 0;
-
-        activeSubs.forEach(sub => {
-            const price = Number(sub.price) || 0;
-            // Approximate to monthly
-            let monthly = price;
-            if (sub.billing_cycle === "yearly") monthly = price / 12;
-            else if (sub.billing_cycle === "quarterly") monthly = price / 3;
-
-            if (sub.currency === "TRY") monthlyTotalTry += monthly;
-        });
-
-        // Upcoming renewals within 14 days
-        const today = new Date();
-        today.setHours(0, 0, 0, 0);
-        const in14Days = new Date(today);
-        in14Days.setDate(in14Days.getDate() + 14);
-
-        const upcoming = activeSubs
-            .filter(sub => {
-                if (!sub.renewal_date) return false;
-                const rDate = new Date(sub.renewal_date);
-                return rDate >= today && rDate <= in14Days;
-            })
-            .sort((a, b) => new Date(a.renewal_date).getTime() - new Date(b.renewal_date).getTime());
-
-        return {
-            activeCount: activeSubs.length,
-            monthlyTotalTry,
-            upcoming
-        };
-    }, [subscriptions]);
-
-    // 3. Link Clicks Total
+    // 1. Link Clicks Total
     const totalClicks = useMemo(() => {
         return links.reduce((sum, l) => sum + (Number(l.clicks) || 0), 0);
     }, [links]);
 
-    // 4. Monitor Services Status
+    // 2. Monitor Services Status
     const monitorStats = useMemo(() => {
         const total = monitors.length;
         const active = monitors.filter(m => m.enabled).length;
@@ -223,11 +136,6 @@ export default function OverviewDashboard({ authToken, onNavigate }: OverviewDas
         if (onNavigate) {
             onNavigate(tabId);
         }
-    };
-
-    const formatCurrency = (val: number, currency: string = "TRY") => {
-        const symbol = currency === "USD" ? "$" : currency === "EUR" ? "€" : "₺";
-        return `${symbol}${val.toLocaleString("tr-TR", { minimumFractionDigits: 0, maximumFractionDigits: 0 })}`;
     };
 
     return (
@@ -244,7 +152,7 @@ export default function OverviewDashboard({ authToken, onNavigate }: OverviewDas
                             Hoş Geldin, Kerem 👋
                         </h1>
                         <p className="opacity-85 text-sm mt-1">
-                            Sistem durumu, son harcamalar, yaklaşan abonelikler ve gelen mesajların anlık özeti.
+                            Sistem durumu, gelen mesajlar, kısa linkler ve notların anlık özeti.
                         </p>
                     </div>
 
@@ -268,95 +176,9 @@ export default function OverviewDashboard({ authToken, onNavigate }: OverviewDas
                 </div>
             </div>
 
-            {/* Upcoming Renewals Alert Banner (if any within 14 days) */}
-            {subscriptionStats.upcoming.length > 0 && (
-                <div className="p-4 md:p-5 rounded-2xl bg-md-warning/10 border border-md-warning/30 backdrop-blur-md flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-                    <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-xl bg-md-warning/20 text-md-warning flex items-center justify-center shrink-0 text-lg">
-                            <FaBell size="1em" />
-                        </div>
-                        <div>
-                            <h4 className="text-sm font-bold text-md-on-warning-container ">
-                                Yaklaşan Abonelik Yenilemeleri ({subscriptionStats.upcoming.length})
-                            </h4>
-                            <p className="text-xs text-md-warning ">
-                                Önümüzdeki 14 gün içinde ödemesi gerçekleşecek aboneliklerin bulunuyor.
-                            </p>
-                        </div>
-                    </div>
-
-                    <div className="flex flex-wrap items-center gap-2 w-full md:w-auto">
-                        {subscriptionStats.upcoming.slice(0, 2).map(sub => (
-                            <span
-                                key={sub.id}
-                                className="px-3 py-1 rounded-lg bg-md-warning/20 text-md-on-warning-container text-xs font-semibold"
-                            >
-                                {sub.name} ({formatCurrency(sub.price, sub.currency)}) &bull; {sub.renewal_date}
-                            </span>
-                        ))}
-                        <button
-                            onClick={() => navigateTo("subscriptions")}
-                            className="ml-auto md:ml-2 text-xs font-bold text-md-warning hover:underline flex items-center gap-1"
-                        >
-                            Tümünü Gör <FaArrowRight size="1em" className="text-[11px]" />
-                        </button>
-                    </div>
-                </div>
-            )}
-
             {/* Quick KPI Stat Cards */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
-                {/* 1. Harcamalar */}
-                <div
-                    onClick={() => navigateTo("expenses")}
-                    className="group cursor-pointer p-5 rounded-2xl bg-md-surface-container border border-md-outline-variant/40 hover:border-md-primary/60 hover:shadow-none transition-all flex flex-col justify-between"
-                >
-                    <div className="flex justify-between items-start">
-                        <div className="w-10 h-10 rounded-xl bg-md-success/10 text-md-success flex items-center justify-center text-lg group-hover:scale-110 transition-transform">
-                            <FaWallet size="1em" />
-                        </div>
-                        <span className="text-xs font-bold text-md-on-surface-variant group-hover:text-md-success transition-colors flex items-center gap-1">
-                            Bu Ay <FaChevronRight size="1em" className="text-[11px]" />
-                        </span>
-                    </div>
-                    <div className="mt-4">
-                        <div className="text-2xl font-black text-md-on-surface tracking-tight">
-                            {formatCurrency(currentMonthExpenses.totalTry, "TRY")}
-                        </div>
-                        <div className="text-xs text-md-on-surface-variant mt-1 flex items-center justify-between">
-                            <span>Aylık Harcama</span>
-                            <span className="font-semibold text-md-on-surface">{currentMonthExpenses.count} İşlem</span>
-                        </div>
-                    </div>
-                </div>
-
-                {/* 2. Abonelikler */}
-                <div
-                    onClick={() => navigateTo("subscriptions")}
-                    className="group cursor-pointer p-5 rounded-2xl bg-md-surface-container border border-md-outline-variant/40 hover:border-md-primary/60 hover:shadow-none transition-all flex flex-col justify-between"
-                >
-                    <div className="flex justify-between items-start">
-                        <div className="w-10 h-10 rounded-xl bg-md-info/10 text-md-info flex items-center justify-center text-lg group-hover:scale-110 transition-transform">
-                            <FaCreditCard size="1em" />
-                        </div>
-                        <span className="text-xs font-bold text-md-on-surface-variant group-hover:text-md-info transition-colors flex items-center gap-1">
-                            Aktif <FaChevronRight size="1em" className="text-[11px]" />
-                        </span>
-                    </div>
-                    <div className="mt-4">
-                        <div className="text-2xl font-black text-md-on-surface tracking-tight">
-                            {subscriptionStats.activeCount}
-                        </div>
-                        <div className="text-xs text-md-on-surface-variant mt-1 flex items-center justify-between">
-                            <span>Abonelik</span>
-                            <span className="font-semibold text-md-on-surface">
-                                ~{formatCurrency(subscriptionStats.monthlyTotalTry, "TRY")}/ay
-                            </span>
-                        </div>
-                    </div>
-                </div>
-
-                {/* 3. Mesajlar */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                {/* 1. Mesajlar */}
                 <div
                     onClick={() => navigateTo("messages")}
                     className="group cursor-pointer p-5 rounded-2xl bg-md-surface-container border border-md-outline-variant/40 hover:border-md-primary/60 hover:shadow-none transition-all flex flex-col justify-between"
@@ -382,7 +204,7 @@ export default function OverviewDashboard({ authToken, onNavigate }: OverviewDas
                     </div>
                 </div>
 
-                {/* 4. Monitör */}
+                {/* 2. Monitör */}
                 <div
                     onClick={() => navigateTo("monitor")}
                     className="group cursor-pointer p-5 rounded-2xl bg-md-surface-container border border-md-outline-variant/40 hover:border-md-primary/60 hover:shadow-none transition-all flex flex-col justify-between"
@@ -407,7 +229,7 @@ export default function OverviewDashboard({ authToken, onNavigate }: OverviewDas
                     </div>
                 </div>
 
-                {/* 5. Kısa Linkler */}
+                {/* 3. Kısa Linkler */}
                 <div
                     onClick={() => navigateTo("links")}
                     className="group cursor-pointer p-5 rounded-2xl bg-md-surface-container border border-md-outline-variant/40 hover:border-md-primary/60 hover:shadow-none transition-all flex flex-col justify-between"
@@ -431,7 +253,7 @@ export default function OverviewDashboard({ authToken, onNavigate }: OverviewDas
                     </div>
                 </div>
 
-                {/* 6. Notlar */}
+                {/* 4. Notlar */}
                 <div
                     onClick={() => navigateTo("notes")}
                     className="group cursor-pointer p-5 rounded-2xl bg-md-surface-container border border-md-outline-variant/40 hover:border-md-primary/60 hover:shadow-none transition-all flex flex-col justify-between"
@@ -461,7 +283,7 @@ export default function OverviewDashboard({ authToken, onNavigate }: OverviewDas
                 <h3 className="text-base font-bold text-md-on-surface mb-4 flex items-center gap-2">
                     <FaBolt size="1em" className="text-md-primary" /> Hızlı Eylemler (Quick Actions)
                 </h3>
-                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                     <button
                         onClick={() => navigateTo("notes")}
                         className="flex flex-col items-center justify-center p-4 rounded-2xl bg-md-surface-container-low hover:bg-md-primary-container/50 dark:hover:bg-md-primary-container/40 border border-md-outline-variant/40 hover:border-md-primary/40 transition-all text-center group"
@@ -485,28 +307,6 @@ export default function OverviewDashboard({ authToken, onNavigate }: OverviewDas
                     </button>
 
                     <button
-                        onClick={() => navigateTo("expenses")}
-                        className="flex flex-col items-center justify-center p-4 rounded-2xl bg-md-surface-container-low hover:bg-md-primary-container/50 dark:hover:bg-md-primary-container/40 border border-md-outline-variant/40 hover:border-md-primary/40 transition-all text-center group"
-                    >
-                        <div className="w-10 h-10 rounded-xl bg-md-success/10 text-md-success flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
-                            <FaWallet size="1em" />
-                        </div>
-                        <span className="text-xs font-bold text-md-on-surface">Harcama Ekle</span>
-                        <span className="text-[11px] text-md-on-surface-variant mt-0.5">AI Fiş veya manuel</span>
-                    </button>
-
-                    <button
-                        onClick={() => navigateTo("subscriptions")}
-                        className="flex flex-col items-center justify-center p-4 rounded-2xl bg-md-surface-container-low hover:bg-md-primary-container/50 dark:hover:bg-md-primary-container/40 border border-md-outline-variant/40 hover:border-md-primary/40 transition-all text-center group"
-                    >
-                        <div className="w-10 h-10 rounded-xl bg-md-info/10 text-md-info flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
-                            <FaCreditCard size="1em" />
-                        </div>
-                        <span className="text-xs font-bold text-md-on-surface">Abonelik Yönet</span>
-                        <span className="text-[11px] text-md-on-surface-variant mt-0.5">Yenileme & ödemeler</span>
-                    </button>
-
-                    <button
                         onClick={() => navigateTo("monitor")}
                         className="flex flex-col items-center justify-center p-4 rounded-2xl bg-md-surface-container-low hover:bg-md-primary-container/50 dark:hover:bg-md-primary-container/40 border border-md-outline-variant/40 hover:border-md-primary/40 transition-all text-center group col-span-2 sm:col-span-1"
                     >
@@ -519,96 +319,50 @@ export default function OverviewDashboard({ authToken, onNavigate }: OverviewDas
                 </div>
             </div>
 
-            {/* Two Column Detailed Section: Recent Expenses & Top Links */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                {/* Son Harcamalar */}
-                <div className="bg-md-surface-container rounded-3xl p-6 border border-md-outline-variant/40/80 flex flex-col justify-between">
-                    <div>
-                        <div className="flex justify-between items-center mb-4">
-                            <h3 className="text-base font-bold text-md-on-surface flex items-center gap-2">
-                                <FaWallet size="1em" className="text-md-success" /> Son Harcamalar
-                            </h3>
-                            <button
-                                onClick={() => navigateTo("expenses")}
-                                className="text-xs font-bold text-md-primary hover:underline flex items-center gap-1"
-                            >
-                                Tümünü Gör <FaArrowRight size="1em" className="text-[11px]" />
-                            </button>
-                        </div>
+            {/* Popüler Kısa Linkler */}
+            <div className="bg-md-surface-container rounded-3xl p-6 border border-md-outline-variant/40/80 flex flex-col justify-between">
+                <div>
+                    <div className="flex justify-between items-center mb-4">
+                        <h3 className="text-base font-bold text-md-on-surface flex items-center gap-2">
+                            <FaLink size="1em" className="text-md-tertiary" /> En Çok Tıklanan Linkler
+                        </h3>
+                        <button
+                            onClick={() => navigateTo("links")}
+                            className="text-xs font-bold text-md-primary hover:underline flex items-center gap-1"
+                        >
+                            Tümünü Gör <FaArrowRight size="1em" className="text-[11px]" />
+                        </button>
+                    </div>
 
-                        {expenses.length === 0 ? (
-                            <div className="py-8 text-center text-sm text-md-on-surface-variant">
-                                Henüz kayıtlı harcama bulunmuyor.
-                            </div>
-                        ) : (
-                            <div className="divide-y divide-md-outline-variant/30">
-                                {expenses.slice(0, 5).map(item => (
-                                    <div key={item.id} className="py-3 flex justify-between items-center">
+                    {links.length === 0 ? (
+                        <div className="py-8 text-center text-sm text-md-on-surface-variant">
+                            Henüz oluşturulmuş kısa link bulunmuyor.
+                        </div>
+                    ) : (
+                        <div className="divide-y divide-md-outline-variant/30">
+                            {[...links]
+                                .sort((a, b) => (b.clicks || 0) - (a.clicks || 0))
+                                .slice(0, 5)
+                                .map(link => (
+                                    <div key={link.id} className="py-3 flex justify-between items-center">
                                         <div className="min-w-0 pr-3">
-                                            <div className="text-sm font-semibold text-md-on-surface truncate">
-                                                {item.description || "Açıklamasız Harcama"}
+                                            <div className="text-sm font-semibold text-md-on-surface flex items-center gap-2">
+                                                <span className="text-md-primary font-mono">/go/{link.slug}</span>
+                                                {link.title && <span className="text-xs text-md-on-surface-variant font-normal truncate">({link.title})</span>}
                                             </div>
-                                            <div className="text-xs text-md-on-surface-variant flex items-center gap-2 mt-0.5">
-                                                <span>{item.date}</span>
-                                                <span>&bull;</span>
-                                                <span className="capitalize">{item.category}</span>
+                                            <div className="text-xs text-md-on-surface-variant truncate mt-0.5">
+                                                {link.target_url}
                                             </div>
                                         </div>
-                                        <div className="text-sm font-bold text-md-on-surface shrink-0">
-                                            {formatCurrency(item.amount, item.currency || "TRY")}
+                                        <div className="shrink-0 flex items-center gap-2">
+                                            <span className="px-2.5 py-1 rounded-full bg-md-tertiary-container/60 text-md-tertiary text-xs font-bold">
+                                                {link.clicks || 0} tık
+                                            </span>
                                         </div>
                                     </div>
                                 ))}
-                            </div>
-                        )}
-                    </div>
-                </div>
-
-                {/* Popüler Kısa Linkler */}
-                <div className="bg-md-surface-container rounded-3xl p-6 border border-md-outline-variant/40/80 flex flex-col justify-between">
-                    <div>
-                        <div className="flex justify-between items-center mb-4">
-                            <h3 className="text-base font-bold text-md-on-surface flex items-center gap-2">
-                                <FaLink size="1em" className="text-md-tertiary" /> En Çok Tıklanan Linkler
-                            </h3>
-                            <button
-                                onClick={() => navigateTo("links")}
-                                className="text-xs font-bold text-md-primary hover:underline flex items-center gap-1"
-                            >
-                                Tümünü Gör <FaArrowRight size="1em" className="text-[11px]" />
-                            </button>
                         </div>
-
-                        {links.length === 0 ? (
-                            <div className="py-8 text-center text-sm text-md-on-surface-variant">
-                                Henüz oluşturulmuş kısa link bulunmuyor.
-                            </div>
-                        ) : (
-                            <div className="divide-y divide-md-outline-variant/30">
-                                {[...links]
-                                    .sort((a, b) => (b.clicks || 0) - (a.clicks || 0))
-                                    .slice(0, 5)
-                                    .map(link => (
-                                        <div key={link.id} className="py-3 flex justify-between items-center">
-                                            <div className="min-w-0 pr-3">
-                                                <div className="text-sm font-semibold text-md-on-surface flex items-center gap-2">
-                                                    <span className="text-md-primary font-mono">/go/{link.slug}</span>
-                                                    {link.title && <span className="text-xs text-md-on-surface-variant font-normal truncate">({link.title})</span>}
-                                                </div>
-                                                <div className="text-xs text-md-on-surface-variant truncate mt-0.5">
-                                                    {link.target_url}
-                                                </div>
-                                            </div>
-                                            <div className="shrink-0 flex items-center gap-2">
-                                                <span className="px-2.5 py-1 rounded-full bg-md-tertiary-container/60 text-md-tertiary text-xs font-bold">
-                                                    {link.clicks || 0} tık
-                                                </span>
-                                            </div>
-                                        </div>
-                                    ))}
-                            </div>
-                        )}
-                    </div>
+                    )}
                 </div>
             </div>
 

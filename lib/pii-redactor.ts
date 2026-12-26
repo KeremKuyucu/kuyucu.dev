@@ -31,25 +31,6 @@ export interface RedactOptions {
     redactUrlQueryParams?: boolean;
 }
 
-export const PII_CATEGORY_LABELS_TR: Record<PiiCategory, string> = {
-    iban: "IBAN",
-    card_number: "Kart No",
-    tckn: "T.C. Kimlik No",
-    vkn: "Vergi No",
-    email: "E-posta",
-    phone: "Telefon",
-    account_number: "Hesap No",
-    customer_number: "Müşteri No",
-    subscriber_number: "Abone/Sözleşme No",
-    person_name: "Ad-Soyad",
-    address: "Adres",
-    plate: "Plaka",
-    ip_address: "IP Adresi",
-    token: "Token/Gizli Parametre",
-    uuid: "Kullanıcı/Oturum ID",
-    custom: "Özel Kişisel Bilgi",
-};
-
 // Banka/işlem terimleri yanlışlıkla isim parçası olarak sansürlenmesin
 const TERM_STOPWORDS = new Set([
     "bank",
@@ -169,32 +150,6 @@ export function createEmptyRedactionSummary(): RedactionSummary {
         totalRedactions: 0,
         byCategory: {},
     };
-}
-
-export function mergeRedactionSummaries(
-    ...summaries: RedactionSummary[]
-): RedactionSummary {
-    const merged = createEmptyRedactionSummary();
-
-    for (const summary of summaries) {
-        merged.totalRedactions += summary.totalRedactions;
-        for (const [key, count] of Object.entries(summary.byCategory)) {
-            if (!count) continue;
-            const cat = key as PiiCategory;
-            merged.byCategory[cat] = (merged.byCategory[cat] || 0) + count;
-        }
-    }
-
-    return merged;
-}
-
-export function formatRedactionSummaryTr(summary: RedactionSummary): string {
-    const parts = Object.entries(summary.byCategory)
-        .filter(([, count]) => typeof count === "number" && count > 0)
-        .sort((a, b) => (b[1] || 0) - (a[1] || 0))
-        .map(([cat, count]) => `${count} ${PII_CATEGORY_LABELS_TR[cat as PiiCategory] || cat}`);
-
-    return parts.join(", ");
 }
 
 function recordRedaction(
@@ -340,91 +295,6 @@ function prepareExtraTerms(rawTerms: string[]): string[] {
 
     // En uzundan en kısaya sırala (önce tam ad-soyad eşleşsin)
     return Array.from(result).sort((a, b) => b.length - a.length);
-}
-
-// ─── Dynamic Header PII Extraction ───────────────────────────────────────────
-
-const METADATA_LABEL_PATTERNS = [
-    /^(?:ad[ıi]?\s*soyad[ıi]?|müşteri\s*ad[ıi](?:\s*soyad[ıi])?|musteri\s*adi|hesap\s*sahibi|kart\s*sahibi|cardholder|account\s*holder|alıcı|alici|borçlu|borclu)$/i,
-    /^(?:adres|fatura\s*adresi|teslimat\s*adresi|ikametgah|address)$/i,
-    /^(?:müşteri\s*no|musteri\s*no|müşteri\s*numarası|hesap\s*no|hesap\s*numarası|kart\s*no|kart\s*numarası|iban|tckn|t\.?\s*c\.?\s*kimlik\s*no|vergi\s*no|vkn|telefon|cep\s*telefonu|e-?posta|email)$/i,
-];
-
-function isMetadataLabel(cell: string): boolean {
-    const cleaned = cell.replace(/[:：\-\s]+$/g, "").trim();
-    if (!cleaned || cleaned.length > 40) return false;
-    return METADATA_LABEL_PATTERNS.some((rx) => rx.test(cleaned));
-}
-
-/**
- * Banka Excel dosyalarında tablo başlığından (Tarih/Saat) önceki üstbilgi satırlarından
- * hesap sahibinin adı, IBAN, hesap no, kart no gibi kişisel bilgileri toplar.
- * Bu değerler ASLA AI'ya gönderilmez; sadece işlem açıklamalarında geçerse sansürlemek için kullanılır.
- */
-export function extractSensitiveTermsFromSpreadsheetRows(
-    headerRows: unknown[][]
-): string[] {
-    const extracted = new Set<string>();
-
-    for (const row of headerRows) {
-        if (!Array.isArray(row)) continue;
-
-        for (let i = 0; i < row.length; i++) {
-            const cellText = String(row[i] ?? "").replace(/\s+/g, " ").trim();
-            if (!cellText) continue;
-
-            // Durum 1: Aynı hücre içinde "Etiket: Değer"
-            const inlineMatch = cellText.match(
-                /^(?:ad[ıi]?\s*soyad[ıi]?|müşteri\s*ad[ıi](?:\s*soyad[ıi])?|musteri\s*adi|hesap\s*sahibi|kart\s*sahibi|say[ıi]n|sn\.|adres|fatura\s*adresi|müşteri\s*no|hesap\s*no|kart\s*no|iban|t\.?\s*c\.?\s*kimlik\s*no|tckn)\s*[:：\-]?\s*(.+)$/i
-            );
-            if (inlineMatch?.[1]) {
-                const val = inlineMatch[1].trim();
-                if (val.length >= 3 && val.length <= 120) {
-                    extracted.add(val);
-                }
-                continue;
-            }
-
-            // Durum 2: [Etiket hücresi, Değer hücresi]
-            if (isMetadataLabel(cellText)) {
-                for (let j = i + 1; j < Math.min(row.length, i + 4); j++) {
-                    const nextVal = String(row[j] ?? "").replace(/\s+/g, " ").trim();
-                    if (nextVal && nextVal !== ":" && nextVal.length >= 3 && nextVal.length <= 120) {
-                        extracted.add(nextVal);
-                        break;
-                    }
-                }
-            }
-        }
-    }
-
-    return Array.from(extracted);
-}
-
-/**
- * PDF veya düz metin ekstrelerdeki etiketli kişisel bilgileri (Sayın ..., Ad Soyad: ..., vb.)
- * çıkarır ki belgenin başka yerlerinde etiketsiz geçseler bile sansürlensinler.
- */
-export function extractSensitiveTermsFromLabeledText(text: string): string[] {
-    const extracted = new Set<string>();
-
-    const patterns: RegExp[] = [
-        /(?:ad[ıi]?[ \t]*soyad[ıi]?|müşteri[ \t]*ad[ıi](?:[ \t]*soyad[ıi])?|musteri[ \t]*adi|hesap[ \t]*sahibi|kart[ \t]*sahibi|cardholder|account[ \t]*holder)[ \t]*[:：\-][ \t]*([^\n,|;]{3,70}?)(?=[ \t]{2,}|\n|,|\||;|$)/gi,
-        /\b(?:Say[ıi]n|say[ıi]n|SAYIN|Sn\.|sn\.|SN\.)[ \t]+([A-ZÇĞİÖŞÜ][A-Za-zÇĞİÖŞÜçğıöşü'.-]+(?: [A-ZÇĞİÖŞÜ][A-Za-zÇĞİÖŞÜçğıöşü'.-]+){1,3})/g,
-        /(?:müşteri[ \t]*(?:no|numaras[ıi])|hesap[ \t]*(?:no|numaras[ıi])|kart[ \t]*(?:no|numaras[ıi]))[ \t]*[:：\-][ \t]*([A-Z0-9*xX•/\- ]{5,30}?)(?=[ \t]{2,}|\n|,|\||;|$)/gi,
-    ];
-
-    for (const rx of patterns) {
-        let match: RegExpExecArray | null;
-        while ((match = rx.exec(text)) !== null) {
-            const val = (match[1] || "").replace(/\s+/g, " ").trim();
-            if (val.length >= 3 && val.length <= 80 && !/^\[[A-Z_]+\]$/.test(val)) {
-                extracted.add(val);
-            }
-        }
-    }
-
-    return Array.from(extracted);
 }
 
 // ─── Core Text Redactor ──────────────────────────────────────────────────────
