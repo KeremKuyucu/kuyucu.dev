@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { timingSafeEqual } from "crypto";
+import { verifyCronSecret } from "@/lib/cron-auth";
 import { validateSession } from "@/lib/server-utils";
 import {
     isMissingTableError,
@@ -13,13 +13,6 @@ export const maxDuration = 30;
 const RESPONSE_HEADERS: HeadersInit = {
     "Cache-Control": "no-store, max-age=0",
 };
-
-function verifyCronSecret(authHeader: string | null, secret: string | undefined): boolean {
-    if (!authHeader || !secret) return false;
-    const expected = `Bearer ${secret.trim()}`;
-    if (authHeader.length !== expected.length) return false;
-    return timingSafeEqual(Buffer.from(authHeader), Buffer.from(expected));
-}
 
 async function handleCronRequest(req: NextRequest) {
     const authHeader = req.headers.get("authorization");

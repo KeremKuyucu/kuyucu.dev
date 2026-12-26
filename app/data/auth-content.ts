@@ -2676,7 +2676,7 @@ export const authContent: AuthContentData = {
           "Hesabınızla bağlantılı diğer tüm kişisel tanımlanabilir veriler",
         ],
         notice:
-          "Kullanıcı hesabınız, profiliniz ve kimliğinizi tanımlayan tüm veriler kalıcı olarak silinir. Sistem bütünlüğü için tutulan geçmiş kayıtlar varsa kimlikten arındırılarak anonim hale getirilir.",
+          "Kullanıcı hesabınız, profiliniz ve kimliğinizi tanımlayan tüm veriler kalıcı olarak silinir. Hesabınıza bağlı olmayan teknik loglar en geç 90 gün içinde otomatik olarak silinir.",
       },
       processingTime: {
         title: "İşlem Süresi",
@@ -2719,7 +2719,7 @@ export const authContent: AuthContentData = {
           "Any other personally identifiable data linked to your account",
         ],
         notice:
-          "Your user account, profile, and all data identifying you will be permanently deleted. Any historical records retained for system integrity purposes will be de-identified and anonymized.",
+          "Your user account, profile, and all data identifying you will be permanently deleted. Technical logs that are not linked to your account are deleted automatically within 90 days.",
       },
       processingTime: {
         title: "Processing Time",
@@ -2762,7 +2762,7 @@ export const authContent: AuthContentData = {
           "Alle weiteren mit Ihrem Konto verknüpften personenbezogenen Daten",
         ],
         notice:
-          "Ihr Benutzerkonto, Ihr Profil und alle Sie identifizierenden Daten werden dauerhaft gelöscht. Historische Datensätze, die zur Systemintegrität aufbewahrt werden, werden de-identifiziert und anonymisiert.",
+          "Ihr Benutzerkonto, Ihr Profil und alle Sie identifizierenden Daten werden dauerhaft gelöscht. Technische Protokolle, die nicht mit Ihrem Konto verknüpft sind, werden spätestens nach 90 Tagen automatisch gelöscht.",
       },
       processingTime: {
         title: "Bearbeitungszeit",
@@ -2805,7 +2805,7 @@ export const authContent: AuthContentData = {
           "Cualquier otro dato de identificación personal vinculado a su cuenta",
         ],
         notice:
-          "Su cuenta de usuario, perfil y todos los datos que le identifican se eliminarán de forma permanente. Cualquier registro histórico retenido por integridad del sistema será anonimizado.",
+          "Su cuenta de usuario, perfil y todos los datos que le identifican se eliminarán de forma permanente. Los registros técnicos que no están vinculados a su cuenta se eliminan automáticamente en un plazo máximo de 90 días.",
       },
       processingTime: {
         title: "Tiempo de procesamiento",
@@ -2848,7 +2848,7 @@ export const authContent: AuthContentData = {
           "Toutes les autres données personnellement identifiables liées à votre compte",
         ],
         notice:
-          "Votre compte utilisateur, votre profil et toutes les données vous identifiant seront définitivement supprimés. Les enregistrements historiques conservés pour l'intégrité du système seront anonymisés.",
+          "Votre compte utilisateur, votre profil et toutes les données vous identifiant seront définitivement supprimés. Les journaux techniques non liés à votre compte sont supprimés automatiquement dans un délai maximal de 90 jours.",
       },
       processingTime: {
         title: "Délai de traitement",
@@ -2891,7 +2891,7 @@ export const authContent: AuthContentData = {
           "Quaisquer outros dados de identificação pessoal vinculados à sua conta",
         ],
         notice:
-          "Sua conta de usuário, perfil e todos os dados que identificam você serão excluídos permanentemente. Quaisquer registros históricos mantidos para integridade do sistema serão anonimizados.",
+          "Sua conta de usuário, perfil e todos os dados que identificam você serão excluídos permanentemente. Os registros técnicos que não estão vinculados à sua conta são excluídos automaticamente em até 90 dias.",
       },
       processingTime: {
         title: "Tempo de processamento",
@@ -2934,7 +2934,7 @@ export const authContent: AuthContentData = {
           "Любые другие персональные данные, связанные с вашей учетной записью",
         ],
         notice:
-          "Ваша учетная запись, профиль и все идентифицирующие вас данные будут удалены навсегда. Исторические записи, сохраненные для обеспечения целостности системы, будут анонимизированы.",
+          "Ваша учетная запись, профиль и все идентифицирующие вас данные будут удалены навсегда. Технические журналы, не связанные с вашей учетной записью, автоматически удаляются не позднее чем через 90 дней.",
       },
       processingTime: {
         title: "Срок обработки",

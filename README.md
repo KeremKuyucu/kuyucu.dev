@@ -23,6 +23,7 @@ Built with Next.js (App Router), React 19, TypeScript, Tailwind CSS v4, and Supa
     - **Error Logs** — Application error ingestion (`/api/error-logs`) and inspection.
     - **Short Links** — Create and manage `/go/[slug]` redirects.
     - **Uptime Monitor** — Service health checks (`/api/monitor`), scheduled daily via Vercel Cron (`vercel.json`), with email alerts via Resend.
+    - **Log Retention** — `/api/cron/cleanup-logs` runs daily via Vercel Cron and deletes telemetry and error logs older than 90 days.
 
 ## Tech Stack
 
@@ -92,7 +93,7 @@ Configure these in `.env.local` for local development (or in your hosting provid
 
 | Variable | Description |
 | --- | --- |
-| `CRON_SECRET` | Bearer secret authorizing scheduled `/api/monitor` cron requests |
+| `CRON_SECRET` | Bearer secret authorizing scheduled cron requests (`/api/monitor`, `/api/cron/*`) |
 | `RESEND_API_KEY` | Resend API key for alert emails |
 | `NOTIFICATION_TO_EMAIL` | Default recipient address for alert notifications |
 
