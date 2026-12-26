@@ -11,7 +11,7 @@ Built with Next.js (App Router), React 19, TypeScript, Tailwind CSS v4, and Supa
   - Live GitHub repository metadata (stars, forks, last commit, status) via `/api/github`.
   - Contact form submission backed by Supabase (`/api/contact`).
 - **Shared Authentication Portal (`/auth` & `/auth/[...slug]`)**
-  - Central portal for applications using KK Auth, including localized Terms of Service, Privacy Policy, and Account Deletion pages.
+  - Central portal for applications using Kuyucu Auth, including localized Terms of Service, Privacy Policy, and Account Deletion pages.
   - Self-service deletion (`/auth/[lang]/delete-account`): users sign in with Google to delete their data in one app or their whole account. To add an app, register it in `app/data/auth-apps.ts` and list its tables in `lib/account/app-data.ts`.
 - **URL Shortener (`/go/[slug]`)**
   - Redirects short slugs to target URLs with click tracking stored in Supabase.

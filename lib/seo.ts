@@ -3,16 +3,16 @@ import type { AuthLang, AuthPageSlug } from "@/app/data/auth-content";
 
 export const SITE_URL = "https://kuyucu.dev";
 
-export const DEFAULT_OG_IMAGE: {
+export const AUTH_OG_IMAGE: {
   url: string;
   width: number;
   height: number;
   alt: string;
 } = {
-  url: "/imgs/logo.png",
+  url: "/imgs/kuyucu-auth.png",
   width: 512,
   height: 512,
-  alt: "Kerem Kuyucu",
+  alt: "Kuyucu Auth",
 };
 
 export const CANONICAL_AUTH_LANGS: readonly AuthLang[] = [
@@ -186,13 +186,13 @@ export function buildAuthDocMetadata(
       siteName: "Kerem Kuyucu",
       locale: AUTH_LANG_TO_OG_LOCALE[lang],
       type: "website",
-      images: [DEFAULT_OG_IMAGE],
+      images: [AUTH_OG_IMAGE],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: [DEFAULT_OG_IMAGE.url],
+      images: [AUTH_OG_IMAGE.url],
     },
   };
 }

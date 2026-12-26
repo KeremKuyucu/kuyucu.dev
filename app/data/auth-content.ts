@@ -222,7 +222,7 @@ export const authContent: AuthContentData = {
   privacy: {
     tr: {
       metadata: {
-        title: "Gizlilik Politikası – Kerem Kuyucu Auth",
+        title: "Gizlilik Politikası – Kuyucu Auth",
         description:
           "Kerem Kuyucu ortak kimlik doğrulama hizmetini kullanan tüm uygulamalar için gizlilik politikası.",
       },
@@ -451,7 +451,7 @@ export const authContent: AuthContentData = {
     },
     en: {
       metadata: {
-        title: "Privacy Policy – Kerem Kuyucu Auth",
+        title: "Privacy Policy – Kuyucu Auth",
         description:
           "Privacy policy for all applications using the Kerem Kuyucu shared authentication service.",
       },
@@ -680,7 +680,7 @@ export const authContent: AuthContentData = {
     },
     de: {
       metadata: {
-        title: "Datenschutzerklärung – Kerem Kuyucu Auth",
+        title: "Datenschutzerklärung – Kuyucu Auth",
         description:
           "Datenschutzerklärung für alle Anwendungen, die den gemeinsamen Authentifizierungsdienst von Kerem Kuyucu nutzen.",
       },
@@ -909,7 +909,7 @@ export const authContent: AuthContentData = {
     },
     es: {
       metadata: {
-        title: "Política de privacidad – Kerem Kuyucu Auth",
+        title: "Política de privacidad – Kuyucu Auth",
         description:
           "Política de privacidad para todas las aplicaciones que utilizan el servicio de autenticación compartida de Kerem Kuyucu.",
       },
@@ -1138,7 +1138,7 @@ export const authContent: AuthContentData = {
     },
     fr: {
       metadata: {
-        title: "Politique de confidentialité – Kerem Kuyucu Auth",
+        title: "Politique de confidentialité – Kuyucu Auth",
         description:
           "Politique de confidentialité pour toutes les applications utilisant le service d'authentification partagé de Kerem Kuyucu.",
       },
@@ -1367,7 +1367,7 @@ export const authContent: AuthContentData = {
     },
     pt: {
       metadata: {
-        title: "Política de Privacidade – Kerem Kuyucu Auth",
+        title: "Política de Privacidade – Kuyucu Auth",
         description:
           "Política de privacidade para todos os aplicativos que utilizam o serviço de autenticação compartilhada de Kerem Kuyucu.",
       },
@@ -1596,7 +1596,7 @@ export const authContent: AuthContentData = {
     },
     ru: {
       metadata: {
-        title: "Политика конфиденциальности – Kerem Kuyucu Auth",
+        title: "Политика конфиденциальности – Kuyucu Auth",
         description:
           "Политика конфиденциальности для всех приложений, использующих единую службу аутентификации Kerem Kuyucu.",
       },
@@ -1827,7 +1827,7 @@ export const authContent: AuthContentData = {
   tos: {
     tr: {
       metadata: {
-        title: "Kullanım Koşulları – Kerem Kuyucu Auth",
+        title: "Kullanım Koşulları – Kuyucu Auth",
         description:
           "Kerem Kuyucu ortak kimlik doğrulama hizmetini kullanan tüm uygulamalar için kullanım koşulları.",
       },
@@ -1944,7 +1944,7 @@ export const authContent: AuthContentData = {
     },
     en: {
       metadata: {
-        title: "Terms of Service – Kerem Kuyucu Auth",
+        title: "Terms of Service – Kuyucu Auth",
         description:
           "Terms of service for all applications using the Kerem Kuyucu shared authentication service.",
       },
@@ -2061,7 +2061,7 @@ export const authContent: AuthContentData = {
     },
     de: {
       metadata: {
-        title: "Nutzungsbedingungen – Kerem Kuyucu Auth",
+        title: "Nutzungsbedingungen – Kuyucu Auth",
         description:
           "Nutzungsbedingungen für alle Anwendungen, die den gemeinsamen Authentifizierungsdienst von Kerem Kuyucu nutzen.",
       },
@@ -2178,7 +2178,7 @@ export const authContent: AuthContentData = {
     },
     es: {
       metadata: {
-        title: "Términos de servicio – Kerem Kuyucu Auth",
+        title: "Términos de servicio – Kuyucu Auth",
         description:
           "Términos de servicio para todas las aplicaciones que utilizan el servicio de autenticación compartida de Kerem Kuyucu.",
       },
@@ -2295,7 +2295,7 @@ export const authContent: AuthContentData = {
     },
     fr: {
       metadata: {
-        title: "Conditions d'utilisation – Kerem Kuyucu Auth",
+        title: "Conditions d'utilisation – Kuyucu Auth",
         description:
           "Conditions d'utilisation pour toutes les applications utilisant le service d'authentification partagé de Kerem Kuyucu.",
       },
@@ -2412,7 +2412,7 @@ export const authContent: AuthContentData = {
     },
     pt: {
       metadata: {
-        title: "Termos de Serviço – Kerem Kuyucu Auth",
+        title: "Termos de Serviço – Kuyucu Auth",
         description:
           "Termos de serviço para todos os aplicativos que utilizam o serviço de autenticação compartilhada de Kerem Kuyucu.",
       },
@@ -2529,7 +2529,7 @@ export const authContent: AuthContentData = {
     },
     ru: {
       metadata: {
-        title: "Условия обслуживания – Kerem Kuyucu Auth",
+        title: "Условия обслуживания – Kuyucu Auth",
         description:
           "Условия обслуживания для всех приложений, использующих единую службу аутентификации Kerem Kuyucu.",
       },
@@ -2648,7 +2648,7 @@ export const authContent: AuthContentData = {
   "delete-account": {
     tr: {
       metadata: {
-        title: "Hesap ve Veri Silme - Kerem Kuyucu",
+        title: "Hesap ve Veri Silme – Kuyucu Auth",
         description: "Uygulamalarımızdaki verilerinizi veya hesabınızı Google ile giriş yaparak silin.",
       },
       title: "Hesap ve Veri Silme",
@@ -2691,7 +2691,7 @@ export const authContent: AuthContentData = {
     },
     en: {
       metadata: {
-        title: "Account & Data Deletion - Kerem Kuyucu",
+        title: "Account & Data Deletion – Kuyucu Auth",
         description: "Delete your data or your account in our applications by signing in with Google.",
       },
       title: "Account & Data Deletion",
@@ -2734,7 +2734,7 @@ export const authContent: AuthContentData = {
     },
     de: {
       metadata: {
-        title: "Konto- und Datenlöschung - Kerem Kuyucu",
+        title: "Konto- und Datenlöschung – Kuyucu Auth",
         description: "Löschen Sie Ihre Daten oder Ihr Konto in unseren Anwendungen, indem Sie sich mit Google anmelden.",
       },
       title: "Konto- und Datenlöschung",
@@ -2777,7 +2777,7 @@ export const authContent: AuthContentData = {
     },
     es: {
       metadata: {
-        title: "Eliminación de cuenta y datos - Kerem Kuyucu",
+        title: "Eliminación de cuenta y datos – Kuyucu Auth",
         description: "Elimine sus datos o su cuenta de nuestras aplicaciones iniciando sesión con Google.",
       },
       title: "Eliminación de cuenta y datos",
@@ -2820,7 +2820,7 @@ export const authContent: AuthContentData = {
     },
     fr: {
       metadata: {
-        title: "Suppression de compte et données - Kerem Kuyucu",
+        title: "Suppression de compte et données – Kuyucu Auth",
         description: "Supprimez vos données ou votre compte dans nos applications en vous connectant avec Google.",
       },
       title: "Suppression de compte et données",
@@ -2863,7 +2863,7 @@ export const authContent: AuthContentData = {
     },
     pt: {
       metadata: {
-        title: "Exclusão de Conta e Dados - Kerem Kuyucu",
+        title: "Exclusão de Conta e Dados – Kuyucu Auth",
         description: "Exclua seus dados ou sua conta dos nossos aplicativos entrando com o Google.",
       },
       title: "Exclusão de Conta e Dados",
@@ -2906,7 +2906,7 @@ export const authContent: AuthContentData = {
     },
     ru: {
       metadata: {
-        title: "Удаление аккаунта и данных - Kerem Kuyucu",
+        title: "Удаление аккаунта и данных – Kuyucu Auth",
         description: "Удалите свои данные или аккаунт в наших приложениях, войдя через Google.",
       },
       title: "Удаление аккаунта и данных",

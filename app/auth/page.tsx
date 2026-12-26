@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ShieldCheck } from "lucide-react";
 import Navbar from "@/app/components/layout/Navbar";
@@ -5,12 +6,12 @@ import FooterComponent from "@/app/components/layout/Footer";
 import AuthAppCards from "@/app/components/auth/AuthAppCards";
 import { WavyDivider } from "@/app/components/layout/M3Shapes";
 import type { Metadata } from "next";
-import { SITE_URL, DEFAULT_OG_IMAGE } from "@/lib/seo";
+import { SITE_URL, AUTH_OG_IMAGE } from "@/lib/seo";
 
 const AUTH_HOME_URL = `${SITE_URL}/auth`;
-const AUTH_HOME_TITLE = "Kerem Kuyucu – Apps & Authentication";
+const AUTH_HOME_TITLE = "Kuyucu Auth – Sign-in for Kerem Kuyucu's Apps";
 const AUTH_HOME_DESCRIPTION =
-  "Learn about applications developed by Kerem Kuyucu and the shared authentication service.";
+  "Kuyucu Auth is the shared sign-in service for the applications developed by Kerem Kuyucu.";
 
 export const metadata: Metadata = {
   title: AUTH_HOME_TITLE,
@@ -25,13 +26,13 @@ export const metadata: Metadata = {
     siteName: "Kerem Kuyucu",
     locale: "en_US",
     type: "website",
-    images: [DEFAULT_OG_IMAGE],
+    images: [AUTH_OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: AUTH_HOME_TITLE,
     description: AUTH_HOME_DESCRIPTION,
-    images: [DEFAULT_OG_IMAGE.url],
+    images: [AUTH_OG_IMAGE.url],
   },
 };
 
@@ -45,18 +46,27 @@ export default function AuthHomePage() {
           {/* Hero */}
           <section className="px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 pb-6">
             <div className="max-w-4xl mx-auto rounded-[32px] bg-md-showcase text-md-showcase-on p-8 sm:p-12 text-center">
+              <Image
+                src="/imgs/kuyucu-auth.png"
+                alt=""
+                width={96}
+                height={96}
+                priority
+                className="w-20 h-20 sm:w-24 sm:h-24 rounded-[24px] mx-auto mb-6"
+              />
+
               <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-md-showcase-pill text-md-showcase-pill-on text-xs sm:text-sm font-bold mb-6">
                 <ShieldCheck className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>Shared Authentication Service</span>
               </div>
 
               <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight mb-5 leading-tight">
-                KeremKuyucu{" "}
+                Kuyucu{" "}
                 <span className="text-md-primary">Auth</span>
               </h1>
 
               <p className="text-base sm:text-lg leading-relaxed opacity-90 max-w-2xl mx-auto mb-5">
-                All applications built by Kerem Kuyucu share a single, secure authentication system.
+                Kuyucu Auth is the single, secure sign-in system shared by all applications built by Kerem Kuyucu.
                 One account gives you seamless access across all apps.
               </p>
 

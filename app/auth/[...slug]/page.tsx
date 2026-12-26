@@ -66,7 +66,7 @@ export default async function DynamicAuthPage({ params }: PageProps) {
                 className="inline-flex items-center gap-2 h-9 px-4 mb-5 rounded-full bg-md-surface-container hover:bg-md-secondary-container text-md-on-surface-variant hover:text-md-on-secondary-container text-sm font-medium m3-shape-transition"
               >
                 <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-                <span>Auth</span>
+                <span>Kuyucu Auth</span>
               </Link>
 
               <article className="bg-md-surface-container rounded-[32px] p-6 sm:p-10 md:p-12">
