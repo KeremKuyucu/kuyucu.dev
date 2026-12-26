@@ -33,6 +33,7 @@ import { getAuthHeaders } from "@/lib/auth-headers";
 import { Toaster } from "@/components/ui/sonner";
 import { toast } from "sonner";
 import { ConfirmProvider } from "@/app/components/admin/ConfirmDialog";
+import KKMark from "@/app/components/layout/KKMark";
 import { DEFAULT_SEED, SEEDS, readStoredSeed, storeSeed, type M3Seed } from "@/lib/theme-seed";
 
 // --- Props interface for all admin module components ---
@@ -533,8 +534,8 @@ function AdminDashboardContent() {
                 <div>
                     <div className={`p-4 flex items-center ${isSidebarCollapsed ? "justify-center flex-col gap-3" : "justify-between"} border-b border-md-outline-variant/30`}>
                         <div className="flex items-center gap-3 overflow-hidden">
-                            <div className="w-11 h-11 rounded-[16px] hover:rounded-full m3-shape-transition bg-md-primary-container text-md-on-primary-container flex items-center justify-center font-bold shrink-0">
-                                KK
+                            <div className="w-11 h-11 rounded-[16px] hover:rounded-full m3-shape-transition bg-md-primary-container text-md-on-primary-container flex items-center justify-center shrink-0">
+                                <KKMark className="w-7 h-auto" />
                             </div>
                             {!isSidebarCollapsed && (
                                 <div className="truncate">
@@ -777,8 +778,8 @@ function AdminDashboardContent() {
                         <div>
                             <div className="flex items-center justify-between pb-4 border-b border-md-outline-variant/30 mb-4">
                                 <div className="flex items-center gap-3">
-                                    <div className="w-10 h-10 rounded-[14px] bg-md-primary-container text-md-on-primary-container flex items-center justify-center font-bold">
-                                        KK
+                                    <div className="w-10 h-10 rounded-[14px] bg-md-primary-container text-md-on-primary-container flex items-center justify-center">
+                                        <KKMark className="w-6 h-auto" />
                                     </div>
                                     <div>
                                         <div className="text-sm font-bold text-md-on-surface">Kerem KK</div>

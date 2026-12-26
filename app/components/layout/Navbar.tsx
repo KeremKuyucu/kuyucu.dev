@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import KKMark from "@/app/components/layout/KKMark";
 import { useTheme } from "next-themes";
 import {
   FolderKanban,
@@ -128,9 +129,9 @@ const Navbar: React.FC<NavbarProps> = ({ showLangSwitcher = true }) => {
         <Link
           href={homePath}
           aria-label="Kerem Kuyucu"
-          className="w-14 h-14 rounded-[18px] hover:rounded-full m3-shape-transition bg-md-primary-container text-md-on-primary-container flex items-center justify-center text-lg font-bold tracking-tight"
+          className="w-14 h-14 rounded-[18px] hover:rounded-full m3-shape-transition bg-md-primary-container text-md-on-primary-container flex items-center justify-center"
         >
-          KK
+          <KKMark className="w-9 h-auto" />
         </Link>
 
         {/* Center Navigation Destinations */}
@@ -232,8 +233,8 @@ const Navbar: React.FC<NavbarProps> = ({ showLangSwitcher = true }) => {
           href={homePath}
           className="inline-flex items-center gap-2.5 text-base font-bold text-md-on-surface"
         >
-          <span className="w-9 h-9 rounded-xl bg-md-primary-container text-md-on-primary-container text-sm font-bold flex items-center justify-center">
-            KK
+          <span className="w-9 h-9 rounded-xl bg-md-primary-container text-md-on-primary-container flex items-center justify-center">
+            <KKMark className="w-6 h-auto" />
           </span>
           <span>Kerem Kuyucu</span>
         </Link>

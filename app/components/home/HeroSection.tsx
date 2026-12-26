@@ -14,6 +14,7 @@ import {
 import { translations, Language } from "@/app/data/translations";
 import { useGithubRepos } from "@/lib/use-github-repos";
 import CircuitTraces from "@/app/components/home/CircuitTraces";
+import KKMark from "@/app/components/layout/KKMark";
 
 interface HeroSectionProps {
   lang?: Language;
@@ -176,10 +177,10 @@ const HeroSection: React.FC<HeroSectionProps> = ({ lang = "en" }) => {
           <div className="flex items-center">
             <div
               aria-hidden="true"
-              className="relative z-10 shrink-0 w-[84px] h-[108px] sm:w-[116px] sm:h-[124px] rounded-[14px] bg-md-board-on text-md-board flex items-center justify-center text-3xl sm:text-4xl font-extrabold tracking-[-0.06em]"
+              className="relative z-10 shrink-0 w-[84px] h-[108px] sm:w-[116px] sm:h-[124px] rounded-[14px] bg-md-board-on text-md-board flex items-center justify-center"
             >
               <span className="absolute top-2.5 left-2.5 w-2 h-2 rounded-full bg-md-board" />
-              KK
+              <KKMark className="w-14 sm:w-20 h-auto" />
             </div>
 
             <CircuitTraces active={activeIndex} />
