@@ -8,6 +8,9 @@ const ALLOWED_HOSTS = new Set([
     "localhost:3000"
 ]);
 
+// Hesap silme sayfası her kullanıcıya açıktır; yönetici yetkisi aranmaz
+const PUBLIC_NEXT_PATTERN = /^\/auth\/(?:[a-z]{2,3}\/)?delete-account$/;
+
 function getSafeOrigin(request: Request, requestUrl: URL): string {
     if (process.env.NODE_ENV === "development") {
         return requestUrl.origin;
@@ -47,12 +50,17 @@ export async function GET(request: Request) {
 
     const origin = getSafeOrigin(request, requestUrl);
     const safeNext = sanitizeNextUrl(rawNext);
+    const isPublicNext = PUBLIC_NEXT_PATTERN.test(safeNext);
 
     if (code) {
         const supabase = await createClient();
         const { data: { session }, error } = await supabase.auth.exchangeCodeForSession(code);
 
         if (!error && session?.user) {
+            if (isPublicNext) {
+                return NextResponse.redirect(`${origin}${safeNext}`);
+            }
+
             const userId = session.user.id;
 
             // Check admin_users table
@@ -82,5 +90,5 @@ export async function GET(request: Request) {
         }
     }
 
-    return NextResponse.redirect(`${origin}/admin?error=auth_failed`);
+    return NextResponse.redirect(`${origin}${isPublicNext ? safeNext : "/admin"}?error=auth_failed`);
 }

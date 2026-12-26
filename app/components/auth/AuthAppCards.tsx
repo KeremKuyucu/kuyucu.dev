@@ -1,36 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { ArrowRight, ExternalLink, Globe, Rocket, Smartphone, Monitor } from "lucide-react";
-
-export interface AuthApp {
-  name: string;
-  description: string;
-  icon: string;
-  packageId: string;
-  webUrl: string;
-  windowsProtocol?: string;
-}
-
-export const apps: AuthApp[] = [
-  {
-    name: "GeoGame",
-    description:
-      "An educational geography app where you test your knowledge of capitals, flags, distances, and continents.",
-    icon: "🌍",
-    packageId: "com.keremkuyucu.geogame",
-    webUrl: "https://geogame.kuyucu.dev/",
-    windowsProtocol: "com.keremkuyucu.geogame://",
-  },
-  {
-    name: "Okey Defteri",
-    description:
-      "A score tracking app for the classic Turkish tile game Okey — keep tallies, track rounds, and settle scores.",
-    icon: "🎲",
-    packageId: "com.keremkuyucu.okey_defteri",
-    webUrl: "https://okey.kuyucu.dev/",
-  },
-];
+import { apps, type AuthApp } from "@/app/data/auth-apps";
 
 export default function AuthAppCards() {
   const [launchingApp, setLaunchingApp] = useState<string | null>(null);
@@ -92,9 +65,13 @@ export default function AuthAppCards() {
               {/* Header */}
               <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center gap-3.5">
-                  <div className="w-12 h-12 rounded-[16px] group-hover:rounded-full m3-shape-transition bg-md-primary-container text-md-on-primary-container flex items-center justify-center text-2xl shrink-0">
-                    {app.icon}
-                  </div>
+                  <Image
+                    src={app.icon}
+                    alt=""
+                    width={48}
+                    height={48}
+                    className="w-12 h-12 rounded-[16px] group-hover:rounded-full m3-shape-transition shrink-0"
+                  />
                   <div>
                     <h3 className="text-lg font-bold text-md-on-surface group-hover:text-md-primary transition-colors">
                       {app.name}

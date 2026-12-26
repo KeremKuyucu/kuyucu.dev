@@ -2649,16 +2649,16 @@ export const authContent: AuthContentData = {
     tr: {
       metadata: {
         title: "Hesap ve Veri Silme - Kerem Kuyucu",
-        description: "Uygulamalarımızdaki hesabınızın ve ilişkili verilerinizin silinmesini talep edin.",
+        description: "Uygulamalarımızdaki verilerinizi veya hesabınızı Google ile giriş yaparak silin.",
       },
       title: "Hesap ve Veri Silme",
-      lastUpdated: "Son Güncelleme Tarihi: 17 Ekim 2026",
+      lastUpdated: "Son Güncelleme Tarihi: 27 Aralık 2026",
       intro:
-        "Kişisel verilerinizi kontrol etme hakkınıza saygı duyuyoruz. Herhangi bir uygulamamızdaki hesabınızı ve ilişkili tüm verilerinizi kalıcı olarak silmek istiyorsanız, aşağıdaki talimatları izleyerek silme talebinde bulunabilirsiniz.",
+        "Kişisel verilerinizi kontrol etme hakkınıza saygı duyuyoruz. Google hesabınızla giriş yaparak seçtiğiniz bir uygulamadaki verilerinizi ya da hesabınızın tamamını bu sayfadan kalıcı olarak silebilirsiniz.",
       howTo: {
-        title: "Hesap ve Veri Silme Talebi Nasıl Yapılır?",
+        title: "Giriş Yapamıyor musunuz?",
         intro:
-          "Hesabınızın ve onunla ilişkili tüm verilerin silinmesini talep etmek için lütfen aşağıdaki adrese bir e-posta gönderin. Hesabınızı tespit edebilmemiz için kayıt olurken kullandığınız e-posta adresini veya kullanıcı adını belirttiğinizden emin olun.",
+          "Google hesabınızla giriş yapamıyorsanız silme talebinizi aşağıdaki adrese e-posta ile gönderebilirsiniz. Hesabınızı tespit edebilmemiz için kayıt olurken kullandığınız e-posta adresini belirttiğinizden emin olun.",
         emailBoxTitle: "Talebinizi ileteceğiniz adres:",
         email: "help@kuyucu.dev",
         emailSubject: "Hesap ve Veri Silme Talebi",
@@ -2668,7 +2668,7 @@ export const authContent: AuthContentData = {
       },
       whatDeleted: {
         title: "Hangi Veriler Silinecek?",
-        intro: "Talebiniz işleme alındığında aşağıdaki veriler sistemlerimizden kalıcı olarak silinecektir:",
+        intro: "Hesabınızı sildiğinizde aşağıdaki veriler sistemlerimizden kalıcı olarak silinir:",
         items: [
           "Hesap giriş bilgileriniz (Google hesap e-posta adresi, kullanıcı adı, Google OAuth kullanıcı kimliği – UID)",
           "Profil bilgileriniz ve tercihleriniz",
@@ -2680,7 +2680,7 @@ export const authContent: AuthContentData = {
       },
       processingTime: {
         title: "İşlem Süresi",
-        text: "Silme talepleri tarafımıza ulaştıktan sonra en geç 30 gün içinde işleme alınır. Hesabınız ve verileriniz kalıcı olarak silindiğinde bir onay e-postası alacaksınız. Bu işlemin geri alınamaz olduğunu, tüm verilerinizin kalıcı olarak silineceğini ve kurtarılamayacağını lütfen unutmayın.",
+        text: "Bu sayfadan yaptığınız silme işlemleri hemen uygulanır. E-posta ile gönderilen talepler en geç 30 gün içinde işleme alınır ve silme tamamlandığında bir onay e-postası alırsınız. Bu işlem geri alınamaz; silinen veriler kurtarılamaz.",
       },
       contact: {
         title: "Bize Ulaşın",
@@ -2692,16 +2692,16 @@ export const authContent: AuthContentData = {
     en: {
       metadata: {
         title: "Account & Data Deletion - Kerem Kuyucu",
-        description: "Request deletion of your account and associated data from our applications.",
+        description: "Delete your data or your account in our applications by signing in with Google.",
       },
       title: "Account & Data Deletion",
-      lastUpdated: "Last Updated: October 17, 2026",
+      lastUpdated: "Last Updated: December 27, 2026",
       intro:
-        "We respect your right to control your personal data. If you would like to permanently delete your account and all associated data from any of our applications, you can submit a deletion request by following the instructions below.",
+        "We respect your right to control your personal data. By signing in with your Google account, you can permanently delete your data in a single app, or your entire account, directly from this page.",
       howTo: {
-        title: "How to Request Account & Data Deletion",
+        title: "Can't Sign In?",
         intro:
-          "To request the deletion of your account and all data associated with it, please send an e-mail to the address below. Make sure to include the e-mail address or username you used to register so that we can locate your account.",
+          "If you cannot sign in with your Google account, you can send your deletion request by e-mail to the address below. Make sure to include the e-mail address you used to register so that we can locate your account.",
         emailBoxTitle: "Send your request to",
         email: "help@kuyucu.dev",
         emailSubject: "Account and Data Deletion Request",
@@ -2711,7 +2711,7 @@ export const authContent: AuthContentData = {
       },
       whatDeleted: {
         title: "What Data Will Be Deleted?",
-        intro: "Upon processing your request, the following data will be permanently removed from our systems:",
+        intro: "When you delete your account, the following data is permanently removed from our systems:",
         items: [
           "Your account credentials (Google account email address, username, Google OAuth Provider UID)",
           "Profile information and preferences",
@@ -2723,7 +2723,7 @@ export const authContent: AuthContentData = {
       },
       processingTime: {
         title: "Processing Time",
-        text: "Deletion requests are processed within 30 days of receipt. You will receive a confirmation e-mail once your account and data have been permanently deleted. Please note that this action is irreversible — all your data will be permanently erased and cannot be recovered.",
+        text: "Deletions made on this page take effect immediately. Requests sent by e-mail are processed within 30 days, and you will receive a confirmation e-mail once the deletion is complete. Please note that this action is irreversible — deleted data cannot be recovered.",
       },
       contact: {
         title: "Contact Us",
@@ -2735,16 +2735,16 @@ export const authContent: AuthContentData = {
     de: {
       metadata: {
         title: "Konto- und Datenlöschung - Kerem Kuyucu",
-        description: "Beantragen Sie die Löschung Ihres Kontos und der zugehörigen Daten aus unseren Anwendungen.",
+        description: "Löschen Sie Ihre Daten oder Ihr Konto in unseren Anwendungen, indem Sie sich mit Google anmelden.",
       },
       title: "Konto- und Datenlöschung",
-      lastUpdated: "Zuletzt aktualisiert: 17. Oktober 2026",
+      lastUpdated: "Zuletzt aktualisiert: 27. Dezember 2026",
       intro:
-        "Wir respektieren Ihr Recht auf Kontrolle über Ihre personenbezogenen Daten. Wenn Sie Ihr Konto und alle zugehörigen Daten aus einer unserer Anwendungen dauerhaft löschen möchten, können Sie einen Löschantrag gemäß den nachstehenden Anweisungen einreichen.",
+        "Wir respektieren Ihr Recht auf Kontrolle über Ihre personenbezogenen Daten. Wenn Sie sich mit Ihrem Google-Konto anmelden, können Sie Ihre Daten in einer einzelnen App oder Ihr gesamtes Konto direkt auf dieser Seite dauerhaft löschen.",
       howTo: {
-        title: "Wie beantrage ich die Konto- und Datenlöschung?",
+        title: "Anmeldung nicht möglich?",
         intro:
-          "Um die Löschung Ihres Kontos und aller damit verknüpften Daten zu beantragen, senden Sie bitte eine E-Mail an die unten angegebene Adresse. Bitte geben Sie unbedingt die E-Mail-Adresse oder den Benutzernamen an, den Sie bei der Registrierung verwendet haben.",
+          "Wenn Sie sich nicht mit Ihrem Google-Konto anmelden können, senden Sie Ihren Löschantrag bitte per E-Mail an die unten angegebene Adresse. Geben Sie dabei die E-Mail-Adresse an, die Sie bei der Registrierung verwendet haben, damit wir Ihr Konto finden können.",
         emailBoxTitle: "Senden Sie Ihren Antrag an:",
         email: "help@kuyucu.dev",
         emailSubject: "Antrag auf Konto- und Datenloeschung",
@@ -2754,7 +2754,7 @@ export const authContent: AuthContentData = {
       },
       whatDeleted: {
         title: "Welche Daten werden gelöscht?",
-        intro: "Nach Bearbeitung Ihrer Anfrage werden folgende Daten dauerhaft aus unseren Systemen entfernt:",
+        intro: "Wenn Sie Ihr Konto löschen, werden folgende Daten dauerhaft aus unseren Systemen entfernt:",
         items: [
           "Ihre Anmeldedaten (Google-Konto-E-Mail-Adresse, Benutzername, Google OAuth Provider UID)",
           "Profilinformationen und Einstellungen",
@@ -2766,7 +2766,7 @@ export const authContent: AuthContentData = {
       },
       processingTime: {
         title: "Bearbeitungszeit",
-        text: "Löschanträge werden innerhalb von 30 Tagen nach Eingang bearbeitet. Sie erhalten eine Bestätigungs-E-Mail, sobald Ihr Konto und Ihre Daten dauerhaft gelöscht wurden. Bitte beachten Sie, dass dieser Vorgang unumkehrbar ist – alle Daten werden dauerhaft gelöscht und können nicht wiederhergestellt werden.",
+        text: "Löschungen auf dieser Seite werden sofort wirksam. Per E-Mail gesendete Anträge werden innerhalb von 30 Tagen bearbeitet; nach Abschluss der Löschung erhalten Sie eine Bestätigungs-E-Mail. Bitte beachten Sie, dass dieser Vorgang unumkehrbar ist – gelöschte Daten können nicht wiederhergestellt werden.",
       },
       contact: {
         title: "Kontakt",
@@ -2778,16 +2778,16 @@ export const authContent: AuthContentData = {
     es: {
       metadata: {
         title: "Eliminación de cuenta y datos - Kerem Kuyucu",
-        description: "Solicite la eliminación de su cuenta y los datos asociados de nuestras aplicaciones.",
+        description: "Elimine sus datos o su cuenta de nuestras aplicaciones iniciando sesión con Google.",
       },
       title: "Eliminación de cuenta y datos",
-      lastUpdated: "Última actualización: 17 de octubre de 2026",
+      lastUpdated: "Última actualización: 27 de diciembre de 2026",
       intro:
-        "Respetamos su derecho a controlar sus datos personales. Si desea eliminar permanentemente su cuenta y todos los datos asociados de cualquiera de nuestras aplicaciones, puede enviar una solicitud de eliminación siguiendo las instrucciones a continuación.",
+        "Respetamos su derecho a controlar sus datos personales. Al iniciar sesión con su cuenta de Google, puede eliminar de forma permanente sus datos de una aplicación concreta o toda su cuenta directamente desde esta página.",
       howTo: {
-        title: "¿Cómo solicitar la eliminación de cuenta y datos?",
+        title: "¿No puede iniciar sesión?",
         intro:
-          "Para solicitar la eliminación de su cuenta y de todos los datos asociados a ella, envíe un correo electrónico a la dirección indicada abajo. Asegúrese de incluir la dirección de correo o nombre de usuario que utilizó para registrarse.",
+          "Si no puede iniciar sesión con su cuenta de Google, envíe su solicitud de eliminación por correo electrónico a la dirección indicada abajo. Asegúrese de incluir el correo que utilizó para registrarse para que podamos localizar su cuenta.",
         emailBoxTitle: "Envíe su solicitud a:",
         email: "help@kuyucu.dev",
         emailSubject: "Solicitud de eliminacion de cuenta y datos",
@@ -2797,7 +2797,7 @@ export const authContent: AuthContentData = {
       },
       whatDeleted: {
         title: "¿Qué datos se eliminarán?",
-        intro: "Una vez procesada su solicitud, los siguientes datos se eliminarán permanentemente de nuestros sistemas:",
+        intro: "Al eliminar su cuenta, los siguientes datos se eliminan permanentemente de nuestros sistemas:",
         items: [
           "Sus credenciales de acceso (correo de la cuenta de Google, nombre de usuario, UID de Google OAuth)",
           "Información de perfil y preferencias",
@@ -2809,7 +2809,7 @@ export const authContent: AuthContentData = {
       },
       processingTime: {
         title: "Tiempo de procesamiento",
-        text: "Las solicitudes de eliminación se procesan en un plazo de 30 días a partir de su recepción. Recibirá un correo electrónico de confirmación una vez que su cuenta y datos hayan sido eliminados permanentemente. Tenga en cuenta que esta acción es irreversible.",
+        text: "Las eliminaciones realizadas en esta página se aplican de inmediato. Las solicitudes enviadas por correo electrónico se procesan en un plazo de 30 días y recibirá un correo de confirmación cuando la eliminación se haya completado. Tenga en cuenta que esta acción es irreversible.",
       },
       contact: {
         title: "Contacto",
@@ -2821,16 +2821,16 @@ export const authContent: AuthContentData = {
     fr: {
       metadata: {
         title: "Suppression de compte et données - Kerem Kuyucu",
-        description: "Demandez la suppression de votre compte et des données associées de nos applications.",
+        description: "Supprimez vos données ou votre compte dans nos applications en vous connectant avec Google.",
       },
       title: "Suppression de compte et données",
-      lastUpdated: "Dernière mise à jour : 17 octobre 2026",
+      lastUpdated: "Dernière mise à jour : 27 décembre 2026",
       intro:
-        "Nous respectons votre droit de contrôler vos données personnelles. Si vous souhaitez supprimer définitivement votre compte et toutes les données associées de l'une de nos applications, vous pouvez soumettre une demande de suppression en suivant les instructions ci-dessous.",
+        "Nous respectons votre droit de contrôler vos données personnelles. En vous connectant avec votre compte Google, vous pouvez supprimer définitivement vos données dans une application ou l'ensemble de votre compte directement depuis cette page.",
       howTo: {
-        title: "Comment demander la suppression de compte et de données ?",
+        title: "Vous ne pouvez pas vous connecter ?",
         intro:
-          "Pour demander la suppression de votre compte et de toutes les données associées, veuillez envoyer un e-mail à l'adresse ci-dessous. Assurez-vous d'inclure l'adresse e-mail ou le nom d'utilisateur utilisé lors de votre inscription.",
+          "Si vous ne pouvez pas vous connecter avec votre compte Google, envoyez votre demande de suppression par e-mail à l'adresse ci-dessous. Indiquez l'adresse e-mail utilisée lors de votre inscription afin que nous puissions retrouver votre compte.",
         emailBoxTitle: "Envoyez votre demande à :",
         email: "help@kuyucu.dev",
         emailSubject: "Demande de suppression de compte et donnees",
@@ -2840,7 +2840,7 @@ export const authContent: AuthContentData = {
       },
       whatDeleted: {
         title: "Quelles données seront supprimées ?",
-        intro: "Après traitement de votre demande, les données suivantes seront définitivement supprimées de nos systèmes :",
+        intro: "Lorsque vous supprimez votre compte, les données suivantes sont définitivement supprimées de nos systèmes :",
         items: [
           "Vos identifiants de compte (adresse e-mail du compte Google, nom d'utilisateur, UID Google OAuth)",
           "Informations de profil et préférences",
@@ -2852,7 +2852,7 @@ export const authContent: AuthContentData = {
       },
       processingTime: {
         title: "Délai de traitement",
-        text: "Les demandes de suppression sont traitées dans un délai de 30 jours à compter de leur réception. Vous recevrez un e-mail de confirmation une fois votre compte et vos données définitivement supprimés. Veuillez noter que cette action est irréversible.",
+        text: "Les suppressions effectuées sur cette page prennent effet immédiatement. Les demandes envoyées par e-mail sont traitées dans un délai de 30 jours et vous recevrez un e-mail de confirmation une fois la suppression terminée. Veuillez noter que cette action est irréversible.",
       },
       contact: {
         title: "Nous contacter",
@@ -2864,16 +2864,16 @@ export const authContent: AuthContentData = {
     pt: {
       metadata: {
         title: "Exclusão de Conta e Dados - Kerem Kuyucu",
-        description: "Solicite a exclusão de sua conta e dos dados associados dos nossos aplicativos.",
+        description: "Exclua seus dados ou sua conta dos nossos aplicativos entrando com o Google.",
       },
       title: "Exclusão de Conta e Dados",
-      lastUpdated: "Última atualização: 17 de outubro de 2026",
+      lastUpdated: "Última atualização: 27 de dezembro de 2026",
       intro:
-        "Respeitamos o seu direito de controlar seus dados pessoais. Se desejar excluir permanentemente sua conta e todos os dados associados de qualquer um de nossos aplicativos, envie uma solicitação de exclusão seguindo as instruções abaixo.",
+        "Respeitamos o seu direito de controlar seus dados pessoais. Ao entrar com sua conta do Google, você pode excluir permanentemente seus dados de um aplicativo específico ou toda a sua conta diretamente nesta página.",
       howTo: {
-        title: "Como solicitar a exclusão de conta e dados?",
+        title: "Não consegue entrar?",
         intro:
-          "Para solicitar a exclusão da sua conta e de todos os dados associados a ela, envie um e-mail para o endereço abaixo. Certifique-se de incluir o endereço de e-mail ou nome de usuário utilizado no cadastro.",
+          "Se você não conseguir entrar com sua conta do Google, envie sua solicitação de exclusão por e-mail para o endereço abaixo. Certifique-se de incluir o e-mail utilizado no cadastro para que possamos localizar sua conta.",
         emailBoxTitle: "Envie sua solicitação para:",
         email: "help@kuyucu.dev",
         emailSubject: "Solicitacao de exclusao de conta e dados",
@@ -2883,7 +2883,7 @@ export const authContent: AuthContentData = {
       },
       whatDeleted: {
         title: "Quais dados serão excluídos?",
-        intro: "Após o processamento da solicitação, os seguintes dados serão permanentemente removidos de nossos sistemas:",
+        intro: "Ao excluir sua conta, os seguintes dados são permanentemente removidos de nossos sistemas:",
         items: [
           "Suas credenciais de conta (e-mail da conta do Google, nome de usuário, UID do Google OAuth)",
           "Informações de perfil e preferências",
@@ -2895,7 +2895,7 @@ export const authContent: AuthContentData = {
       },
       processingTime: {
         title: "Tempo de processamento",
-        text: "As solicitações de exclusão são processadas em até 30 dias após o recebimento. Você receberá um e-mail de confirmação quando sua conta e seus dados forem excluídos permanentemente. Lembre-se de que esta ação é irreversível.",
+        text: "As exclusões feitas nesta página têm efeito imediato. As solicitações enviadas por e-mail são processadas em até 30 dias, e você receberá um e-mail de confirmação quando a exclusão for concluída. Lembre-se de que esta ação é irreversível.",
       },
       contact: {
         title: "Fale Conosco",
@@ -2907,16 +2907,16 @@ export const authContent: AuthContentData = {
     ru: {
       metadata: {
         title: "Удаление аккаунта и данных - Kerem Kuyucu",
-        description: "Запросите удаление вашей учетной записи и связанных данных из наших приложений.",
+        description: "Удалите свои данные или аккаунт в наших приложениях, войдя через Google.",
       },
       title: "Удаление аккаунта и данных",
-      lastUpdated: "Последнее обновление: 17 октября 2026 г.",
+      lastUpdated: "Последнее обновление: 27 декабря 2026 г.",
       intro:
-        "Мы уважаем ваше право контролировать свои персональные данные. Если вы хотите навсегда удалить свою учетную запись и все связанные данные из любого из наших приложений, отправьте запрос на удаление, следуя инструкциям ниже.",
+        "Мы уважаем ваше право контролировать свои персональные данные. Войдя через аккаунт Google, вы можете прямо на этой странице навсегда удалить свои данные в отдельном приложении или весь аккаунт.",
       howTo: {
-        title: "Как запросить удаление аккаунта и данных?",
+        title: "Не удается войти?",
         intro:
-          "Чтобы запросить удаление вашей учетной записи и всех связанных с ней данных, отправьте электронное письмо по указанному ниже адресу. Обязательно укажите адрес электронной почты или имя пользователя, использованные при регистрации.",
+          "Если вы не можете войти через аккаунт Google, отправьте запрос на удаление по электронной почте на указанный ниже адрес. Обязательно укажите адрес электронной почты, использованный при регистрации, чтобы мы могли найти вашу учетную запись.",
         emailBoxTitle: "Отправьте ваш запрос по адресу:",
         email: "help@kuyucu.dev",
         emailSubject: "Запрос на удаление аккаунта и данных",
@@ -2926,7 +2926,7 @@ export const authContent: AuthContentData = {
       },
       whatDeleted: {
         title: "Какие данные будут удалены?",
-        intro: "После обработки вашего запроса из наших систем будут безвозвратно удалены следующие данные:",
+        intro: "При удалении аккаунта из наших систем безвозвратно удаляются следующие данные:",
         items: [
           "Учетные данные для входа (адрес электронной почты Google, имя пользователя, UID провайдера Google OAuth)",
           "Информация профиля и настройки",
@@ -2938,7 +2938,7 @@ export const authContent: AuthContentData = {
       },
       processingTime: {
         title: "Срок обработки",
-        text: "Запросы на удаление обрабатываются в течение 30 дней с момента получения. Вы получите письмо с подтверждением, как только ваша учетная запись и данные будут удалены навсегда. Обратите внимание, что это действие необратимо.",
+        text: "Удаление на этой странице выполняется сразу. Запросы, отправленные по электронной почте, обрабатываются в течение 30 дней, и после завершения удаления вы получите письмо с подтверждением. Обратите внимание, что это действие необратимо.",
       },
       contact: {
         title: "Связаться с нами",

@@ -4,7 +4,9 @@ import type { Metadata } from "next";
 import { AlertTriangle, ArrowLeft } from "lucide-react";
 import Navbar from "@/app/components/layout/Navbar";
 import FooterComponent from "@/app/components/layout/Footer";
+import AccountDeletionPanel from "@/app/components/auth/AccountDeletionPanel";
 import AuthLangDropdown from "@/app/components/auth/AuthLangDropdown";
+import { accountDeletionContent } from "@/app/data/account-deletion-content";
 import {
   parseAuthSlug,
   getAllAuthSlugs,
@@ -95,7 +97,7 @@ export default async function DynamicAuthPage({ params }: PageProps) {
                     <TosView content={authContent.tos[lang]} lang={lang} />
                   )}
                   {pageSlug === "delete-account" && (
-                    <DeleteAccountView content={authContent["delete-account"][lang]} />
+                    <DeleteAccountView content={authContent["delete-account"][lang]} lang={lang} />
                   )}
                 </div>
               </article>
@@ -518,14 +520,22 @@ function TosView({ content, lang }: { content: TosContent; lang: AuthLang }) {
   );
 }
 
-function DeleteAccountView({ content }: { content: DeleteAccountContent }) {
+function DeleteAccountView({
+  content,
+  lang,
+}: {
+  content: DeleteAccountContent;
+  lang: AuthLang;
+}) {
   const { howTo, whatDeleted, processingTime, contact } = content;
 
   return (
     <>
       <p>{content.intro}</p>
 
-      {/* How to request */}
+      <AccountDeletionPanel strings={accountDeletionContent[lang]} />
+
+      {/* E-mail fallback for users who cannot sign in */}
       <div>
         <h2 className="text-xl font-bold mb-3 text-md-on-surface">
           {howTo.title}
