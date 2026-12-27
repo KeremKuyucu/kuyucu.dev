@@ -8,6 +8,8 @@ export interface Project {
   platform: ProjectPlatform;
   isNew?: boolean;
   isDeveloping?: boolean;
+  /** The store page only opens for testers, so its link is not shown. */
+  isClosedBeta?: boolean;
   isPrivate?: boolean;
   title: string;
   description?: string;

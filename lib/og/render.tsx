@@ -685,10 +685,13 @@ export async function renderProjectOgImage(
 
   const title = truncateText(category.info.name, 28);
   const description = truncateText(category.info.description, 145);
-  const githubPath = extractGithubPath(primaryProject?.githubLink);
+  const githubPath = primaryProject?.isPrivate
+    ? null
+    : extractGithubPath(primaryProject?.githubLink);
   const repoSegment = githubPath ? githubPath.split("/")[2] : slug;
   const liveHost = extractHostname(primaryProject?.viewLink);
-  const hasPlayStore = Boolean(primaryProject?.playStoreLink);
+  const hasPlayStore =
+    Boolean(primaryProject?.playStoreLink) && !primaryProject?.isClosedBeta;
   const platformLabel = primaryProject
     ? formatPlatformLabel(primaryProject.platform, lang)
     : lang === "tr"

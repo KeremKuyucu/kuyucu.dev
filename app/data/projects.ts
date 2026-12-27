@@ -22,6 +22,11 @@ export const categoryInfoEN: { [key: string]: CategoryInfo } = {
     slug: "okey-defteri",
     description: "Mobile score tracker and tile calculator for Okey 101.",
   },
+  Kese: {
+    name: "Kese",
+    slug: "kese",
+    description: "Personal finance app for expenses, subscriptions and budgets, in closed beta.",
+  },
   DiscordStorage: {
     name: "DiscordStorage",
     slug: "discordstorage",
@@ -54,6 +59,11 @@ export const categoryInfoTR: { [key: string]: CategoryInfo } = {
     name: "Okey Defteri",
     slug: "okey-defteri",
     description: "Okey 101 için mobil skor takip ve el sonu taş hesaplama uygulaması.",
+  },
+  Kese: {
+    name: "Kese",
+    slug: "kese",
+    description: "Harcama, abonelik ve bütçe takibi için kapalı betadaki kişisel finans uygulaması.",
   },
   DiscordStorage: {
     name: "DiscordStorage",
@@ -152,6 +162,30 @@ export const projectsByCategoryEN: { [key: string]: Project[] } = {
       viewLink: "https://okey.kuyucu.dev",
       playStoreLink:
         "https://play.google.com/store/apps/details?id=com.keremkuyucu.okey_defteri",
+    },
+  ],
+  Kese: [
+    {
+      imageUrl: "/imgs/projects/kese.jpg",
+      altText: "Kese home, analysis and budget screens",
+      platform: "mobile",
+      isPrivate: true,
+      isClosedBeta: true,
+      title: "Kese",
+      description:
+        "Android app that tracks expenses, subscriptions and budgets, and reads bank statements on the phone.",
+      longDescription:
+        "A personal finance app in closed beta; its interface is in Turkish. It reads PDF or Excel statements from İş Bankası, Enpara and Papara on the device, so the file never leaves the phone. It also adjusts past spending for inflation (CPI) to show whether prices rose or you spent more. Records are kept locally and work offline, with optional Supabase sync.",
+      features: [
+        "On-device bank statement import",
+        "Inflation-adjusted (CPI) comparison",
+        "Subscription renewals & budgets",
+        "Offline-first with Supabase sync",
+      ],
+      techStack: ["Flutter", "Dart", "Supabase"],
+      githubLink: "https://github.com/KeremKuyucu/kese",
+      playStoreLink:
+        "https://play.google.com/store/apps/details?id=dev.kuyucu.kese",
     },
   ],
   DiscordStorage: [
@@ -301,6 +335,30 @@ export const projectsByCategoryTR: { [key: string]: Project[] } = {
         "https://play.google.com/store/apps/details?id=com.keremkuyucu.okey_defteri",
     },
   ],
+  Kese: [
+    {
+      imageUrl: "/imgs/projects/kese.jpg",
+      altText: "Kese ana sayfa, analiz ve bütçe ekranları",
+      platform: "mobile",
+      isPrivate: true,
+      isClosedBeta: true,
+      title: "Kese",
+      description:
+        "Harcama, abonelik ve bütçe takibi yapan, banka ekstresini telefonda okuyan Android uygulaması.",
+      longDescription:
+        "Kapalı beta aşamasında bir kişisel finans uygulaması. İş Bankası, Enpara ve Papara'nın PDF veya Excel ekstrelerini cihazda okuyor, dosya telefondan çıkmıyor. Geçmiş harcamaları TÜFE'ye göre düzelterek zam mı geldiğini, yoksa daha çok mu harcadığını gösteriyor. Kayıtlar telefonda tutuluyor ve internetsiz çalışıyor, istenirse Supabase ile eşitleniyor.",
+      features: [
+        "Cihazda banka ekstresi okuma",
+        "Enflasyona (TÜFE) göre karşılaştırma",
+        "Abonelik yenilemeleri ve bütçeler",
+        "Çevrimdışı çalışma ve Supabase eşitleme",
+      ],
+      techStack: ["Flutter", "Dart", "Supabase"],
+      githubLink: "https://github.com/KeremKuyucu/kese",
+      playStoreLink:
+        "https://play.google.com/store/apps/details?id=dev.kuyucu.kese",
+    },
+  ],
   DiscordStorage: [
     {
       imageUrl: "/imgs/projects/discordstorage.png",
@@ -431,6 +489,7 @@ const PROJECT_IMAGE_SIZES: Record<string, { width: number; height: number }> = {
   "/imgs/projects/copilotbutton.jpg": { width: 1376, height: 768 },
   "/imgs/projects/akilli-termostat.png": { width: 1280, height: 800 },
   "/imgs/projects/okeydefteri.jpg": { width: 1920, height: 1080 },
+  "/imgs/projects/kese.jpg": { width: 1920, height: 1080 },
   "/imgs/projects/discordstorage.png": { width: 899, height: 708 },
   "/imgs/projects/discordstorageshare.png": { width: 1024, height: 640 },
   "/imgs/projects/egl-yillik.png": { width: 1024, height: 640 },

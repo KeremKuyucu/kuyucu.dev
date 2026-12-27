@@ -103,7 +103,7 @@ const ProjectDetailClient: React.FC<ProjectDetailClientProps> = ({
             <div className="space-y-6">
               {projects.map((project, index) => {
                 const ghData = getGhData(project.githubLink);
-                const isPrivate = ghData?.isPrivate ?? project.isPrivate;
+                const isPrivate = project.isPrivate || ghData?.isPrivate;
                 const resolvedSrc = imageErrors[index]
                   ? fallbackImage
                   : project.imageUrl;
@@ -206,7 +206,7 @@ const ProjectDetailClient: React.FC<ProjectDetailClientProps> = ({
                       {ghData &&
                         (ghData.stars > 0 ||
                           ghData.forks > 0 ||
-                          ghData.lastCommit) && (
+                          ghData.pushedAt) && (
                           <div className="mt-6 flex flex-wrap items-center gap-4 text-xs text-md-on-surface-variant">
                             {ghData.stars > 0 && (
                               <span className="inline-flex items-center gap-1">
@@ -220,7 +220,7 @@ const ProjectDetailClient: React.FC<ProjectDetailClientProps> = ({
                                 {ghData.forks}
                               </span>
                             )}
-                            {ghData.lastCommit && (
+                            {ghData.pushedAt && (
                               <span className="inline-flex items-center gap-1">
                                 <Clock className="w-3.5 h-3.5" aria-hidden="true" />
                                 {t.lastCommit}: {ghData.lastCommit}
@@ -278,7 +278,7 @@ const ProjectDetailClient: React.FC<ProjectDetailClientProps> = ({
                           </>
                         )}
 
-                        {project.playStoreLink && (
+                        {project.playStoreLink && !project.isClosedBeta && (
                           <a
                             href={project.playStoreLink}
                             target="_blank"
@@ -289,6 +289,12 @@ const ProjectDetailClient: React.FC<ProjectDetailClientProps> = ({
                             <span>Google Play</span>
                             <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
                           </a>
+                        )}
+
+                        {project.isClosedBeta && (
+                          <span className="inline-flex items-center h-11 px-5 rounded-full bg-md-secondary-container text-sm font-medium text-md-on-secondary-container">
+                            {t.badges.closedBeta}
+                          </span>
                         )}
 
                         {isPrivate && (

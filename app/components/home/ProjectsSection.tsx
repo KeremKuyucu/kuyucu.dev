@@ -49,7 +49,7 @@ const ExpressiveProjectCard: React.FC<ExpressiveProjectCardProps> = ({
   const t = translations[lang].projects;
   const detailHref =
     lang === "tr" ? `/tr/projects/${categorySlug}` : `/projects/${categorySlug}`;
-  const isPrivate = ghData?.isPrivate ?? project.isPrivate;
+  const isPrivate = project.isPrivate || ghData?.isPrivate;
 
   const isWide = layout === "wide";
   const imageSizes =
@@ -150,7 +150,7 @@ const ExpressiveProjectCard: React.FC<ExpressiveProjectCardProps> = ({
           </div>
         )}
 
-        {ghData && (ghData.stars > 0 || ghData.forks > 0 || ghData.lastCommit) && (
+        {ghData && (ghData.stars > 0 || ghData.forks > 0 || ghData.pushedAt) && (
           <div className="mt-4 flex flex-wrap items-center gap-3 text-xs text-md-on-surface-variant">
             {ghData.stars > 0 && (
               <span className="inline-flex items-center gap-1">
@@ -164,7 +164,7 @@ const ExpressiveProjectCard: React.FC<ExpressiveProjectCardProps> = ({
                 {ghData.forks}
               </span>
             )}
-            {ghData.lastCommit && (
+            {ghData.pushedAt && (
               <span>
                 {t.lastCommit}: {ghData.lastCommit}
               </span>
@@ -201,7 +201,7 @@ const ExpressiveProjectCard: React.FC<ExpressiveProjectCardProps> = ({
           </div>
 
           <div className="flex flex-wrap items-center gap-1.5">
-            {project.playStoreLink && (
+            {project.playStoreLink && !project.isClosedBeta && (
               <a
                 href={project.playStoreLink}
                 target="_blank"
@@ -222,6 +222,12 @@ const ExpressiveProjectCard: React.FC<ExpressiveProjectCardProps> = ({
               >
                 {t.github}
               </a>
+            )}
+
+            {project.isClosedBeta && (
+              <span className="inline-flex items-center h-9 px-3 rounded-full bg-md-secondary-container text-xs font-medium text-md-on-secondary-container">
+                {t.badges.closedBeta}
+              </span>
             )}
 
             {isPrivate && (
@@ -309,7 +315,7 @@ const FeaturedProject: React.FC<Omit<ExpressiveProjectCardProps, "layout">> = ({
                 <ExternalLink className="w-4 h-4" aria-hidden="true" />
               </a>
             )}
-            {project.playStoreLink && (
+            {project.playStoreLink && !project.isClosedBeta && (
               <a
                 href={project.playStoreLink}
                 target="_blank"
@@ -374,6 +380,11 @@ const ProjectsSection: React.FC<ProjectsSectionProps> = ({ lang = "en" }) => {
   ): { spanClass: string; layout: "large" | "medium" | "wide" } => {
     if (total === 5) {
       return index < 2
+        ? { spanClass: "md:col-span-3", layout: "large" }
+        : { spanClass: "md:col-span-2", layout: "medium" };
+    }
+    if (total === 7) {
+      return index < 4
         ? { spanClass: "md:col-span-3", layout: "large" }
         : { spanClass: "md:col-span-2", layout: "medium" };
     }
@@ -442,7 +453,7 @@ const ProjectsSection: React.FC<ProjectsSectionProps> = ({ lang = "en" }) => {
           />
         )}
 
-        {/* Bento grid: 2 + 3 for five cards, 3 per row otherwise */}
+        {/* Bento grid: 2 + 3 for five cards, 2 + 2 + 3 for seven, 3 per row otherwise */}
         <div className="grid grid-cols-1 md:grid-cols-6 gap-4">
           {displayedProjects.map(({ project, categorySlug }, index) => {
             const { spanClass, layout } = getBentoConfig(

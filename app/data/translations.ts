@@ -47,6 +47,7 @@ export interface TranslationDictionary {
     badges: {
       new: string;
       developing: string;
+      closedBeta: string;
       archived: string;
       private: string;
     };
@@ -132,6 +133,7 @@ export const translations: Record<Language, TranslationDictionary> = {
       badges: {
         new: "New",
         developing: "In progress",
+        closedBeta: "Closed beta",
         archived: "Archived",
         private: "Private",
       },
@@ -242,6 +244,7 @@ export const translations: Record<Language, TranslationDictionary> = {
       badges: {
         new: "Yeni",
         developing: "Geliştiriliyor",
+        closedBeta: "Kapalı beta",
         archived: "Arşiv",
         private: "Gizli",
       },
