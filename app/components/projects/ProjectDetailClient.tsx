@@ -151,9 +151,21 @@ const ProjectDetailClient: React.FC<ProjectDetailClientProps> = ({
                         <h2 className="text-2xl sm:text-3xl font-bold text-md-on-surface">
                           {project.title}
                         </h2>
-                        <span className="shrink-0 px-3 py-1 rounded-full text-xs font-bold bg-md-secondary-container text-md-on-secondary-container">
-                          {t.filters[project.platform]}
-                        </span>
+                        <div className="flex flex-wrap justify-end gap-1.5">
+                          {project.isNew && (
+                            <span className="px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap bg-md-showcase-pill-active text-md-showcase-pill-active-on">
+                              {t.badges.new}
+                            </span>
+                          )}
+                          {project.isDeveloping && (
+                            <span className="px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap bg-md-showcase-pill text-md-showcase-pill-on">
+                              {t.badges.developing}
+                            </span>
+                          )}
+                          <span className="px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap bg-md-secondary-container text-md-on-secondary-container">
+                            {t.filters[project.platform]}
+                          </span>
+                        </div>
                       </div>
 
                       {project.description && (

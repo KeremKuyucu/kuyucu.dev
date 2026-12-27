@@ -87,6 +87,21 @@ const ExpressiveProjectCard: React.FC<ExpressiveProjectCardProps> = ({
           isWide ? "lg:col-span-6" : ""
         }`}
       >
+        {(project.isNew || project.isDeveloping) && (
+          <div className="absolute top-3.5 left-3.5 z-10 flex gap-1.5">
+            {project.isNew && (
+              <span className="px-3 py-1 rounded-full text-[11px] font-bold bg-md-showcase-pill-active text-md-showcase-pill-active-on">
+                {t.badges.new}
+              </span>
+            )}
+            {project.isDeveloping && (
+              <span className="px-3 py-1 rounded-full text-[11px] font-bold bg-md-showcase-pill text-md-showcase-pill-on">
+                {t.badges.developing}
+              </span>
+            )}
+          </div>
+        )}
+
         <span className="absolute top-3.5 right-3.5 z-10 px-3 py-1 rounded-full text-[11px] font-bold bg-md-showcase-pill text-md-showcase-pill-on">
           {t.filters[project.platform]}
         </span>
