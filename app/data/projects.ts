@@ -123,8 +123,8 @@ export const projectsByCategoryEN: { [key: string]: Project[] } = {
   ],
   AkilliTermostat: [
     {
-      imageUrl: "/imgs/projects/akilli-termostat.png",
-      altText: "Illustration: the original thermostat and an ESP32 sending the same 433 MHz signal to a boiler",
+      imageUrl: "/imgs/projects/smart-thermostat.jpg",
+      altText: "Smart Thermostat circuit diagram: an ESP32 with a DHT11 sensor, a 433 MHz transmitter, a button and three LEDs",
       platform: "hardware",
       title: "Smart Thermostat",
       description:
@@ -296,8 +296,8 @@ export const projectsByCategoryTR: { [key: string]: Project[] } = {
   ],
   AkilliTermostat: [
     {
-      imageUrl: "/imgs/projects/akilli-termostat.png",
-      altText: "Çizim: orijinal termostat ve ESP32, kombiye aynı 433 MHz sinyalini gönderiyor",
+      imageUrl: "/imgs/projects/akilli-termostat.jpg",
+      altText: "Akıllı Termostat devre şeması: ESP32, DHT11 sensörü, 433 MHz verici, buton ve üç LED",
       platform: "hardware",
       title: "Akıllı Termostat",
       description:
@@ -491,7 +491,8 @@ export const getAllProjectGithubRepos = (): string[] => {
 const PROJECT_IMAGE_SIZES: Record<string, { width: number; height: number }> = {
   "/imgs/projects/geogame.jpg": { width: 1920, height: 1080 },
   "/imgs/projects/copilotbutton.jpg": { width: 1920, height: 1080 },
-  "/imgs/projects/akilli-termostat.png": { width: 1280, height: 800 },
+  "/imgs/projects/akilli-termostat.jpg": { width: 1920, height: 1080 },
+  "/imgs/projects/smart-thermostat.jpg": { width: 1920, height: 1080 },
   "/imgs/projects/okeydefteri.jpg": { width: 1920, height: 1080 },
   "/imgs/projects/kese.jpg": { width: 1920, height: 1080 },
   "/imgs/projects/discordstorage.jpg": { width: 1920, height: 1080 },
