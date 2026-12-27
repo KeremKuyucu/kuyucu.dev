@@ -110,12 +110,12 @@ export const projectsByCategoryEN: { [key: string]: Project[] } = {
       description:
         "C++20 Win32 system tray utility that remaps the Windows Copilot key to multi-tap mic, media, and custom actions.",
       longDescription:
-        "Native Windows utility written in C++20 using Win32 APIs. Intercepts the Copilot key (LWin + LShift + F23 / VK_LAUNCH_APP1) via a low-level keyboard hook (WH_KEYBOARD_LL) without leaking Win or Shift to the Start Menu or breaking standard shortcuts. Maps 1–4 taps and press-and-hold gestures to MicMute, PushToTalk, media controls, LockScreen, or CustomApp, shows a persistent mic-mute overlay, supports portable mode, and compiles all settings directly via Config.hpp.",
+        "Native Windows utility written in C++20 using Win32 APIs. Intercepts the Copilot key (LWin + LShift + F23 / VK_LAUNCH_APP1) via a low-level keyboard hook (WH_KEYBOARD_LL) without leaking Win or Shift to the Start Menu or breaking standard shortcuts. Maps 1–4 taps and press-and-hold gestures to MicMute, PushToTalk, media controls, LockScreen, or CustomApp, shows a persistent mic-mute overlay, and compiles all settings directly via Config.hpp.",
       features: [
         "C++20 Win32 system tray app",
         "Low-level hook without Win/Shift leak",
         "1–4 taps & hold gesture actions",
-        "Persistent mic-mute overlay & portable mode",
+        "Persistent mic-mute overlay",
       ],
       techStack: ["C++", "Win32 API", "Windows"],
       githubLink: "https://github.com/KeremKuyucu/copilot-button",
@@ -283,12 +283,12 @@ export const projectsByCategoryTR: { [key: string]: Project[] } = {
       description:
         "Windows Copilot tuşunu çoklu tıklama ile mikrofon, medya ve özel eylemlere dönüştüren C++20 Win32 sistem tepsisi aracı.",
       longDescription:
-        "Win32 API ile C++20'de yazılmış yerel Windows aracı. Copilot tuşunu (LWin + LShift + F23 / VK_LAUNCH_APP1) düşük seviyeli klavye kancası (WH_KEYBOARD_LL) ile yakalayarak Başlat Menüsüne Win/Shift sızıntısını önler ve standart kısayolları bozmaz. 1–4 tıklama ve basılı tutma hareketlerine MicMute, PushToTalk, medya kontrolleri, LockScreen veya CustomApp atar; mikrofon susturma göstergesi, taşınabilir mod ve Config.hpp üzerinden derleme zamanı yapılandırma sunar.",
+        "Win32 API ile C++20'de yazılmış yerel Windows aracı. Copilot tuşunu (LWin + LShift + F23 / VK_LAUNCH_APP1) düşük seviyeli klavye kancası (WH_KEYBOARD_LL) ile yakalayarak Başlat Menüsüne Win/Shift sızıntısını önler ve standart kısayolları bozmaz. 1–4 tıklama ve basılı tutma hareketlerine MicMute, PushToTalk, medya kontrolleri, LockScreen veya CustomApp atar; mikrofon susturma göstergesi ve Config.hpp üzerinden derleme zamanı yapılandırma sunar.",
       features: [
         "C++20 Win32 sistem tepsisi uygulaması",
         "Win/Shift sızıntısı önleyen düşük seviyeli hook",
         "1–4 tıklama ve basılı tutma eylemleri",
-        "Kalıcı mikrofon göstergesi ve taşınabilir mod",
+        "Kalıcı mikrofon göstergesi",
       ],
       techStack: ["C++", "Win32 API", "Windows"],
       githubLink: "https://github.com/KeremKuyucu/copilot-button",
