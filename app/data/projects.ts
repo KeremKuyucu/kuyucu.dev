@@ -192,7 +192,7 @@ export const projectsByCategoryEN: { [key: string]: Project[] } = {
   ],
   DiscordStorage: [
     {
-      imageUrl: "/imgs/projects/discordstorage.png",
+      imageUrl: "/imgs/projects/discordstorage.jpg",
       altText: "DiscordStorage Flutter client",
       platform: "desktop",
       title: "DiscordStorage",
@@ -230,7 +230,7 @@ export const projectsByCategoryEN: { [key: string]: Project[] } = {
   ],
   EglYillik: [
     {
-      imageUrl: "/imgs/projects/egl-yillik.png",
+      imageUrl: "/imgs/projects/egl-yillik.jpg",
       altText: "EGL Yıllık web application",
       platform: "web",
       title: "EGL Yıllık",
@@ -365,7 +365,7 @@ export const projectsByCategoryTR: { [key: string]: Project[] } = {
   ],
   DiscordStorage: [
     {
-      imageUrl: "/imgs/projects/discordstorage.png",
+      imageUrl: "/imgs/projects/discordstorage.jpg",
       altText: "DiscordStorage Flutter istemcisi",
       platform: "desktop",
       title: "DiscordStorage",
@@ -403,7 +403,7 @@ export const projectsByCategoryTR: { [key: string]: Project[] } = {
   ],
   EglYillik: [
     {
-      imageUrl: "/imgs/projects/egl-yillik.png",
+      imageUrl: "/imgs/projects/egl-yillik.jpg",
       altText: "EGL Yıllık web uygulaması",
       platform: "web",
       title: "EGL Yıllık",
@@ -490,13 +490,13 @@ export const getAllProjectGithubRepos = (): string[] => {
 /** Intrinsic pixel sizes, so next/image can reserve the right space. */
 const PROJECT_IMAGE_SIZES: Record<string, { width: number; height: number }> = {
   "/imgs/projects/geogame.jpg": { width: 1920, height: 1080 },
-  "/imgs/projects/copilotbutton.jpg": { width: 1376, height: 768 },
+  "/imgs/projects/copilotbutton.jpg": { width: 1920, height: 1080 },
   "/imgs/projects/akilli-termostat.png": { width: 1280, height: 800 },
   "/imgs/projects/okeydefteri.jpg": { width: 1920, height: 1080 },
   "/imgs/projects/kese.jpg": { width: 1920, height: 1080 },
-  "/imgs/projects/discordstorage.png": { width: 899, height: 708 },
+  "/imgs/projects/discordstorage.jpg": { width: 1920, height: 1080 },
   "/imgs/projects/discordstorageshare.png": { width: 1024, height: 640 },
-  "/imgs/projects/egl-yillik.png": { width: 1024, height: 640 },
+  "/imgs/projects/egl-yillik.jpg": { width: 1920, height: 1080 },
 };
 
 export const getProjectImageSize = (src: string) =>
