@@ -133,7 +133,7 @@ export const projectsByCategoryEN: { [key: string]: Project[] } = {
   ],
   OkeyDefteri: [
     {
-      imageUrl: "/imgs/projects/okeydefteri.png",
+      imageUrl: "/imgs/projects/okeydefteri.jpg",
       altText: "Okey Defteri mobile interface",
       platform: "mobile",
       title: "Okey Defteri",
@@ -280,7 +280,7 @@ export const projectsByCategoryTR: { [key: string]: Project[] } = {
   ],
   OkeyDefteri: [
     {
-      imageUrl: "/imgs/projects/okeydefteri.png",
+      imageUrl: "/imgs/projects/okeydefteri.jpg",
       altText: "Okey Defteri mobil arayüzü",
       platform: "mobile",
       title: "Okey Defteri",
@@ -430,7 +430,7 @@ const PROJECT_IMAGE_SIZES: Record<string, { width: number; height: number }> = {
   "/imgs/projects/geogame.jpg": { width: 1920, height: 1080 },
   "/imgs/projects/copilotbutton.jpg": { width: 1376, height: 768 },
   "/imgs/projects/akilli-termostat.png": { width: 1280, height: 800 },
-  "/imgs/projects/okeydefteri.png": { width: 1024, height: 972 },
+  "/imgs/projects/okeydefteri.jpg": { width: 1920, height: 1080 },
   "/imgs/projects/discordstorage.png": { width: 899, height: 708 },
   "/imgs/projects/discordstorageshare.png": { width: 1024, height: 640 },
   "/imgs/projects/egl-yillik.png": { width: 1024, height: 640 },
