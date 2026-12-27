@@ -171,6 +171,8 @@ export const projectsByCategoryEN: { [key: string]: Project[] } = {
       platform: "mobile",
       isPrivate: true,
       isClosedBeta: true,
+      isNew: true;
+      isDeveloping: true;
       title: "Kese",
       description:
         "Android app that tracks expenses, subscriptions and budgets, and reads bank statements on the phone.",
@@ -342,6 +344,8 @@ export const projectsByCategoryTR: { [key: string]: Project[] } = {
       platform: "mobile",
       isPrivate: true,
       isClosedBeta: true,
+      isNew: true;
+      isDeveloping: true;
       title: "Kese",
       description:
         "Harcama, abonelik ve bütçe takibi yapan, banka ekstresini telefonda okuyan Android uygulaması.",
