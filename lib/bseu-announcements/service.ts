@@ -1,7 +1,7 @@
 import { randomUUID } from "crypto";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { fetchSourceAnnouncements } from "./scraper";
-import { sendBseuAnnouncementEmail, sendBseuDiscordEmbed } from "./notify";
+import { sendBseuAnnouncementEmail } from "./notify";
 import type {
     BseuAnnouncementItem,
     BseuAnnouncementLogRow,
@@ -22,8 +22,6 @@ const SETTINGS_ID = "default";
 
 const DEFAULT_SETTINGS: BseuSettingsRow = {
     id: SETTINGS_ID,
-    discord_enabled: true,
-    discord_role_id: "1582670221867614300",
     email_enabled: true,
     email_recipients: [],
     last_checked_at: null,
@@ -62,28 +60,8 @@ function areAnnouncementListsEqual(
     return true;
 }
 
-export function mergeKnownIds(
-    currentIds: string[],
-    prevIds: string[],
-    excludedIds?: Set<string>,
-): string[] {
-    const excluded = excludedIds ?? new Set<string>();
-    const merged: string[] = [];
-    const seen = new Set<string>();
-
-    for (const annId of currentIds) {
-        if (!excluded.has(annId) && !seen.has(annId)) {
-            merged.push(annId);
-            seen.add(annId);
-        }
-    }
-    for (const annId of prevIds) {
-        if (!excluded.has(annId) && !seen.has(annId)) {
-            merged.push(annId);
-            seen.add(annId);
-        }
-    }
-    return merged.slice(0, MAX_KNOWN_IDS);
+export function mergeKnownIds(currentIds: string[], prevIds: string[]): string[] {
+    return Array.from(new Set([...currentIds, ...prevIds])).slice(0, MAX_KNOWN_IDS);
 }
 
 export function normalizeEmailRecipients(raw: unknown): BseuEmailRecipient[] {
@@ -143,7 +121,6 @@ export function isMissingTableError(err: unknown): boolean {
 
 export function getBseuEnvStatus(): BseuEnvStatus {
     return {
-        discordWebhookConfigured: Boolean((process.env.BSEU_DISCORD_WEBHOOK_URL || "").trim()),
         resendConfigured: Boolean((process.env.RESEND_API_KEY || "").trim()),
         cronSecretConfigured: Boolean((process.env.CRON_SECRET || "").trim()),
     };
@@ -156,8 +133,6 @@ function normalizeSettingsRow(row: Record<string, unknown>): BseuSettingsRow {
 
     return {
         id: typeof row.id === "string" ? row.id : SETTINGS_ID,
-        discord_enabled: row.discord_enabled !== undefined ? Boolean(row.discord_enabled) : true,
-        discord_role_id: typeof row.discord_role_id === "string" ? row.discord_role_id : "",
         email_enabled: row.email_enabled !== undefined ? Boolean(row.email_enabled) : true,
         email_recipients: normalizeEmailRecipients(row.email_recipients),
         last_checked_at: typeof row.last_checked_at === "string" ? row.last_checked_at : null,
@@ -193,7 +168,6 @@ function normalizeSourceRow(row: Record<string, unknown>): BseuSourceRow {
         url: String(row.url || ""),
         color: typeof row.color === "string" && row.color.trim() ? row.color.trim() : "#2563EB",
         enabled: row.enabled !== undefined ? Boolean(row.enabled) : true,
-        discord_enabled: row.discord_enabled !== undefined ? Boolean(row.discord_enabled) : true,
         email_enabled: row.email_enabled !== undefined ? Boolean(row.email_enabled) : true,
         known_ids: knownIds,
         latest_items: latestItems,
@@ -214,7 +188,6 @@ function normalizeLogRow(row: Record<string, unknown>): BseuAnnouncementLogRow {
         title: String(row.title || ""),
         date_label: String(row.date_label || ""),
         url: String(row.url || ""),
-        notified_discord: Boolean(row.notified_discord),
         notified_emails: Array.isArray(row.notified_emails)
             ? row.notified_emails.filter((e): e is string => typeof e === "string")
             : [],
@@ -332,11 +305,9 @@ export async function runBseuAnnouncementCheck(options?: {
     const allNewAnnouncements: BseuEnrichedAnnouncement[] = [];
     const emailEligibleAnnouncements: BseuEnrichedAnnouncement[] = [];
 
-    const discordSentMap = new Map<string, boolean>();
     const emailSentMap = new Map<string, Set<string>>();
     const logKey = (srcId: string, annId: string) => `${srcId}::${annId}`;
 
-    let totalDiscordSent = 0;
     let totalEmailSent = 0;
 
     // Fetch all enabled sources in parallel
@@ -368,8 +339,6 @@ export async function runBseuAnnouncementCheck(options?: {
                 status: "error",
                 fetched_count: 0,
                 new_count: 0,
-                discord_sent: 0,
-                discord_failed: 0,
                 error: errMsg,
             });
             sourceUpdates.push({
@@ -396,8 +365,6 @@ export async function runBseuAnnouncementCheck(options?: {
                 status: "initial",
                 fetched_count: items.length,
                 new_count: 0,
-                discord_sent: 0,
-                discord_failed: 0,
             });
             sourceUpdates.push({
                 id: source.id,
@@ -423,70 +390,23 @@ export async function runBseuAnnouncementCheck(options?: {
                 color: source.color,
             }));
 
-        const failedDiscordIds = new Set<string>();
-        let discordSent = 0;
-        let discordFailed = 0;
-
-        const shouldSendDiscord =
-            notify && !dryRun && settings.discord_enabled && source.discord_enabled;
-
-        for (let j = 0; j < newItems.length; j++) {
-            const ann = newItems[j];
-            const key = logKey(ann.source_id, ann.id);
+        for (const ann of newItems) {
             allNewAnnouncements.push(ann);
-
-            if (shouldSendDiscord) {
-                const res = await sendBseuDiscordEmbed(ann, settings.discord_role_id);
-                if (res.success) {
-                    discordSent++;
-                    totalDiscordSent++;
-                    discordSentMap.set(key, true);
-                } else {
-                    discordFailed++;
-                    failedDiscordIds.add(ann.id);
-                    discordSentMap.set(key, false);
-                    errors.push(
-                        `[Discord - ${source.name}] #${ann.id}: ${res.error || "Gönderilemedi"}`,
-                    );
-                }
-                if (j < newItems.length - 1) {
-                    await sleep(350);
-                }
-            } else {
-                discordSentMap.set(key, false);
-            }
 
             if (notify && !dryRun && settings.email_enabled && source.email_enabled) {
                 emailEligibleAnnouncements.push(ann);
             }
         }
 
-        const nextKnownIds = mergeKnownIds(currentIds, source.known_ids, failedDiscordIds);
-        const nextLatestItems =
-            failedDiscordIds.size > 0
-                ? source.latest_items
-                : items.length > 0
-                  ? items.slice(0, 5)
-                  : source.latest_items;
-
-        const nextStatus: "ok" | "error" = discordFailed > 0 ? "error" : "ok";
-        const nextError =
-            discordFailed > 0
-                ? `${discordFailed} Discord bildirimi başarısız oldu.`
-                : null;
+        const nextKnownIds = mergeKnownIds(currentIds, source.known_ids);
+        const nextLatestItems = items.length > 0 ? items.slice(0, 5) : source.latest_items;
 
         sourceResults.push({
             source_id: source.id,
             source_name: source.name,
-            status: nextStatus,
+            status: "ok",
             fetched_count: items.length,
             new_count: newItems.length,
-            discord_sent: discordSent,
-            discord_failed: discordFailed,
-            error:
-                discordFailed > 0
-                    ? `${discordFailed} Discord bildirimi gönderilemedi (bir sonraki kontrolde yeniden denenecek).`
-                    : undefined,
         });
 
         const knownIdsChanged = !areStringArraysEqual(nextKnownIds, source.known_ids);
@@ -494,20 +414,18 @@ export async function runBseuAnnouncementCheck(options?: {
             nextLatestItems,
             source.latest_items,
         );
-        const statusChanged =
-            source.last_status !== nextStatus || (source.last_error ?? null) !== nextError;
+        const statusChanged = source.last_status !== "ok" || source.last_error !== null;
         const needsSourceUpdate =
             knownIdsChanged ||
             latestItemsChanged ||
             statusChanged ||
-            nextStatus === "error" ||
             !source.last_checked_at;
 
         if (needsSourceUpdate) {
             const payload: Record<string, unknown> = {
                 last_checked_at: checkedAt,
-                last_status: nextStatus,
-                last_error: nextError,
+                last_status: "ok",
+                last_error: null,
                 updated_at: checkedAt,
             };
             if (knownIdsChanged) {
@@ -600,7 +518,6 @@ export async function runBseuAnnouncementCheck(options?: {
                     title: ann.title,
                     date_label: ann.date,
                     url: ann.url,
-                    notified_discord: Boolean(discordSentMap.get(key)),
                     notified_emails: Array.from(emailSentMap.get(key) ?? []),
                     detected_at: checkedAt,
                 };
@@ -645,7 +562,6 @@ export async function runBseuAnnouncementCheck(options?: {
         checked_at: checkedAt,
         checked_sources: enabledSources.length,
         new_announcements_count: allNewAnnouncements.length,
-        discord_sent_count: totalDiscordSent,
         email_sent_count: totalEmailSent,
         new_announcements: allNewAnnouncements,
         sources: sourceResults,

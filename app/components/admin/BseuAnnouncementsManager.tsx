@@ -6,7 +6,6 @@ import {
     AlertTriangle,
     Bell,
     Check,
-    CheckCircle2,
     Clock,
     Copy,
     ExternalLink,
@@ -23,7 +22,6 @@ import {
     Trash2,
     UserPlus,
     X,
-    XCircle,
 } from "lucide-react";
 import { getAuthHeaders } from "@/lib/auth-headers";
 import { useConfirm } from "./ConfirmDialog";
@@ -41,15 +39,12 @@ interface BseuAnnouncementsManagerProps {
 }
 
 const DEFAULT_ENV_STATUS: BseuEnvStatus = {
-    discordWebhookConfigured: false,
     resendConfigured: false,
     cronSecretConfigured: false,
 };
 
 const DEFAULT_SETTINGS: BseuSettingsRow = {
     id: "default",
-    discord_enabled: true,
-    discord_role_id: "",
     email_enabled: true,
     email_recipients: [],
     last_checked_at: null,
@@ -119,13 +114,11 @@ export default function BseuAnnouncementsManager({
     const [envStatus, setEnvStatus] = useState<BseuEnvStatus>(DEFAULT_ENV_STATUS);
 
     const [settings, setSettings] = useState<BseuSettingsRow>(DEFAULT_SETTINGS);
-    const [roleIdInput, setRoleIdInput] = useState("");
     const [sources, setSources] = useState<BseuSourceRow[]>([]);
     const [logs, setLogs] = useState<BseuAnnouncementLogRow[]>([]);
 
     // Action states
     const [isRunningCheck, setIsRunningCheck] = useState(false);
-    const [isTestingDiscord, setIsTestingDiscord] = useState(false);
     const [isSavingSettings, setIsSavingSettings] = useState(false);
     const [testingEmailId, setTestingEmailId] = useState<string | null>(null);
     const [showCronInfo, setShowCronInfo] = useState(false);
@@ -145,7 +138,6 @@ export default function BseuAnnouncementsManager({
         url: "",
         color: "#2563EB",
         enabled: true,
-        discord_enabled: true,
         email_enabled: true,
     });
     const [isSavingSource, setIsSavingSource] = useState(false);
@@ -154,7 +146,6 @@ export default function BseuAnnouncementsManager({
     const [logSearch, setLogSearch] = useState("");
     const [logSourceFilter, setLogSourceFilter] = useState("all");
     const [resendLog, setResendLog] = useState<BseuAnnouncementLogRow | null>(null);
-    const [resendDiscord, setResendDiscord] = useState(true);
     const [resendEmails, setResendEmails] = useState<string[]>([]);
     const [isResending, setIsResending] = useState(false);
 
@@ -176,7 +167,6 @@ export default function BseuAnnouncementsManager({
                 setEnvStatus(data.envStatus || DEFAULT_ENV_STATUS);
                 const nextSettings: BseuSettingsRow = data.settings || DEFAULT_SETTINGS;
                 setSettings(nextSettings);
-                setRoleIdInput(nextSettings.discord_role_id || "");
                 setSources(Array.isArray(data.sources) ? data.sources : []);
                 setLogs(Array.isArray(data.logs) ? data.logs : []);
             } catch {
@@ -219,7 +209,6 @@ export default function BseuAnnouncementsManager({
                 }
                 const updated: BseuSettingsRow = data.settings;
                 setSettings(updated);
-                setRoleIdInput(updated.discord_role_id || "");
                 if (successMessage) toast.success(successMessage);
                 return true;
             } catch {
@@ -252,7 +241,7 @@ export default function BseuAnnouncementsManager({
                 );
             } else if ((data.new_announcements_count ?? 0) > 0) {
                 toast.success(
-                    `${data.new_announcements_count} yeni duyuru bulundu (${data.discord_sent_count ?? 0} Discord, ${data.email_sent_count ?? 0} e-posta).`,
+                    `${data.new_announcements_count} yeni duyuru bulundu (${data.email_sent_count ?? 0} e-posta).`,
                 );
             } else {
                 toast.success("Kontrol tamamlandı: yeni duyuru yok.");
@@ -262,27 +251,6 @@ export default function BseuAnnouncementsManager({
             toast.error("Bağlantı hatası: kontrol tamamlanamadı.");
         } finally {
             setIsRunningCheck(false);
-        }
-    };
-
-    const handleTestDiscord = async () => {
-        setIsTestingDiscord(true);
-        try {
-            const res = await fetch("/api/admin/bseu-announcements", {
-                method: "POST",
-                headers: getAuthHeaders(authToken, { "Content-Type": "application/json" }),
-                body: JSON.stringify({ action: "test_discord" }),
-            });
-            const data = await res.json();
-            if (!res.ok || !data.success) {
-                toast.error(data.error || "Discord test mesajı gönderilemedi.");
-                return;
-            }
-            toast.success("Discord test bildirimi gönderildi.");
-        } catch {
-            toast.error("Discord test isteği başarısız oldu.");
-        } finally {
-            setIsTestingDiscord(false);
         }
     };
 
@@ -396,7 +364,6 @@ export default function BseuAnnouncementsManager({
                 url: source.url,
                 color: source.color,
                 enabled: source.enabled,
-                discord_enabled: source.discord_enabled,
                 email_enabled: source.email_enabled,
             });
         } else {
@@ -407,7 +374,6 @@ export default function BseuAnnouncementsManager({
                 url: "https://www.bilecik.edu.tr/",
                 color: "#2563EB",
                 enabled: true,
-                discord_enabled: true,
                 email_enabled: true,
             });
         }
@@ -446,7 +412,7 @@ export default function BseuAnnouncementsManager({
 
     const handleToggleSourceFlag = async (
         source: BseuSourceRow,
-        field: "enabled" | "discord_enabled" | "email_enabled",
+        field: "enabled" | "email_enabled",
     ) => {
         const nextValue = !source[field];
         setSources((prev) =>
@@ -503,14 +469,13 @@ export default function BseuAnnouncementsManager({
 
     const openResendModal = (log: BseuAnnouncementLogRow) => {
         setResendLog(log);
-        setResendDiscord(settings.discord_enabled);
         setResendEmails(settings.email_recipients.filter((r) => r.enabled).map((r) => r.email));
     };
 
     const handleConfirmResend = async () => {
         if (!resendLog) return;
-        if (!resendDiscord && resendEmails.length === 0) {
-            toast.error("En az Discord veya bir e-posta alıcısı seçin.");
+        if (resendEmails.length === 0) {
+            toast.error("En az bir e-posta alıcısı seçin.");
             return;
         }
         setIsResending(true);
@@ -521,7 +486,6 @@ export default function BseuAnnouncementsManager({
                 body: JSON.stringify({
                     action: "resend_log",
                     id: resendLog.id,
-                    discord: resendDiscord,
                     emails: resendEmails,
                 }),
             });
@@ -640,7 +604,7 @@ export default function BseuAnnouncementsManager({
                         <span>BŞEÜ Duyuru Takipçisi</span>
                     </h1>
                     <p className="mt-1 text-sm text-md-on-surface-variant">
-                        Üniversite duyurularını takip et, Discord&apos;a standart bildirim gönder ve dinamik e-posta listesini yönet.
+                        Üniversite duyurularını takip et ve dinamik e-posta listesini yönet.
                     </p>
                 </div>
 
@@ -664,15 +628,6 @@ export default function BseuAnnouncementsManager({
                         <span>Cron Bilgisi</span>
                     </button>
 
-                    <button
-                        type="button"
-                        onClick={handleTestDiscord}
-                        disabled={isTestingDiscord || !schemaReady}
-                        className="h-10 px-4 rounded-full bg-md-tertiary-container text-md-on-tertiary-container hover:opacity-90 text-sm font-semibold inline-flex items-center gap-2 cursor-pointer transition-opacity disabled:opacity-50"
-                    >
-                        <Bell className={`w-4 h-4 ${isTestingDiscord ? "animate-pulse" : ""}`} />
-                        <span>{isTestingDiscord ? "Gönderiliyor..." : "Discord Testi"}</span>
-                    </button>
 
                     <button
                         type="button"
@@ -700,19 +655,12 @@ export default function BseuAnnouncementsManager({
                 </div>
             )}
 
-            {(!envStatus.discordWebhookConfigured ||
-                !envStatus.resendConfigured ||
-                !envStatus.cronSecretConfigured) && (
+            {(!envStatus.resendConfigured || !envStatus.cronSecretConfigured) && (
                 <div className="p-4 rounded-[20px] bg-md-warning/10 border border-md-warning/30 text-md-on-warning-container flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-medium">
                     <span className="inline-flex items-center gap-1.5 font-bold">
                         <AlertTriangle className="w-4 h-4" />
                         Ortam Değişkeni Durumu:
                     </span>
-                    {!envStatus.discordWebhookConfigured && (
-                        <span>
-                            • <code>BSEU_DISCORD_WEBHOOK_URL</code> tanımlı değil
-                        </span>
-                    )}
                     {!envStatus.resendConfigured && (
                         <span>
                             • <code>RESEND_API_KEY</code> tanımlı değil
@@ -801,7 +749,7 @@ export default function BseuAnnouncementsManager({
             )}
 
             {/* KPI Cards */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div className="p-5 rounded-[24px] bg-md-surface-container flex items-center justify-between">
                     <div>
                         <p className="text-xs font-semibold text-md-on-surface-variant uppercase tracking-wider">
@@ -816,32 +764,6 @@ export default function BseuAnnouncementsManager({
                     </div>
                     <div className="w-11 h-11 rounded-[16px] bg-md-primary-container text-md-on-primary-container flex items-center justify-center">
                         <Globe className="w-5 h-5" />
-                    </div>
-                </div>
-
-                <div className="p-5 rounded-[24px] bg-md-surface-container flex items-center justify-between">
-                    <div>
-                        <p className="text-xs font-semibold text-md-on-surface-variant uppercase tracking-wider">
-                            Discord Durumu
-                        </p>
-                        <p className="mt-1 text-sm font-bold flex items-center gap-1.5">
-                            {settings.discord_enabled && envStatus.discordWebhookConfigured ? (
-                                <span className="text-md-success inline-flex items-center gap-1.5">
-                                    <CheckCircle2 className="w-4 h-4" /> Aktif & Hazır
-                                </span>
-                            ) : !envStatus.discordWebhookConfigured ? (
-                                <span className="text-md-warning inline-flex items-center gap-1.5">
-                                    <AlertTriangle className="w-4 h-4" /> Webhook Eksik
-                                </span>
-                            ) : (
-                                <span className="text-md-on-surface-variant inline-flex items-center gap-1.5">
-                                    <XCircle className="w-4 h-4" /> Devre Dışı
-                                </span>
-                            )}
-                        </p>
-                    </div>
-                    <div className="w-11 h-11 rounded-[16px] bg-md-tertiary-container text-md-on-tertiary-container flex items-center justify-center">
-                        <Bell className="w-5 h-5" />
                     </div>
                 </div>
 
@@ -902,7 +824,7 @@ export default function BseuAnnouncementsManager({
 
             {/* Global Settings + Dynamic Email List */}
             <div className="grid grid-cols-1 xl:grid-cols-12 gap-6">
-                {/* Discord & Global Notification Settings */}
+                {/* Global Notification Settings */}
                 <section className="xl:col-span-4 p-6 rounded-[28px] bg-md-surface-container space-y-5">
                     <div>
                         <h2 className="text-lg font-bold text-md-on-surface flex items-center gap-2">
@@ -910,63 +832,11 @@ export default function BseuAnnouncementsManager({
                             Genel Bildirim Ayarları
                         </h2>
                         <p className="text-xs text-md-on-surface-variant mt-0.5">
-                            Discord standart kanal olarak çalışır; e-posta gönderimi dinamik listeyi kullanır.
+                            E-posta gönderimi dinamik listeyi kullanır.
                         </p>
                     </div>
 
                     <div className="space-y-4">
-                        <label className="flex items-center justify-between gap-3 p-3.5 rounded-[18px] bg-md-surface-container-high cursor-pointer">
-                            <div>
-                                <div className="text-sm font-semibold text-md-on-surface">
-                                    Discord Bildirimleri
-                                </div>
-                                <div className="text-xs text-md-on-surface-variant">
-                                    Yeni duyuruları kanala Embed olarak gönder
-                                </div>
-                            </div>
-                            <input
-                                type="checkbox"
-                                checked={settings.discord_enabled}
-                                disabled={!schemaReady || isSavingSettings}
-                                onChange={(e) =>
-                                    persistSettings({ discord_enabled: e.target.checked })
-                                }
-                                className="w-5 h-5 accent-md-primary cursor-pointer"
-                            />
-                        </label>
-
-                        <div className="space-y-1.5">
-                            <label className="text-xs font-semibold text-md-on-surface-variant">
-                                Discord Rol ID (isteğe bağlı etiket)
-                            </label>
-                            <div className="flex gap-2">
-                                <input
-                                    type="text"
-                                    value={roleIdInput}
-                                    onChange={(e) => setRoleIdInput(e.target.value)}
-                                    placeholder="Örn: 1582670221867614300"
-                                    disabled={!schemaReady}
-                                    className="flex-1 h-10 px-3.5 rounded-[14px] bg-md-surface-container-high text-sm text-md-on-surface font-mono focus:outline-none focus:ring-2 focus:ring-md-primary"
-                                />
-                                <button
-                                    type="button"
-                                    disabled={!schemaReady || isSavingSettings}
-                                    onClick={() =>
-                                        persistSettings(
-                                            { discord_role_id: roleIdInput.trim() },
-                                            "Discord ayarları kaydedildi.",
-                                        )
-                                    }
-                                    className="h-10 px-4 rounded-full bg-md-primary text-md-on-primary text-xs font-bold cursor-pointer hover:opacity-90 disabled:opacity-50"
-                                >
-                                    Kaydet
-                                </button>
-                            </div>
-                            <p className="text-xs text-md-on-surface-variant">
-                                Boş bırakılırsa rol etiketi atılmaz.
-                            </p>
-                        </div>
-
                         <label className="flex items-center justify-between gap-3 p-3.5 rounded-[18px] bg-md-surface-container-high cursor-pointer">
                             <div>
                                 <div className="text-sm font-semibold text-md-on-surface">
@@ -1221,7 +1091,7 @@ export default function BseuAnnouncementsManager({
                             İzlenen BŞEÜ Kaynakları
                         </h2>
                         <p className="text-xs text-md-on-surface-variant mt-0.5">
-                            Her kaynak için aktiflik, Discord ve e-posta gönderimini ayrı ayrı açıp kapatabilirsin.
+                            Her kaynak için aktiflik ve e-posta gönderimini ayrı ayrı açıp kapatabilirsin.
                         </p>
                     </div>
                     <button
@@ -1353,19 +1223,6 @@ export default function BseuAnnouncementsManager({
                                         <button
                                             type="button"
                                             onClick={() =>
-                                                handleToggleSourceFlag(src, "discord_enabled")
-                                            }
-                                            className={`px-2.5 py-1 rounded-full font-bold cursor-pointer ${
-                                                src.discord_enabled
-                                                    ? "bg-md-tertiary-container text-md-on-tertiary-container"
-                                                    : "bg-md-surface-container text-md-on-surface-variant"
-                                            }`}
-                                        >
-                                            Discord: {src.discord_enabled ? "Açık" : "Kapalı"}
-                                        </button>
-                                        <button
-                                            type="button"
-                                            onClick={() =>
                                                 handleToggleSourceFlag(src, "email_enabled")
                                             }
                                             className={`px-2.5 py-1 rounded-full font-bold cursor-pointer ${
@@ -1477,16 +1334,6 @@ export default function BseuAnnouncementsManager({
                                         </a>
 
                                         <div className="flex flex-wrap items-center gap-2 text-xs">
-                                            <span
-                                                className={`inline-flex items-center gap-1 font-semibold ${
-                                                    log.notified_discord
-                                                        ? "text-md-success "
-                                                        : "text-md-on-surface-variant"
-                                                }`}
-                                            >
-                                                <Bell className="w-3 h-3" />
-                                                Discord: {log.notified_discord ? "Gönderildi" : "Yok"}
-                                            </span>
                                             <span
                                                 className={`inline-flex items-center gap-1 font-semibold ${
                                                     log.notified_emails.length > 0
@@ -1663,20 +1510,6 @@ export default function BseuAnnouncementsManager({
                                 <label className="inline-flex items-center gap-2 cursor-pointer">
                                     <input
                                         type="checkbox"
-                                        checked={sourceForm.discord_enabled}
-                                        onChange={(e) =>
-                                            setSourceForm((prev) => ({
-                                                ...prev,
-                                                discord_enabled: e.target.checked,
-                                            }))
-                                        }
-                                        className="accent-md-primary"
-                                    />
-                                    <span>Discord</span>
-                                </label>
-                                <label className="inline-flex items-center gap-2 cursor-pointer">
-                                    <input
-                                        type="checkbox"
                                         checked={sourceForm.email_enabled}
                                         onChange={(e) =>
                                             setSourceForm((prev) => ({
@@ -1736,15 +1569,6 @@ export default function BseuAnnouncementsManager({
                             <strong>{resendLog.title}</strong>
                         </p>
 
-                        <label className="flex items-center gap-2.5 p-3 rounded-[14px] bg-md-surface-container cursor-pointer text-sm">
-                            <input
-                                type="checkbox"
-                                checked={resendDiscord}
-                                onChange={(e) => setResendDiscord(e.target.checked)}
-                                className="w-4 h-4 accent-md-primary"
-                            />
-                            <span>Discord kanalına gönder</span>
-                        </label>
 
                         <div className="space-y-2">
                             <div className="text-xs font-semibold text-md-on-surface-variant">

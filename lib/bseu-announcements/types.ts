@@ -24,8 +24,6 @@ export type BseuRunStatus = "ok" | "partial" | "error";
 
 export interface BseuSettingsRow {
     id: string;
-    discord_enabled: boolean;
-    discord_role_id: string;
     email_enabled: boolean;
     email_recipients: BseuEmailRecipient[];
     last_checked_at: string | null;
@@ -40,7 +38,6 @@ export interface BseuSourceRow {
     url: string;
     color: string;
     enabled: boolean;
-    discord_enabled: boolean;
     email_enabled: boolean;
     known_ids: string[];
     latest_items: BseuAnnouncementItem[];
@@ -59,13 +56,11 @@ export interface BseuAnnouncementLogRow {
     title: string;
     date_label: string;
     url: string;
-    notified_discord: boolean;
     notified_emails: string[];
     detected_at: string;
 }
 
 export interface BseuEnvStatus {
-    discordWebhookConfigured: boolean;
     resendConfigured: boolean;
     cronSecretConfigured: boolean;
 }
@@ -85,8 +80,6 @@ export interface BseuSourceCheckResult {
     status: "ok" | "error" | "initial";
     fetched_count: number;
     new_count: number;
-    discord_sent: number;
-    discord_failed: number;
     error?: string;
 }
 
@@ -97,7 +90,6 @@ export interface BseuRunResult {
     checked_at: string;
     checked_sources: number;
     new_announcements_count: number;
-    discord_sent_count: number;
     email_sent_count: number;
     new_announcements: BseuEnrichedAnnouncement[];
     sources: BseuSourceCheckResult[];

@@ -2,7 +2,6 @@ import { NextResponse } from "next/server";
 import { validateSession, extractAuthToken } from "@/lib/server-utils";
 import { createAdminClient } from "@/lib/supabase/admin";
 import {
-    getAllSources,
     getBseuDashboardData,
     isMissingTableError,
     normalizeEmailRecipients,
@@ -10,8 +9,6 @@ import {
 } from "@/lib/bseu-announcements/service";
 import {
     sendBseuAnnouncementEmail,
-    sendBseuDiscordEmbed,
-    sendBseuDiscordTestEmbed,
     sendBseuTestEmail,
 } from "@/lib/bseu-announcements/notify";
 import type { BseuEnrichedAnnouncement } from "@/lib/bseu-announcements/types";
@@ -68,7 +65,7 @@ export async function GET(request: Request) {
 }
 
 // -----------------------------------------------------------------------------
-// POST: Run check, test Discord/email, add source, resend log notification
+// POST: Run check, test email, add source, resend log notification
 // -----------------------------------------------------------------------------
 export async function POST(request: Request) {
     const token = extractAuthToken(request);
@@ -86,18 +83,6 @@ export async function POST(request: Request) {
                 dryRun: Boolean(body.dryRun),
             });
             return NextResponse.json({ ...result }, { status: result.errors.length === 0 ? 200 : 207 });
-        }
-
-        if (action === "test_discord") {
-            const sources = await getAllSources();
-            const res = await sendBseuDiscordTestEmbed(sources);
-            if (!res.success) {
-                return NextResponse.json(
-                    { success: false, error: res.error || "Discord test mesajı gönderilemedi." },
-                    { status: 502 },
-                );
-            }
-            return NextResponse.json({ success: true });
         }
 
         if (action === "test_email") {
@@ -125,8 +110,6 @@ export async function POST(request: Request) {
             const url = typeof body.url === "string" ? body.url.trim() : "";
             const color = typeof body.color === "string" ? body.color.trim() : "#2563EB";
             const enabled = body.enabled !== undefined ? Boolean(body.enabled) : true;
-            const discordEnabled =
-                body.discord_enabled !== undefined ? Boolean(body.discord_enabled) : true;
             const emailEnabled =
                 body.email_enabled !== undefined ? Boolean(body.email_enabled) : true;
             const sortOrder =
@@ -169,7 +152,6 @@ export async function POST(request: Request) {
                     url,
                     color,
                     enabled,
-                    discord_enabled: discordEnabled,
                     email_enabled: emailEnabled,
                     sort_order: sortOrder,
                     updated_at: now,
@@ -192,7 +174,6 @@ export async function POST(request: Request) {
 
         if (action === "resend_log") {
             const logId = typeof body.id === "string" ? body.id.trim() : "";
-            const sendDiscord = Boolean(body.discord);
             const rawEmails = Array.isArray(body.emails) ? body.emails : [];
             const targetEmails = Array.from(
                 new Set(
@@ -206,9 +187,9 @@ export async function POST(request: Request) {
             if (!logId) {
                 return NextResponse.json({ error: "Log ID zorunludur." }, { status: 400 });
             }
-            if (!sendDiscord && targetEmails.length === 0) {
+            if (targetEmails.length === 0) {
                 return NextResponse.json(
-                    { error: "Discord veya en az bir geçerli e-posta seçilmelidir." },
+                    { error: "En az bir geçerli e-posta seçilmelidir." },
                     { status: 400 },
                 );
             }
@@ -225,18 +206,11 @@ export async function POST(request: Request) {
                 return NextResponse.json({ error: "Duyuru kaydı bulunamadı." }, { status: 404 });
             }
 
-            const [{ data: sourceRow }, { data: settingsRow }] = await Promise.all([
-                supabase
-                    .from("bseu_announcement_sources")
-                    .select("*")
-                    .eq("id", logRow.source_id)
-                    .maybeSingle(),
-                supabase
-                    .from("bseu_announcement_settings")
-                    .select("discord_role_id")
-                    .eq("id", "default")
-                    .maybeSingle(),
-            ]);
+            const { data: sourceRow } = await supabase
+                .from("bseu_announcement_sources")
+                .select("*")
+                .eq("id", logRow.source_id)
+                .maybeSingle();
 
             const enriched: BseuEnrichedAnnouncement = {
                 id: String(logRow.announcement_id),
@@ -250,26 +224,11 @@ export async function POST(request: Request) {
             };
 
             const errors: string[] = [];
-            let discordOk = Boolean(logRow.notified_discord);
             const sentEmailsSet = new Set<string>(
                 Array.isArray(logRow.notified_emails)
                     ? logRow.notified_emails.filter((e: unknown): e is string => typeof e === "string")
                     : [],
             );
-
-            if (sendDiscord) {
-                const dRes = await sendBseuDiscordEmbed(
-                    enriched,
-                    typeof settingsRow?.discord_role_id === "string"
-                        ? settingsRow.discord_role_id
-                        : null,
-                );
-                if (dRes.success) {
-                    discordOk = true;
-                } else {
-                    errors.push(`Discord: ${dRes.error || "Gönderilemedi"}`);
-                }
-            }
 
             for (const email of targetEmails) {
                 const eRes = await sendBseuAnnouncementEmail({
@@ -287,7 +246,6 @@ export async function POST(request: Request) {
             await supabase
                 .from("bseu_announcements_log")
                 .update({
-                    notified_discord: discordOk,
                     notified_emails: updatedEmails,
                 })
                 .eq("id", logId);
@@ -295,7 +253,6 @@ export async function POST(request: Request) {
             return NextResponse.json(
                 {
                     success: errors.length === 0,
-                    notified_discord: discordOk,
                     notified_emails: updatedEmails,
                     errors,
                 },
@@ -326,19 +283,6 @@ export async function PUT(request: Request) {
 
         if (target === "settings") {
             const updateData: Record<string, unknown> = { updated_at: now };
-            if (body.discord_enabled !== undefined) {
-                updateData.discord_enabled = Boolean(body.discord_enabled);
-            }
-            if (body.discord_role_id !== undefined) {
-                const rawRole = String(body.discord_role_id || "").trim();
-                if (rawRole && !/^\d+$/.test(rawRole)) {
-                    return NextResponse.json(
-                        { error: "Discord Rol ID yalnızca rakamlardan oluşmalıdır." },
-                        { status: 400 },
-                    );
-                }
-                updateData.discord_role_id = rawRole;
-            }
             if (body.email_enabled !== undefined) {
                 updateData.email_enabled = Boolean(body.email_enabled);
             }
@@ -391,9 +335,6 @@ export async function PUT(request: Request) {
                 updateData.color = color;
             }
             if (body.enabled !== undefined) updateData.enabled = Boolean(body.enabled);
-            if (body.discord_enabled !== undefined) {
-                updateData.discord_enabled = Boolean(body.discord_enabled);
-            }
             if (body.email_enabled !== undefined) {
                 updateData.email_enabled = Boolean(body.email_enabled);
             }

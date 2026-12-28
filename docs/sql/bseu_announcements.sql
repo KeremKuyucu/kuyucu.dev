@@ -6,8 +6,6 @@
 
 create table if not exists public.bseu_announcement_settings (
     id text primary key default 'default',
-    discord_enabled boolean not null default true,
-    discord_role_id text not null default '1582670221867614300',
     email_enabled boolean not null default true,
     email_recipients jsonb not null default '[]'::jsonb,
     last_checked_at timestamptz,
@@ -26,7 +24,6 @@ create table if not exists public.bseu_announcement_sources (
     url text not null,
     color text not null default '#2563EB',
     enabled boolean not null default true,
-    discord_enabled boolean not null default true,
     email_enabled boolean not null default true,
     known_ids text[] not null default '{}',
     latest_items jsonb not null default '[]'::jsonb,
@@ -52,7 +49,6 @@ create table if not exists public.bseu_announcements_log (
     title text not null,
     date_label text not null default '',
     url text not null,
-    notified_discord boolean not null default false,
     notified_emails text[] not null default '{}',
     detected_at timestamptz not null default now(),
     unique (source_id, announcement_id)
