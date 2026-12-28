@@ -23,7 +23,7 @@ Built with Next.js (App Router), React 19, TypeScript, Tailwind CSS v4, and Supa
     - **Error Logs** — Application error ingestion (`/api/error-logs`) and inspection.
     - **Short Links** — Create and manage `/go/[slug]` redirects.
     - **Uptime Monitor** — Service health checks (`/api/monitor`), scheduled daily via Vercel Cron (`vercel.json`), with email alerts via Resend.
-    - **Log Retention** — `/api/cron/cleanup-logs` runs daily via Vercel Cron and deletes telemetry and error logs older than 90 days.
+    - **Log Retention** — A daily Supabase Cron job (`docs/sql/cleanup_logs.sql`) deletes telemetry and error logs older than 90 days.
 
 ## Tech Stack
 
