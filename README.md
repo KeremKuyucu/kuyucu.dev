@@ -101,7 +101,7 @@ Configure these in `.env.local` for local development (or in your hosting provid
 
 | Variable | Description |
 | --- | --- |
-| `NOTIFY_TOKEN` | Optional: bearer token for `POST /api/bildirim` (Discord) and `POST /api/bildirim?kanal=eposta` (email to `NOTIFICATION_TO_EMAIL`) |
+| `NOTIFY_TOKEN` | Optional: bearer token for `POST /api/bildirim` (Discord) and `POST /api/bildirim?kanal=eposta` (email to `NOTIFICATION_TO_EMAIL`), with an optional file up to 4 MB |
 | `NOTIFY_DISCORD_WEBHOOK_URL` | Optional: Discord channel that `/api/bildirim` posts to |
 | `GITHUB_TOKEN` | GitHub personal access token to avoid unauthenticated rate limits on `/api/github` |
 

@@ -10,6 +10,8 @@ export interface SendEmailOptions {
     html: string;
     text?: string;
     replyTo?: string;
+    attachments?: { filename: string; content: Buffer }[];
+    timeoutMs?: number;
 }
 
 export interface SendEmailResult {
@@ -48,6 +50,8 @@ export async function sendEmail({
     html,
     text,
     replyTo,
+    attachments,
+    timeoutMs = 4_000,
 }: SendEmailOptions): Promise<SendEmailResult> {
     const resendApiKey = (process.env.RESEND_API_KEY || "").trim();
     const defaultTo = (process.env.NOTIFICATION_TO_EMAIL || "").trim();
@@ -80,9 +84,16 @@ export async function sendEmail({
             payload.text = text;
         }
 
+        if (attachments?.length) {
+            payload.attachments = attachments.map(({ filename, content }) => ({
+                filename,
+                content: content.toString("base64"),
+            }));
+        }
+
         const res = await fetch("https://api.resend.com/emails", {
             method: "POST",
-            signal: AbortSignal.timeout(4_000),
+            signal: AbortSignal.timeout(timeoutMs),
             headers: {
                 Authorization: `Bearer ${resendApiKey}`,
                 "Content-Type": "application/json",
