@@ -74,6 +74,8 @@ nav button{font:inherit;color:inherit;background:none;border:0;border-radius:8px
 nav span{min-width:58px;text-align:center;font-variant-numeric:tabular-nums}
 #notes{position:fixed;left:18px;bottom:16px;width:min(620px,calc(100vw - 36px));max-height:46vh;overflow:auto;background:#fff;color:#1d0509;border-radius:12px;padding:18px 22px;font-size:19px;line-height:1.5;box-shadow:0 8px 30px #0006}
 #notes[hidden]{display:none}
+#notes .metin{margin-top:14px;padding-top:12px;border-top:1px solid #1d050933;font-size:16px;color:#5a3a40}
+#notes .metin div+div{margin-top:8px}
 /* uzaktan kumanda */
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#b98a82;margin-right:7px;vertical-align:middle;transition:background .2s,box-shadow .2s}
 .dot.ok{background:#34d399;box-shadow:0 0 0 4px #34d39933}
@@ -125,6 +127,8 @@ body.remote-mode.idle{cursor:auto}
 .ru-title{font-size:21px;line-height:1.2;font-weight:700;color:#ffc96c;margin:0 0 12px}
 .ru-notes{font-size:var(--rfs,21px);line-height:1.52;color:#fff6e5}
 .ru-notes p{font-size:inherit;line-height:inherit;margin:0 0 12px}
+.ru-notes .metin{margin-top:18px;padding-top:14px;border-top:1px solid #ffffff2b;font-size:.82em;line-height:1.5;color:#e7c9aa}
+.ru-notes .metin div+div{margin-top:10px}
 .ru-cue{display:inline-flex;align-items:center;gap:6px;margin:4px 0 12px;padding:8px 12px;border-radius:10px;background:#0a78bd;color:#fff;font-size:max(15px,calc(var(--rfs,21px) * .8));font-weight:700;line-height:1.25}
 .ru-next{margin-top:18px;padding:12px 14px;border-radius:12px;background:#ffffff0d;border:1px solid #ffffff14;color:#e7c9aa;font-size:14px;line-height:1.4}
 .ru-next b{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#ffc96c;margin-bottom:4px}
@@ -338,18 +342,148 @@ body.remote-mode.idle{cursor:auto}
 const SUNAN = "";
 
 const NOTLAR = [
- `Merhaba. Bugün size bir adanın suyunu nasıl ürettiğini anlatacağım. Şu an gökyüzündeyiz. Sunum boyunca yavaş yavaş aşağı, yerin altına ineceğiz ve suyun izini süreceğiz. Konu ekoloji dersi için ilginç, çünkü Singapur suyu kullanıp atmak yerine onu bir döngüye sokmaya çalışıyor. Bakalım bunu ne kadar başarmış ve karşılığında ne ödüyor.`,
- `Singapur çöl değil. Yılda ortalama 2,5 metre yağmur alıyor. Sorun şu: 6,2 milyon insan küçücük bir adada yaşıyor, kilometrekareye 8.332 kişi düşüyor. Doğal gölü, büyük nehri, yeraltı suyu yok. Yani yağmur yağıyor ama saklayacak yer yok. O yüzden dünyanın su stresi en yüksek ülkelerinden biri sayılıyor. Buna yağış paradoksu diyebiliriz: gökten bol su geliyor ama doğanın kendi döngüsü bu kadar kalabalık bir şehri beslemeye yetmiyor.`,
- `Singapur buna tek bir çözümle değil, dört kaynakla cevap veriyor. Kendileri "dört ulusal musluk" diyor: Malezya'dan gelen su, toplanan yağmur, geri kazanılan su yani NEWater ve arıtılan deniz suyu. İlk ikisi havaya bağlı. Kuraklıkta öne çıkanlar son ikisi. Yüzdeler üst sınır, o yüzden toplayınca yüz etmiyor. Şehrin günlük ihtiyacı 2 milyon metreküp, yani 800 olimpik havuz. Üstelik bu ihtiyacın 2065'e kadar neredeyse iki katına çıkması bekleniyor. Hedef, 2060'ta NEWater'ın tek başına ihtiyacın yüzde 55'ine kadarını karşılaması. Not: NEWater tesis sayısı kaynaklara göre 4 ya da 5, sorulursa bunu söyle.`,
- `Malezya ile 1962'de yapılmış bir anlaşma var. Singapur Johor Nehri'nden günde en fazla 250 milyon İngiliz galonu su alabiliyor. Bu üst sınır bugünkü ihtiyacın yüzde 57'si kadar.\n[→ BAS: 2061]\nAma anlaşma 2061'de bitiyor. (Sınıfa sor: Siz olsanız ne yapardınız? 20-30 saniye bekle.) Kuraklık da ayrı risk: anlaşmayı besleyen Linggiu Rezervuarı 2016'da yüzde 20 doluluğa kadar düştü.`,
- `Singapur'un cevabı yerin altında. Evlerde kullanılan su dev bir tünele iniyor. Tünel eğimli, su kendi ağırlığıyla akıyor, bu yüzden aralarda pompa istasyonu gerekmiyor. Yukarıda da yer açılıyor: arıtma altyapısının kapladığı alan 300 hektardan 150 hektara inecek. Doğu kısmı 2008'de bitti, batı kısmının tesisi için hedef 2027. Batıda iki ayrı tünel var: biri evlerin suyu, diğeri sanayinin kirli suyu için. Böylece sanayi atığı temizlenip tekrar kullanılacak suya karışmıyor.`,
- `Tünelden gelen su önce normal biyolojik arıtmadan geçiyor, sonra bu üç aşamaya geliyor.\n[→ BAS: 1] Mikrofiltre, gözle görülen kiri ve bakterileri tutuyor.\n[→ BAS: 2] Ters ozmozda su çok ince bir zardan basınçla geçiriliyor. Tuz, metal ve virüsler geride kalıyor.\n[→ BAS: 3] En son UV ışığı.\nSonuç, Dünya Sağlık Örgütü'nün içme suyu değerlerini karşılıyor. Bakanlık 150 binden fazla test yapıldığını söylüyor. Halkın kabul etmesi için dile de dikkat etmişler: atık su demiyorlar, "kullanılmış su" diyorlar. Bir ayrıntı: suyun yaklaşık dörtte biri yoğun atık olarak ayrılıyor.`,
- `Peki bu suyu kim kullanıyor? En büyük kullanıcı çip fabrikaları. Çipler ultra saf suyla yıkanıyor, tek bir toz parçası bile devreyi bozabiliyor. NEWater zaten çok temiz olduğu için iyi bir başlangıç oluyor. Tek bir plaka için binlerce litre su gidiyor. O yüzden 2024'ten sonra başvuran büyük plaka fabrikalarına en az yüzde 50 geri dönüşüm zorunlu. Yani su fabrikaya bir kez girip çıkmıyor, içeride de dönüyor. Bir de şu var: fabrikalar NEWater kullandıkça içme suyu evlere kalıyor. Not: 7.600-18.900 litre dünya geneli tahmini, Singapur kendi rakamını yayımlamıyor.`,
- `Deniz suyu da arıtılabiliyor, o zaman neden hepsini denizden almıyorlar? Çünkü enerji. İki tarafa da aynı elektriği verelim. (Sınıfa sor: Hangisi daha çok su üretir?)\n[→ BAS: elektrik ver]\nDeniz suyunda 1 metreküp, NEWater'da 3,5 metreküp. Ekoloji açısından suyu geri kazanmanın önce gelmesinin sebebi bu. Yine de deniz suyundan vazgeçmiyorlar, çünkü yağmur yağmasa da deniz hep orada. Araştırmacılar bu 3,5 kilovatsaati 2'ye indirmeye çalışıyor.`,
- `Ama bu sistem bedava değil. Deniz suyunu arıtınca geriye çok tuzlu bir su kalıyor. Dünya ortalamasında 1 litre temiz suya 1,5 litre tuzlu atık düşüyor. Bu su ağır olduğu için dibe çöker ve oradaki canlıları etkileyebilir. Singapur kıyısı için saha ölçümü bulamadım, bunu açıkça söylemek lazım. Elektrik kullanımı da iki yılda 533,6'dan 601,3 gigavatsaate çıktı. Karşı adım olarak bir rezervuarın üstüne 60 megavatlık yüzen güneş santrali kurdular. Bu santral yılda yaklaşık 32 bin ton karbon salımını önlüyor. Yani sorun çözülmüş değil, ama üzerinde çalışıyorlar.`,
- `Her çözüm makine değil. Bishan Parkı'nda düz bir beton kanal vardı. Onu söküp yerine kıvrımlı, doğal bir nehir yaptılar. 2,7 kilometrelik kanal 3,2 kilometrelik nehre dönüştü. Biyoçeşitlilik yüzde 30 arttı, 59 kuş türü kaydedildi. Bu yöntem ucuz ve çoğu şehirde uygulanabilir. Bence sunumun ekolojiye en yakın kısmı da bu, çünkü burada su altyapısı aynı zamanda bir yaşam alanı olmuş.`,
- `Şimdi bütün resme bakalım. Şehir suyu kullanıyor, tünel topluyor, tesis temizliyor, fabrika tekrar kullanıyor. Kurak aylarda bir kısmı rezervuara dönüyor. Yani su düz bir çizgi değil, bir döngü. Her şehir bunu aynen kopyalayamaz: çok para, eksiksiz kanalizasyon gerekiyor ve Singapur'da tarım neredeyse yok. Ama tek kurumla yönetmek ve kanalları doğallaştırmak herkesin alabileceği dersler. Dinlediğiniz için teşekkürler. Sorusu olan var mı?`
+`Singapur nüfusu: 6,2 milyon
+Türkiye nüfusu: 86,1 milyon
+Singapur yüzölçümü: 745 km²
+Türkiye yüzölçümü: yaklaşık 780.000 km²`,
+`Singapur yıllık yağış: 2.534 mm
+Türkiye yıllık yağış: 573 mm
+Singapur 2025 yağışı: 2.985 mm
+Türkiye 2025 yağışı: 415 mm
+Singapur nüfus yoğunluğu: 8.332 kişi/km²
+Türkiye nüfus yoğunluğu: 112 kişi/km²
+İstanbul nüfus yoğunluğu: 2.943 kişi/km²
+Singapur su stresi puanı: 5 / 5`,
+`Günlük su ihtiyacı: 2 milyon m³ (800 olimpik havuz)
+2065 ihtiyacı: bugünün yaklaşık 2 katı
+Malezya'dan su: günde en fazla 1,14 milyon m³
+Yağmur suyu: 17 rezervuar, adanın 2/3'ü
+NEWater: ihtiyacın en fazla %40'ı
+NEWater 2060 hedefi: en fazla %55
+Deniz suyu: 5 tesis, ihtiyacın en fazla %30'u
+NEWater tesis sayısı: 4 (bakanlık) veya 5 (eski PUB verisi)`,
+`Anlaşma: 1962 – 2061
+Günlük kota: 1,14 milyon m³
+Kotanın ihtiyaca oranı: %57
+Malezya'ya ödenen: 1.000 galon ham su için 3 sen
+[→ BAS: 2061]
+Linggiu Rezervuarı en düşük doluluk: %20 (2016)`,
+`1. faz: 48 km, 2008'de bitti
+2. faz tesis hedefi: 2027
+2. faz maliyeti: 6,5 milyar Singapur doları
+Arıtma arazisi: 300 → 150 hektar
+Batı tesisi, ev suyu: 650.000 m³/gün
+Batı tesisi, sanayi suyu: 150.000 m³/gün
+Singapur kanalizasyon oranı: %100
+Türkiye kanalizasyon oranı: %92,8 (belediye nüfusu)
+Türkiye'de arıtma tesisine bağlı nüfus: %76,9`,
+`[→ BAS: 1]
+Mikrofiltre: bulanıklığın %93,4'ü gider
+[→ BAS: 2]
+Ters ozmoz: organik maddenin %99,4'ü gider
+Tuz giderimi: %99'dan fazla
+[→ BAS: 3]
+UV ışığı: kalan bakteri ve virüs
+Organik karbon: 13,4 → 0,08 mg/L
+Geri kazanılan su: yaklaşık %75
+Yoğun atık: yaklaşık %25
+Yapılan test: 150.000'den fazla
+Türkiye arıtılmış atık suyu yeniden kullanma: %5,3
+Türkiye 2030 hedefi: %15
+Türkiye'de arıtmanın amacı: çoğunlukla doğaya vermek
+NEWater'da arıtmanın amacı: tekrar kullanmak`,
+`NEWater'ın en büyük kullanıcısı: çip fabrikaları
+300 mm'lik 1 plaka: 7.600 – 18.900 L (dünya tahmini)
+Zorunlu geri dönüşüm: en az %50 (2024'ten beri)
+Kuralın sınırı: yılda 60.000 m³ ve üzeri
+Kuraldan önceki ortalama: %45 (2018)
+Örnek, TSMC Arizona: 18.000 m³/gün`,
+`Deniz suyu arıtma: 3,5 kWh/m³
+NEWater: 1,0 kWh/m³
+[→ BAS: elektrik ver]
+3,5 kWh ile deniz suyu: 1 m³
+3,5 kWh ile NEWater: 3,5 m³
+Deniz suyu enerji hedefi: 2,0 kWh/m³`,
+`1 L arıtılmış deniz suyu: 1,5 L tuzlu atık (dünya ortalaması)
+Singapur kıyısına etkisi: saha verisi bulunamadı
+Elektrik, 2023: 533,6 GWh
+Elektrik, 2025: 601,3 GWh (+%12,7)
+Tünelin 2. fazı: 6,5 milyar Singapur doları
+Yüzen güneş santrali: 60 MWp
+Önlenen karbon: yılda 32.000 ton`,
+`Beton kanal: 2,7 km
+Doğal nehir: 3,2 km
+Park alanı: 62 hektar
+Biyoçeşitlilik: +%30
+Kuş: 59 tür
+Yusufçuk: 22 tür
+Kır çiçeği: 66 tür`,
+`Singapur kişi başı günlük su, 1994: 176 L
+Singapur kişi başı günlük su, 2025: 141 L (evde kullanılan)
+Singapur 2030 hedefi: 130 L
+Türkiye kişi başı günlük su: 255 L (belediyenin çektiği)
+Singapur su fiyatı: 3,24 Singapur doları/m³
+Singapur'da tarım: yok denecek kadar az
+Türkiye'de tarımın su payı: %77`
 ];
+/* unutursan bakmak için: kısa bilgilerin altında küçük yazıyla çıkar */
+const METIN = [
+`Merhaba. Bugün size bir adanın suyunu nasıl ürettiğini anlatacağım. Singapur çok küçük bir ülke: 745 kilometrekarede 6,2 milyon insan yaşıyor. Türkiye'nin yüzölçümü bunun yaklaşık bin katı.
+Şu an gökyüzündeyiz. Sunum boyunca yerin altına inip suyun izini süreceğiz. Singapur suyu kullanıp atmak yerine bir döngüye sokmaya çalışıyor. Bunu ne kadar başardığına ve karşılığında ne ödediğine bakacağız.`,
+`Singapur çöl değil. Türkiye'nin yaklaşık 4,4 katı yağmur alıyor. Sorun, yağmuru saklayacak yer olmaması: doğal gölü, büyük nehri ve yeraltı suyu yok.
+Üstelik çok kalabalık. Kilometrekareye 8.332 kişi düşüyor, bu İstanbul'un yaklaşık 3 katı. Bu yüzden su stresi en yüksek ülkelerden biri sayılıyor. Buna yağış paradoksu diyebiliriz: gökten bol su geliyor ama şehre yetmiyor.
+Türkiye'de 2025, son 61 yılın en az yağışlı yılı oldu.`,
+`Singapur tek bir çözüme güvenmiyor, dört kaynak kullanıyor. Kendileri buna "dört ulusal musluk" diyor: Malezya'dan gelen su, toplanan yağmur, geri kazanılan su yani NEWater ve arıtılan deniz suyu.
+İlk ikisi havaya bağlı. Kuraklıkta son ikisi öne çıkıyor. Yüzdeler üst sınır olduğu için toplamları 100 etmiyor.
+İhtiyacın 2065'e kadar neredeyse iki katına çıkması bekleniyor.`,
+`Malezya ile 1962'de yapılmış bir anlaşma var. Singapur, Johor Nehri'nden günde en fazla 1,14 milyon metreküp su alabiliyor. Bu, bugünkü ihtiyacın yüzde 57'si kadar. Ama anlaşma 2061'de bitiyor.
+Sınıfa sor: Siz olsanız ne yapardınız?
+Kuraklık da ayrı bir risk. Nehri besleyen Linggiu Rezervuarı'nın doluluğu 2016'da yüzde 20'ye kadar düştü.`,
+`Singapur'un cevabı yerin altında. Evlerde kullanılan su dev bir tünele iniyor. Tünel eğimli olduğu için su kendi ağırlığıyla akıyor, arada pompa istasyonu gerekmiyor.
+Yukarıda da yer açılıyor: arıtma tesislerinin kapladığı alan yarıya inecek.
+Batıda iki ayrı tünel var, biri evlerin suyu, diğeri sanayinin kirli suyu için. Böylece sanayi atığı, tekrar kullanılacak suya karışmıyor.
+Türkiye'de belediyelerde yaşayan her 100 kişiden 93'ü kanalizasyona bağlı. Ama bu suyun toplandığını gösterir, temizlendiğini değil. Atık suyu arıtma tesisine giden kişi sayısı 100'de 77.`,
+`Tünelden gelen su önce normal biyolojik arıtmadan, sonra bu üç aşamadan geçiyor.
+Mikrofiltre bulanıklığı ve bakterileri tutuyor. Ters ozmozda su çok ince bir zardan basınçla geçiriliyor; tuz, metal ve virüsler geride kalıyor. En sonda UV ışığı kalan mikroplara karşı son güvenlik.
+Çıkan su, Dünya Sağlık Örgütü'nün içme suyu değerlerini karşılıyor. Halk kabul etsin diye "atık su" yerine "kullanılmış su" diyorlar.
+Önemli ayrım: Türkiye'de atık su çoğunlukla dereye ya da denize verilebilecek kadar arıtılıyor. NEWater ise bunun üstüne üç aşamadan daha geçiyor ve tekrar kullanılıyor. Türkiye'de arıtılmış atık suyun yalnızca yüzde 5,3'ü yeniden kullanılıyor.
+Singapur da suyun hepsini geri kazanmıyor, bir kısmını arıtıp denize veriyor.`,
+`NEWater'ı en çok çip fabrikaları kullanıyor. Çipler ultra saf suyla yıkanıyor, çünkü tek bir toz parçası bile devreyi bozabiliyor. NEWater zaten çok temiz olduğu için iyi bir başlangıç oluyor.
+Tek bir plaka için binlerce litre su gidiyor. Bu yüzden 2024'ten sonra başvuran büyük plaka fabrikaları suyunun en az yarısını geri dönüştürmek zorunda.
+Fabrikalar NEWater kullandıkça içme suyu evlere kalıyor. Plaka başına su dünya tahmini, Singapur kendi rakamını yayımlamıyor.`,
+`Deniz suyu da arıtılabiliyor. O zaman neden hepsini denizden almıyorlar? Çünkü çok enerji istiyor.
+Sınıfa sor: Aynı elektrikle hangisi daha çok su üretir?
+3,5 kilovatsaatle denizden 1 metreküp, NEWater'dan 3,5 metreküp su çıkıyor. Suyu geri kazanmanın önce gelmesinin sebebi bu.
+Yine de deniz suyundan vazgeçmiyorlar, çünkü yağmur yağmasa da deniz hep orada.`,
+`Bu sistem bedava değil. Deniz suyu arıtılınca geriye çok tuzlu bir su kalıyor. Ağır olduğu için dibe çöküyor ve oradaki canlıları etkileyebiliyor. Singapur kıyısı için saha ölçümü bulamadım, bunu açıkça söylemek lazım.
+Elektrik kullanımı da iki yılda yüzde 12,7 arttı. Buna karşı bir rezervuarın üstüne yüzen güneş santrali kurdular.
+Yani sorun çözülmüş değil, ama üzerinde çalışıyorlar.`,
+`Her çözüm makine değil. Bishan Parkı'nda düz bir beton kanal vardı. Onu kıvrımlı, doğal bir nehre dönüştürdüler. Kıvrıldığı için 500 metre uzadı.
+Biyoçeşitlilik yüzde 30 arttı. Bu yöntem ucuz ve çoğu şehirde uygulanabilir.
+Sunumun ekolojiye en yakın kısmı bu, çünkü su altyapısı aynı zamanda bir yaşam alanı olmuş.`,
+`Şehir suyu kullanıyor, tünel topluyor, tesis temizliyor, fabrika tekrar kullanıyor. Kurak aylarda bir kısmı rezervuara dönüyor. Yani su düz bir çizgi değil, bir döngü.
+İnsanlar da daha az su kullanıyor: kişi başı 176 litreden 141 litreye indi. Türkiye'nin 255 litresi farklı ölçülüyor, şebekedeki kayıplar da içinde.
+Her şehir bunu aynen kopyalayamaz. Çok para ve eksiksiz kanalizasyon gerekiyor, ayrıca Singapur'da tarım neredeyse yok. Türkiye'de ise suyun çoğu tarıma gidiyor. Ama suyu tek kurumla yönetmek ve kanalları doğallaştırmak herkesin alabileceği dersler.
+Dinlediğiniz için teşekkürler. Sorusu olan var mı?`
+];
+/* "etiket: değer" satırında değeri kalın yazar */
+function noteLine(el,line){
+  const i=line.startsWith('[')?-1:line.indexOf(': ');
+  if(i<0){el.textContent=line;return el}
+  const b=el.ownerDocument.createElement('b'); b.textContent=line.slice(i+2);
+  el.append(line.slice(0,i+2),b); return el;
+}
+function fillNotes(box){
+  box.textContent='';
+  NOTLAR[cur].split('\n').forEach(l=>box.append(noteLine(box.ownerDocument.createElement('div'),l)));
+  box.append(noteText(box.ownerDocument));
+}
+function notesTop(){ $('ruBody').scrollTop=0; $('notes').scrollTop=0; if(win&&!win.closed)win.scrollTo(0,0) }
+function noteText(d){
+  const w=d.createElement('div'); w.className='metin';
+  METIN[cur].split('\n').forEach(l=>{const e=d.createElement('div');e.textContent=l;w.append(e)});
+  return w;
+}
 /* kamera: dünya üzerinde sol, üst, genişlik; adım sayısı */
 const CAM = [[1400,150,2000,0],[1700,480,1600,0],[100,-780,5000,0],[0,640,1600,1],[1700,1720,1600,0],[2700,1290,1600,3],[2900,540,1600,0],[4030,560,1600,1],[4350,1290,1600,0],[860,800,1200,0],[0,-150,5200,0]];
 
@@ -499,7 +633,7 @@ function show(){
   if(typeof renderRemote==='function')renderRemote();
   if(typeof broadcastState==='function')broadcastState();
 }
-function jump(i,st=0){ if(i<0||i>=CAM.length)return; if(i!==cur)arrived=performance.now()+(still?0:1300); cur=i; step=st; show() }
+function jump(i,st=0){ if(i<0||i>=CAM.length)return; const yeni=i!==cur; if(yeni)arrived=performance.now()+(still?0:1300); cur=i; step=st; show(); if(yeni)notesTop() }
 function next(){ if(!t0)t0=Date.now(); step<CAM[cur][3]?(step++,show()):jump(cur+1) }
 function prev(){ step>0?(step--,show()):cur>0&&jump(cur-1,CAM[cur-1][3]) }
 function key(e){
@@ -525,16 +659,16 @@ function openNotes(){
   win.document.body.innerHTML='<div id="h"></div><div id="n"></div><div id="x"></div>';
   win.document.title='Konuşmacı notları';
   const c=win.document.createElement('style');
-  c.textContent='body{font:23px/1.5 Bahnschrift,"Segoe UI",sans-serif;margin:0;padding:26px 30px;background:#fff;color:#1d0509}#h{font-size:19px;display:flex;justify-content:space-between;border-bottom:2px solid #1d0509;padding-bottom:10px;margin-bottom:18px}#n{white-space:pre-line}#x{margin-top:22px;font-size:17px;color:#6b4a4f}';
+  c.textContent='body{font:23px/1.5 Bahnschrift,"Segoe UI",sans-serif;margin:0;padding:26px 30px;background:#fff;color:#1d0509}#h{font-size:19px;display:flex;justify-content:space-between;border-bottom:2px solid #1d0509;padding-bottom:10px;margin-bottom:18px}#n div{margin-bottom:8px}#n .metin{margin-top:18px;padding-top:16px;border-top:1px solid #1d050933;font-size:18px;color:#5a3a40}#x{margin-top:22px;font-size:17px;color:#6b4a4f}';
   win.document.head.append(c); win.addEventListener('keydown',key); notes(); win.focus();
 }
 const clock=()=>{const d=t0?Math.floor((Date.now()-t0)/1000):0;return `${Math.floor(d/60)}:${String(d%60).padStart(2,'0')}`};
 function notes(){
-  $('notes').style.whiteSpace='pre-line'; $('notes').textContent=NOTLAR[cur];
+  fillNotes($('notes'));
   if(!win||win.closed)return;
   const d=win.document, g=i=>d.getElementById(i); if(!g('n'))return;
   g('h').textContent=''; const a=d.createElement('span'),b=d.createElement('span'); a.textContent=`Slayt ${cur+1} / ${CAM.length}`+(CAM[cur][3]?`, adım ${step} / ${CAM[cur][3]}`:''); b.id='c'; b.textContent=clock(); g('h').append(a,b);
-  g('n').textContent=NOTLAR[cur];
+  fillNotes(g('n'));
   g('x').textContent='Bu pencerede de ← → tuşları çalışır. Süre ilk ilerlemede başlar.';
 }
 setInterval(()=>{if(win&&!win.closed){const c=win.document.getElementById('c');if(c)c.textContent=clock()}},1000);
@@ -773,11 +907,10 @@ function renderRemote(){
       cue.textContent=trimmed.replace(/^\[|\]$/g,'');
       nEl.append(cue);
     } else {
-      const p=document.createElement('p');
-      p.textContent=trimmed;
-      nEl.append(p);
+      nEl.append(noteLine(document.createElement('p'),trimmed));
     }
   });
+  nEl.append(noteText(document));
   const nxEl=$('ruNext');
   if(cur<total-1){
     nxEl.hidden=false;
