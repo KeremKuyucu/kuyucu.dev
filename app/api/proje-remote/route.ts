@@ -157,7 +157,7 @@ export async function POST(request: NextRequest) {
   else prev.lastPcAt = now;
 
   if (type === "state") {
-    const slide = clampInt(body.slide, 0, 20, prev.slide);
+    const slide = clampInt(body.slide, 0, 60, prev.slide);
     const step = clampInt(body.step, 0, 10, prev.step);
     const t0Raw = Number(body.t0);
     const t0 = Number.isFinite(t0Raw) && t0Raw >= 0 ? Math.floor(t0Raw) : prev.t0;
