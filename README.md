@@ -15,6 +15,8 @@ Built with Next.js (App Router), React 19, TypeScript, Tailwind CSS v4, and Supa
   - Self-service deletion (`/auth/[lang]/delete-account`): users sign in with Google to delete their data in one app or their whole account. To add an app, register it in `app/data/auth-apps.ts` and list its tables in `lib/account/app-data.ts`.
 - **URL Shortener (`/go/[slug]`)**
   - Redirects short slugs to target URLs with click tracking stored in Supabase.
+- **Free Game Alerts (`/api/cron/free-games`)**
+  - Emails `NOTIFICATION_TO_EMAIL` when a new free game appears on Epic Games or Steam, read from the [LootScraper](https://github.com/eikowagenknecht/lootscraper) feeds. Call it hourly from an external scheduler such as cron-job.org (`10 * * * *`) with the `Authorization: Bearer <CRON_SECRET>` header. Run `docs/sql/free_games.sql` first.
 - **Admin Dashboard (`/admin`)**
   - Authenticated workspace (Supabase Auth) featuring:
     - **Overview** — Quick summary across modules.
