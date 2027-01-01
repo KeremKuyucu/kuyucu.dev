@@ -17,6 +17,8 @@ Built with Next.js (App Router), React 19, TypeScript, Tailwind CSS v4, and Supa
   - Redirects short slugs to target URLs with click tracking stored in Supabase.
 - **Free Game Alerts (`/api/cron/free-games`)**
   - Emails `NOTIFICATION_TO_EMAIL` when a new free game appears on Epic Games or Steam, read from the [LootScraper](https://github.com/eikowagenknecht/lootscraper) feeds. Call it hourly from an external scheduler such as cron-job.org (`10 * * * *`) with the `Authorization: Bearer <CRON_SECRET>` header. Run `docs/sql/free_games.sql` first.
+- **CPI Updates (`/api/cron/cpi`)**
+  - Adds the new monthly Turkish consumer price index (2025 = 100) from the Central Bank's [EVDS](https://evds3.tcmb.gov.tr) service to the `cpi_indices` table that Kese reads. Vercel Cron runs it daily on days 3-10 of each month (`vercel.json`). It writes nothing unless the months already stored match EVDS, and emails the result to `NOTIFICATION_TO_EMAIL`.
 - **Admin Dashboard (`/admin`)**
   - Authenticated workspace (Supabase Auth) featuring:
     - **Overview** — Quick summary across modules, read with one database function. Run `docs/sql/admin_overview.sql` first.
@@ -88,6 +90,7 @@ Configure these in `.env.local` for local development (or in your hosting provid
 | Variable | Description |
 | --- | --- |
 | `CRON_SECRET` | Bearer secret authorizing scheduled cron requests (`/api/monitor`, `/api/cron/*`) |
+| `EVDS_API_KEY` | Central Bank of Türkiye EVDS key for `/api/cron/cpi` |
 | `RESEND_API_KEY` | Resend API key for alert emails |
 | `NOTIFICATION_TO_EMAIL` | Default recipient address for alert notifications |
 
