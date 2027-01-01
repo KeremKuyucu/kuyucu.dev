@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { verifyCronSecret } from "@/lib/cron-auth";
-import { escapeHtml, sendEmail } from "@/lib/email";
+import { sendEmail } from "@/lib/email";
+import { emailText, renderEmail } from "@/lib/email-template";
 import { fetchErrorCode, neverConnected } from "@/lib/fetch-errors";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limiter";
 
@@ -128,7 +129,12 @@ async function sendToEmail(message: string, file: File | null) {
     const result = await sendEmail({
         subject,
         text,
-        html: `<div style="font-family:sans-serif;font-size:14px;line-height:1.5;white-space:pre-wrap">${escapeHtml(text)}</div>`,
+        html: renderEmail({
+            title: subject,
+            // A one-line message is already shown in full as the title.
+            contentHtml: text === subject ? "" : emailText(text),
+            footer: "Bildirim servisi, kuyucu.dev",
+        }),
         ...(file && {
             attachments: [
                 { filename: safeFileName(file.name), content: Buffer.from(await file.arrayBuffer()) },

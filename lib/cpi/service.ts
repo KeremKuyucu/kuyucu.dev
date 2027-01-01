@@ -1,4 +1,5 @@
-import { escapeHtml, sendEmail } from "@/lib/email";
+import { sendEmail } from "@/lib/email";
+import { emailText, renderEmail } from "@/lib/email-template";
 import { fetchErrorCode } from "@/lib/fetch-errors";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { expectedPeriod, parseEvds, planCpiUpdate, shiftPeriod, type CpiSeries } from "./plan";
@@ -102,7 +103,11 @@ export async function runCpiUpdate(now = new Date()): Promise<CpiRunResult> {
     if (email) {
         const sent = await sendEmail({
             ...email,
-            html: `<p style="white-space:pre-wrap">${escapeHtml(email.text)}</p>`,
+            html: renderEmail({
+                title: email.subject,
+                contentHtml: emailText(email.text),
+                footer: "TÜFE güncelleyici, kuyucu.dev",
+            }),
             timeoutMs: 10_000,
         });
         if (!sent.success) result.errors.push(`[E-posta] ${sent.error ?? "Gönderilemedi"}`);

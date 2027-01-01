@@ -6,7 +6,7 @@ import {
     recordMonitorResult,
     HealthResult,
 } from '@/lib/monitor/monitor';
-import { sendBatchMonitorAlertEmail } from '@/lib/monitor/email';
+import { sendMonitorAlertEmail } from '@/lib/monitor/email';
 import { validateSession } from '@/lib/server-utils';
 
 export const runtime = 'nodejs';
@@ -107,7 +107,7 @@ export async function GET(req: NextRequest) {
     }
 
     if (failedItems.length > 0) {
-        const emailRes = await sendBatchMonitorAlertEmail(
+        const emailRes = await sendMonitorAlertEmail(
             failedItems.map(({ project, result }) => ({
                 projectName: project.name,
                 projectType: project.type,

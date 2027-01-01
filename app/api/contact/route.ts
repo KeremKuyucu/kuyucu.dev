@@ -1,6 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { escapeHtml, sendEmail } from "@/lib/email";
+import { escapeHtml, formatIstanbulTime, sendEmail } from "@/lib/email";
+import {
+    emailButton,
+    emailCard,
+    emailDetails,
+    emailLink,
+    emailText,
+    renderEmail,
+} from "@/lib/email-template";
 import { checkRateLimit, getClientIp, isLocalhostIp } from "@/lib/rate-limiter";
 import { readJsonBodyWithLimit } from "@/lib/public-api";
 
@@ -133,50 +141,25 @@ export async function POST(request: NextRequest) {
         // --- Option A: Resend Email Notification (Direct to Proton Mail / Inbox) ---
         try {
             const safeMailtoEmail = encodeURIComponent(cleanEmail);
-            const emailHtml = `
-            <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 28px; background-color: #ffffff; border-radius: 18px; border: 1px solid #e5e7eb;">
-                <div style="border-bottom: 2px solid #8b5cf6; padding-bottom: 16px; margin-bottom: 24px;">
-                    <h2 style="color: #111827; margin: 0; font-size: 20px; font-weight: 800;">📨 Web Sitenden Yeni İletişim Mesajı</h2>
-                    <p style="color: #6b7280; font-size: 13px; margin: 4px 0 0 0;">kuyucu.dev üzerinden yeni bir ziyaretçi formu doldurdu</p>
-                </div>
-
-                <table style="width: 100%; border-collapse: collapse; margin-bottom: 24px;">
-                    <tr>
-                        <td style="padding: 8px 0; color: #6b7280; font-size: 13px; width: 110px;"><strong>Gönderen:</strong></td>
-                        <td style="padding: 8px 0; color: #111827; font-size: 14px; font-weight: bold;">${escapeHtml(cleanName)}</td>
-                    </tr>
-                    <tr>
-                        <td style="padding: 8px 0; color: #6b7280; font-size: 13px;"><strong>E-posta:</strong></td>
-                        <td style="padding: 8px 0; color: #8b5cf6; font-size: 14px; font-weight: bold;">
-                            <a href="mailto:${safeMailtoEmail}" style="color: #8b5cf6; text-decoration: none;">${escapeHtml(cleanEmail)}</a>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td style="padding: 8px 0; color: #6b7280; font-size: 13px;"><strong>Konu:</strong></td>
-                        <td style="padding: 8px 0; color: #111827; font-size: 14px; font-weight: 600;">${escapeHtml(cleanSubject)}</td>
-                    </tr>
-                    <tr>
-                        <td style="padding: 8px 0; color: #6b7280; font-size: 13px;"><strong>IP Adresi:</strong></td>
-                        <td style="padding: 8px 0; color: #4b5563; font-size: 13px; font-family: monospace;">${escapeHtml(ipAddress)}</td>
-                    </tr>
-                </table>
-
-                <div style="background-color: #f9fafb; border-radius: 14px; padding: 20px; border-left: 4px solid #8b5cf6; margin-bottom: 24px;">
-                    <p style="color: #6b7280; font-size: 11px; text-transform: uppercase; font-weight: bold; margin: 0 0 8px 0; letter-spacing: 0.5px;">Mesaj:</p>
-                    <p style="color: #1f2937; font-size: 14px; line-height: 1.6; margin: 0; white-space: pre-wrap;">${escapeHtml(cleanMessage)}</p>
-                </div>
-
-                <div style="text-align: center; margin: 28px 0;">
-                    <a href="mailto:${safeMailtoEmail}?subject=Re:%20${encodeURIComponent(cleanSubject)}" style="display: inline-block; background-color: #8b5cf6; color: #ffffff; text-decoration: none; padding: 13px 32px; border-radius: 12px; font-weight: bold; font-size: 14px; box-shadow: 0 4px 12px rgba(139, 92, 246, 0.3);">
-                        ✉️ ${escapeHtml(cleanName)} Kişisine Yanıt Ver
-                    </a>
-                </div>
-
-                <div style="border-top: 1px solid #f3f4f6; padding-top: 16px; text-align: center; color: #9ca3af; font-size: 11px;">
-                    <span>Cihaz: ${escapeHtml(userAgent.slice(0, 100))}</span> • <span>Tarih: ${new Date().toLocaleString("tr-TR", { timeZone: "Europe/Istanbul" })}</span>
-                </div>
-            </div>
-            `;
+            const emailHtml = renderEmail({
+                title: "Yeni iletişim mesajı",
+                intro: "kuyucu.dev iletişim formundan gönderildi.",
+                contentHtml:
+                    emailDetails([
+                        { label: "Gönderen", valueHtml: `<strong>${escapeHtml(cleanName)}</strong>` },
+                        { label: "E-posta", valueHtml: emailLink(`mailto:${safeMailtoEmail}`, cleanEmail) },
+                        { label: "Konu", valueHtml: escapeHtml(cleanSubject) },
+                        { label: "IP adresi", valueHtml: escapeHtml(ipAddress) },
+                        { label: "Cihaz", valueHtml: escapeHtml(userAgent.slice(0, 100)) },
+                    ]) +
+                    `<div style="height: 16px; line-height: 16px;">&nbsp;</div>` +
+                    emailCard(emailText(cleanMessage)) +
+                    emailButton(
+                        `mailto:${safeMailtoEmail}?subject=Re:%20${encodeURIComponent(cleanSubject)}`,
+                        "Yanıtla",
+                    ),
+                footer: `İletişim formu, kuyucu.dev • ${formatIstanbulTime()}`,
+            });
 
             const safeHeaderSubject = sanitizeHeaderValue(cleanSubject);
             const safeHeaderName = sanitizeHeaderValue(cleanName);

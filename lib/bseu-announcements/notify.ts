@@ -1,4 +1,12 @@
 import { sendEmail, escapeHtml, formatIstanbulTime } from "@/lib/email";
+import {
+    EMAIL_COLORS,
+    emailButton,
+    emailCard,
+    emailLink,
+    emailText,
+    renderEmail,
+} from "@/lib/email-template";
 import type { BseuEnrichedAnnouncement } from "./types";
 
 export async function sendBseuAnnouncementEmail(params: {
@@ -17,71 +25,37 @@ export async function sendBseuAnnouncementEmail(params: {
             ? `📢 [BŞEÜ] ${announcements[0].source_name}: ${announcements[0].title.slice(0, 72)}`
             : `📢 [BŞEÜ] ${announcements.length} Yeni Duyuru Yayımlandı`;
 
-    const greeting = recipientName?.trim()
-        ? `Merhaba ${escapeHtml(recipientName.trim())},`
-        : "Merhaba,";
+    const greeting = recipientName?.trim() ? `Merhaba ${recipientName.trim()},` : "Merhaba,";
 
     const cardsHtml = announcements
         .map((ann) => {
-            const safeColor = /^#[0-9a-fA-F]{6}$/.test(ann.color) ? ann.color : "#2563EB";
-            return `
-            <div style="border: 1px solid #e5e7eb; border-left: 4px solid ${safeColor}; border-radius: 12px; padding: 14px 16px; margin-bottom: 12px; background-color: #f9fafb;">
-                <div style="margin-bottom: 6px;">
-                    <span style="display: inline-block; background-color: ${safeColor}; color: #ffffff; font-size: 10px; font-weight: 700; padding: 3px 9px; border-radius: 9999px; letter-spacing: 0.3px;">
-                        ${escapeHtml(ann.source_name)}
-                    </span>
-                    ${
-                        ann.date
-                            ? `<span style="display: inline-block; margin-left: 6px; background-color: #e5e7eb; color: #374151; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 9999px;">
-                        📅 ${escapeHtml(ann.date)}
-                    </span>`
-                            : ""
-                    }
-                </div>
-                <a href="${escapeHtml(ann.url)}" target="_blank" rel="noopener noreferrer" style="color: #111827; font-size: 14px; font-weight: 700; text-decoration: none; line-height: 1.4;">
-                    ${escapeHtml(ann.title)}
-                </a>
-                <div style="margin-top: 6px;">
-                    <a href="${escapeHtml(ann.url)}" target="_blank" rel="noopener noreferrer" style="color: #2563eb; font-size: 12px; font-weight: 600; text-decoration: none;">
-                        Duyuruyu Aç →
-                    </a>
-                </div>
-            </div>`;
+            const color = /^#[0-9a-fA-F]{6}$/.test(ann.color) ? ann.color : EMAIL_COLORS.brand;
+            const source = [ann.source_name, ann.date].filter(Boolean).join(" • ");
+            return emailCard(
+                `<p style="margin: 0 0 4px 0; font-size: 12px; color: ${EMAIL_COLORS.muted};">${escapeHtml(source)}</p>
+            <p style="margin: 0 0 8px 0; font-size: 15px; line-height: 1.4; font-weight: 700;">
+                <a href="${escapeHtml(ann.url)}" style="color: ${EMAIL_COLORS.text}; text-decoration: none;">${escapeHtml(ann.title)}</a>
+            </p>
+            <p style="margin: 0; font-size: 13px;">${emailLink(ann.url, "Duyuruyu aç")}</p>`,
+                color,
+            );
         })
         .join("");
 
-    const html = `
-    <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; max-width: 640px; margin: 0 auto; padding: 28px; background-color: #ffffff; border-radius: 18px; border: 1px solid #e5e7eb;">
-        <div style="border-bottom: 2px solid #2563eb; padding-bottom: 16px; margin-bottom: 20px;">
-            <div style="display: inline-block; background-color: #eff6ff; color: #1d4ed8; font-size: 11px; font-weight: 800; padding: 4px 12px; border-radius: 9999px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px;">
-                📢 BŞEÜ Duyuru Bildirimi
-            </div>
-            <h2 style="color: #111827; margin: 0; font-size: 20px; font-weight: 800;">
-                ${announcements.length} yeni duyuru tespit edildi
-            </h2>
-            <p style="color: #6b7280; font-size: 13px; margin: 6px 0 0 0;">
-                ${greeting} Takip ettiğiniz kaynaklarda yeni içerik yayımlandı.
-            </p>
-        </div>
-
-        <div style="margin-bottom: 20px;">
-            ${cardsHtml}
-        </div>
-
-        <div style="text-align: center; margin: 24px 0 18px 0;">
-            <a href="https://kuyucu.dev/admin?tab=bseu-announcements" style="display: inline-block; background-color: #1d4ed8; color: #ffffff; text-decoration: none; padding: 11px 26px; border-radius: 9999px; font-weight: 700; font-size: 13px;">
-                Yönetim Panelinde Görüntüle
-            </a>
-        </div>
-
-        <div style="border-top: 1px solid #f3f4f6; padding-top: 14px; text-align: center; color: #9ca3af; font-size: 11px;">
-            <span>BŞEÜ Duyuru Takipçisi • kuyucu.dev</span> • <span>${escapeHtml(formattedNow)}</span>
-        </div>
-    </div>
-    `;
+    const html = renderEmail({
+        title: `${announcements.length} yeni BŞEÜ duyurusu`,
+        intro: `${greeting} takip ettiğiniz kaynaklarda yeni içerik yayımlandı.`,
+        contentHtml:
+            cardsHtml +
+            emailButton(
+                "https://kuyucu.dev/admin?tab=bseu-announcements",
+                "Yönetim panelinde görüntüle",
+            ),
+        footer: `BŞEÜ duyuru takipçisi, kuyucu.dev • ${formattedNow}`,
+    });
 
     const textLines = [
-        recipientName?.trim() ? `Merhaba ${recipientName.trim()},` : "Merhaba,",
+        greeting,
         "",
         `${announcements.length} yeni BŞEÜ duyurusu tespit edildi:`,
         "",
@@ -107,39 +81,24 @@ export async function sendBseuTestEmail(
     recipientName?: string,
 ): Promise<{ success: boolean; error?: string }> {
     const formattedNow = formatIstanbulTime();
-    const greeting = recipientName?.trim()
-        ? `Merhaba ${escapeHtml(recipientName.trim())},`
-        : "Merhaba,";
+    const greeting = recipientName?.trim() ? `Merhaba ${recipientName.trim()},` : "Merhaba,";
 
-    const html = `
-    <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; max-width: 560px; margin: 0 auto; padding: 28px; background-color: #ffffff; border-radius: 18px; border: 1px solid #e5e7eb;">
-        <div style="border-bottom: 2px solid #10b981; padding-bottom: 14px; margin-bottom: 18px;">
-            <div style="display: inline-block; background-color: #ecfdf5; color: #047857; font-size: 11px; font-weight: 800; padding: 4px 12px; border-radius: 9999px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px;">
-                ✅ Test Bildirimi
-            </div>
-            <h2 style="color: #111827; margin: 0; font-size: 20px; font-weight: 800;">
-                BŞEÜ Duyuru Takipçisi E-Posta Doğrulaması
-            </h2>
-        </div>
-
-        <p style="color: #374151; font-size: 14px; line-height: 1.6; margin: 0 0 14px 0;">
-            ${greeting} bu e-posta <strong>kuyucu.dev</strong> yönetim panelindeki dinamik duyuru alıcı listesinden test amacıyla gönderilmiştir.
-        </p>
-
-        <p style="color: #6b7280; font-size: 13px; line-height: 1.5; margin: 0 0 20px 0;">
-            Bu adresi alıcı listesinde aktif bıraktığınız sürece seçili BŞEÜ birimlerinde yeni duyuru yayımlandığında özet bildirim alacaksınız.
-        </p>
-
-        <div style="border-top: 1px solid #f3f4f6; padding-top: 14px; text-align: center; color: #9ca3af; font-size: 11px;">
-            <span>BŞEÜ Duyuru Takipçisi • kuyucu.dev</span> • <span>${escapeHtml(formattedNow)}</span>
-        </div>
-    </div>
-    `;
+    const html = renderEmail({
+        title: "BŞEÜ duyuru takipçisi: test e-postası",
+        contentHtml:
+            emailText(
+                `${greeting} bu e-posta kuyucu.dev yönetim panelindeki duyuru alıcı listesinden test amacıyla gönderildi.`,
+            ) +
+            emailText(
+                "Adresiniz alıcı listesinde aktif kaldığı sürece, seçili BŞEÜ birimleri yeni duyuru yayımladığında özet bildirim alırsınız.",
+            ),
+        footer: `BŞEÜ duyuru takipçisi, kuyucu.dev • ${formattedNow}`,
+    });
 
     return sendEmail({
         to,
         subject: "✅ [BŞEÜ Duyuru Takipçisi] Test E-Postası",
         html,
-        text: `${recipientName?.trim() ? `Merhaba ${recipientName.trim()},` : "Merhaba,"}\n\nBu e-posta kuyucu.dev BŞEÜ Duyuru Takipçisi test bildirimi olarak gönderildi.\nTarih: ${formattedNow}`,
+        text: `${greeting}\n\nBu e-posta kuyucu.dev BŞEÜ Duyuru Takipçisi test bildirimi olarak gönderildi.\nTarih: ${formattedNow}`,
     });
 }

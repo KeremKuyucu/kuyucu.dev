@@ -104,7 +104,7 @@ export async function POST(request: Request) {
 
                 // Eğer test başarısız olduysa ve bildirim isteniyorsa e-posta uyarısı gönder
                 if (result.status !== "ok" && send_alert) {
-                    await sendMonitorAlertEmail({
+                    await sendMonitorAlertEmail([{
                         projectName: name || "İzlenen Hedef",
                         projectType: targetType,
                         targetUrl,
@@ -112,7 +112,7 @@ export async function POST(request: Request) {
                         error: result.error,
                         duration: result.duration,
                         timestamp: result.server_time,
-                    });
+                    }]);
                 }
             }
 
