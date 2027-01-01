@@ -209,7 +209,7 @@ export const projectsByCategoryEN: { [key: string]: Project[] } = {
       githubLink: "https://github.com/KeremKuyucu/DiscordStorage",
     },
     {
-      imageUrl: "/imgs/projects/discordstorageshare.png",
+      imageUrl: "/imgs/projects/discordstorageshare.jpg",
       altText: "DiscordStorage-Share web interface",
       platform: "web",
       title: "DiscordStorage-Share",
@@ -381,7 +381,7 @@ export const projectsByCategoryTR: { [key: string]: Project[] } = {
       githubLink: "https://github.com/KeremKuyucu/DiscordStorage",
     },
     {
-      imageUrl: "/imgs/projects/discordstorageshare.png",
+      imageUrl: "/imgs/projects/discordstorageshare.jpg",
       altText: "DiscordStorage-Share web arayüzü",
       platform: "web",
       title: "DiscordStorage-Share",
@@ -494,7 +494,7 @@ const PROJECT_IMAGE_SIZES: Record<string, { width: number; height: number }> = {
   "/imgs/projects/okeydefteri.jpg": { width: 1920, height: 1080 },
   "/imgs/projects/kese.jpg": { width: 1920, height: 1080 },
   "/imgs/projects/discordstorage.jpg": { width: 1920, height: 1080 },
-  "/imgs/projects/discordstorageshare.png": { width: 1024, height: 640 },
+  "/imgs/projects/discordstorageshare.jpg": { width: 1920, height: 1080 },
   "/imgs/projects/egl-yillik.jpg": { width: 1920, height: 1080 },
 };
 
