@@ -23,6 +23,7 @@ const MAX_SUBJECT_LENGTH = 150;
 const MAX_FILE_BYTES = 4 * 1024 * 1024;
 const MAX_MULTIPART_BYTES = MAX_FILE_BYTES + 128 * 1024;
 const FILE_TIMEOUT_MS = 20_000;
+const EMAIL_TIMEOUT_MS = 10_000;
 
 function reply(status: number, error?: string, retryAfter?: number) {
     return NextResponse.json(error ? { error } : { success: true }, {
@@ -135,11 +136,11 @@ async function sendToEmail(message: string, file: File | null) {
             contentHtml: text === subject ? "" : emailText(text),
             footer: "Bildirim servisi, kuyucu.dev",
         }),
+        timeoutMs: file ? FILE_TIMEOUT_MS : EMAIL_TIMEOUT_MS,
         ...(file && {
             attachments: [
                 { filename: safeFileName(file.name), content: Buffer.from(await file.arrayBuffer()) },
             ],
-            timeoutMs: FILE_TIMEOUT_MS,
         }),
     });
     if (result.success) return reply(200);
