@@ -30,7 +30,7 @@ export const categoryInfoEN: { [key: string]: CategoryInfo } = {
   DiscordStorage: {
     name: "DiscordStorage",
     slug: "discordstorage",
-    description: "Windows chunked file storage client and zero-database web sharing module over Discord.",
+    description: "Windows and Android app that stores files on your own Discord server, plus a web module for share links.",
   },
   EglYillik: {
     name: "EGL Yıllık",
@@ -68,7 +68,7 @@ export const categoryInfoTR: { [key: string]: CategoryInfo } = {
   DiscordStorage: {
     name: "DiscordStorage",
     slug: "discordstorage",
-    description: "Discord kanalları üzerinden Windows için parçalı dosya depolama istemcisi ve web paylaşım modülü.",
+    description: "Dosyaları kendi Discord sunucunda saklayan Windows ve Android uygulaması, yanında web paylaşım modülü.",
   },
   EglYillik: {
     name: "EGL Yıllık",
@@ -196,14 +196,14 @@ export const projectsByCategoryEN: { [key: string]: Project[] } = {
       platform: "desktop",
       title: "DiscordStorage",
       description:
-        "Experimental Windows desktop client that splits large files into SHA-256 verified chunks stored across Discord channels.",
+        "Experimental Windows and Android app that turns your own Discord server into a cloud drive with files and folders.",
       longDescription:
-        "Built for Windows 10/11 as a technical experiment around rate-limit handling, retry queues, and chunked binary transfer. Splits files into ~10 MB segments, verifies reassembled files with streaming SHA-256 checksums, protects bot tokens with Windows DPAPI, and supports discordstorage:// deep links.",
+        "Started as a technical experiment around rate limits, retry queues and chunked transfer. It splits large files into ~20 MB parts, checks every download with SHA-256 and resumes interrupted transfers. Setup takes only a bot token, which is encrypted with DPAPI on Windows and the Keystore on Android. Using the same bot on several devices keeps their folders in sync.",
       features: [
-        "Resumable ~10 MB file chunking",
+        "Resumable ~20 MB file chunking",
         "Streaming SHA-256 verification",
-        "Windows DPAPI token encryption",
-        "Windows desktop client",
+        "Folder sync across devices",
+        "Windows & Android apps",
       ],
       techStack: ["Flutter", "Dart"],
       githubLink: "https://github.com/KeremKuyucu/DiscordStorage",
@@ -214,13 +214,13 @@ export const projectsByCategoryEN: { [key: string]: Project[] } = {
       platform: "web",
       title: "DiscordStorage-Share",
       description:
-        "Stateless Next.js web client for sharing and downloading DiscordStorage files directly via message IDs.",
+        "Next.js site that opens DiscordStorage share links and hands the download to the app.",
       longDescription:
-        "Companion web module for DiscordStorage. Resolves and streams uploaded chunk manifests using only Discord message IDs—requiring no external database or temporary file server.",
+        "Companion web module for DiscordStorage. From a Discord message ID alone, it shows the file's name, part count, SHA-256 hash and expiry time, then opens the app to download it. It needs no database and never hosts the files themselves. Links last about 24 hours.",
       features: [
         "Direct message-ID sharing",
         "No external database required",
-        "Browser streaming download",
+        "One-click open in the app",
       ],
       techStack: ["Next.js", "TypeScript", "Tailwind CSS"],
       githubLink: "https://github.com/KeremKuyucu/discordStorage-share",
@@ -368,14 +368,14 @@ export const projectsByCategoryTR: { [key: string]: Project[] } = {
       platform: "desktop",
       title: "DiscordStorage",
       description:
-        "Büyük dosyaları ~10 MB parçalara bölüp SHA-256 doğrulamasıyla Discord kanallarında saklayan deneysel Windows masaüstü istemcisi.",
+        "Kendi Discord sunucunu dosya ve klasörlü bir bulut diske dönüştüren deneysel Windows ve Android uygulaması.",
       longDescription:
-        "Windows 10/11 için rate-limit yönetimi, yeniden deneme kuyrukları ve parçalı dosya aktarımı üzerine teknik bir deney olarak geliştirildi. Dosyaları ~10 MB parçalara bölüp yükler, indirirken streaming SHA-256 ile bütünlüğünü doğrular, bot tokenını Windows DPAPI ile şifreler ve discordstorage:// protokolünü destekler.",
+        "Rate limit yönetimi, yeniden deneme kuyrukları ve parçalı aktarım üzerine teknik bir deney olarak başladı. Büyük dosyaları ~20 MB'lık parçalara bölüyor, her indirmeyi SHA-256 ile doğruluyor ve yarım kalan aktarımlara kaldığı yerden devam ediyor. Kurulum için yalnızca bot tokenı yetiyor; token Windows'ta DPAPI, Android'de Keystore ile şifreleniyor. Aynı botu kullanan cihazların klasörleri eşitleniyor.",
       features: [
-        "Devam ettirilebilir ~10 MB parçalama",
+        "Devam ettirilebilir ~20 MB parçalama",
         "Streaming SHA-256 bütünlük doğrulaması",
-        "Windows DPAPI token şifreleme",
-        "Windows masaüstü istemcisi",
+        "Cihazlar arası klasör eşitleme",
+        "Windows ve Android uygulaması",
       ],
       techStack: ["Flutter", "Dart"],
       githubLink: "https://github.com/KeremKuyucu/DiscordStorage",
@@ -386,13 +386,13 @@ export const projectsByCategoryTR: { [key: string]: Project[] } = {
       platform: "web",
       title: "DiscordStorage-Share",
       description:
-        "DiscordStorage ile yüklenen dosyaların harici veritabanı olmadan mesaj ID üzerinden paylaşılmasını sağlayan Next.js modülü.",
+        "DiscordStorage paylaşım bağlantılarını açan ve indirmeyi uygulamaya devreden Next.js sitesi.",
       longDescription:
-        "DiscordStorage için geliştirilen durumsuz (stateless) web arayüzü. Yüklenmiş dosya manifestlerini yalnızca Discord mesaj ID'si üzerinden çözerek doğrudan tarayıcıdan indirme imkânı verir.",
+        "DiscordStorage'ın web paylaşım modülü. Yalnızca Discord mesaj ID'siyle dosyanın adını, parça sayısını, SHA-256 özetini ve geçerlilik süresini gösteriyor, indirme için uygulamayı açıyor. Veritabanı kullanmıyor, dosyaların kendisini barındırmıyor. Bağlantılar yaklaşık 24 saat geçerli.",
       features: [
         "Mesaj ID ile doğrudan paylaşım",
         "Harici veritabanı gerektirmez",
-        "Tarayıcı üzerinden indirme",
+        "Tek tıkla uygulamada açma",
       ],
       techStack: ["Next.js", "TypeScript", "Tailwind CSS"],
       githubLink: "https://github.com/KeremKuyucu/discordStorage-share",
