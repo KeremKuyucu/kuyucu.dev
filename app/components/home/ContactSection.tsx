@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import {
   AlertCircle,
   ArrowUpRight,
@@ -246,6 +247,16 @@ const ContactSection: React.FC<ContactSectionProps> = ({ lang = "en" }) => {
                     <span>{errorMessage}</span>
                   </div>
                 )}
+
+                <p className="text-xs text-md-on-surface-variant">
+                  {t.privacyNotice}{" "}
+                  <Link
+                    href={`/auth/${lang}/privacy#kuyucu-dev`}
+                    className="font-medium text-md-primary hover:underline"
+                  >
+                    {t.privacyLink}
+                  </Link>
+                </p>
 
                 <button
                   type="submit"

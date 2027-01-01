@@ -222,12 +222,12 @@ export const authContent: AuthContentData = {
   privacy: {
     tr: {
       metadata: {
-        title: "Gizlilik Politikası – Kuyucu Auth",
+        title: "Gizlilik Politikası – Kerem Kuyucu uygulamaları ve web siteleri",
         description:
-          "Kerem Kuyucu ortak kimlik doğrulama hizmetini kullanan tüm uygulamalar için gizlilik politikası.",
+          "GeoGame, Okey Defteri, Kese ve kuyucu.dev dahil Kerem Kuyucu uygulamaları ve web siteleri için gizlilik politikası.",
       },
       title: "Gizlilik Politikası",
-      lastUpdated: "Son Güncelleme: 23 Aralık 2026",
+      lastUpdated: "Son Güncelleme: 1 Ocak 2027",
       intro: [
         "Bu Gizlilik Politikası, Kerem Kuyucu'nun (\"biz\", \"bizim\") tüm uygulamalarını ve web sitelerini kullandığınızda ve ortak kimlik doğrulama hizmetimiz aracılığıyla giriş yaptığınızda kişisel bilgilerinizin nasıl toplandığını, kullanıldığını ve korunduğunu açıklamaktadır.",
         "Bu Gizlilik Politikası, 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) ve Genel Veri Koruma Tüzüğü (GDPR) kapsamında veri sorumlusu olarak aydınlatma yükümlülüğümüzün yerine getirilmesi amacıyla hazırlanmıştır.",
@@ -277,23 +277,7 @@ export const authContent: AuthContentData = {
             },
             {
               label: "Kullanım ve hata bilgileri:",
-              text: "Uygulama sürümü, platform, uygulama açılışı gibi olaylar ve bir hata oluştuğunda hata mesajı ile teknik ayrıntıları. Okey Defteri'nde bu gönderimi ayarlardaki \"Kullanıcı Verisi Gönder\" seçeneğinden kapatabilirsiniz.",
-            },
-            {
-              label: "Bulut kaydı:",
-              text: "Okey Defteri'nde giriş yaptığınızda oyun kayıtlarınız, girdiğiniz oyuncu adları ve puanlar dahil olmak üzere hesabınızla eşitlenir.",
-            },
-            {
-              label: "Kamera (Okey Defteri, Android):",
-              text: "Kamera yalnızca siz taş tarama ekranını açtığınızda, taşların üzerindeki sayıları okumak için kullanılır. Görüntüler Google ML Kit ile cihazınızda işlenir; fotoğraf veya video kaydedilmez ve bize gönderilmez. ML Kit, Google'a görüntü içermeyen teknik performans ve kullanım verileri iletebilir.",
-            },
-            {
-              label: "Reklam verileri (Android):",
-              text: "Reklam gösterilen Android uygulamalarımızda (GeoGame ve Okey Defteri) Google AdMob; reklam kimliği, IP adresi, cihaz bilgileri ve reklam etkileşimleri gibi verileri toplayabilir.",
-            },
-            {
-              label: "Satın alma bilgileri (Okey Defteri, Android):",
-              text: "Pro satın alımında ödeme Google Play tarafından alınır. Kart veya banka bilgilerinizi görmeyiz; uygulama yalnızca satın alımın durumunu alır.",
+              text: "Uygulama sürümü, platform, uygulama açılışı gibi olaylar ve bir hata oluştuğunda hata mesajı ile teknik ayrıntıları.",
             },
           ],
         },
@@ -317,11 +301,19 @@ export const authContent: AuthContentData = {
               legalBasis: "Hukuki dayanak: Gereken durumlarda Açık Rıza – GDPR Madde 6(1)(a) / KVKK Madde 5(1); diğer durumlarda Meşru Menfaat – GDPR Madde 6(1)(f) / KVKK Madde 5(2)(f)",
             },
             {
-              text: "Satın aldığınız özellikleri etkinleştirmek ve geri yüklemek, oyun kayıtlarınızı cihazlarınız arasında eşitlemek için.",
+              text: "Satın aldığınız özellikleri etkinleştirmek ve geri yüklemek, kayıtlarınızı cihazlarınız arasında eşitlemek için.",
               legalBasis: "Hukuki dayanak: Sözleşmenin İfası – GDPR Madde 6(1)(b) / KVKK Madde 5(2)(c)",
             },
             {
-              text: "Uygulamalarımızın nasıl kullanıldığını anlamak ve hataları gidermek için.",
+              text: "Uygulamalarımızın ve web sitelerimizin nasıl kullanıldığını anlamak ve hataları gidermek için.",
+              legalBasis: "Hukuki dayanak: Meşru Menfaat – GDPR Madde 6(1)(f) / KVKK Madde 5(2)(f)",
+            },
+            {
+              text: "Kese'de işyeri logolarını ve fon fiyatlarını göstermek için.",
+              legalBasis: "Hukuki dayanak: Sözleşmenin İfası – GDPR Madde 6(1)(b) / KVKK Madde 5(2)(c)",
+            },
+            {
+              text: "İletişim formundan gönderdiğiniz mesajları yanıtlamak için.",
               legalBasis: "Hukuki dayanak: Meşru Menfaat – GDPR Madde 6(1)(f) / KVKK Madde 5(2)(f)",
             },
             {
@@ -336,8 +328,8 @@ export const authContent: AuthContentData = {
             "Hesap, bulut kaydı ve telemetri verileri, Supabase veritabanı altyapısının Avrupa Birliği sınırları içerisindeki (AWS İrlanda) güvenli veri merkezlerinde barındırılmaktadır.",
             "Türkiye'de ikamet eden kullanıcılar için: Kimlik ve telemetri verileriniz, sistemin işletilmesi ve barındırılması amacıyla 6698 sayılı KVKK kapsamında yurt dışındaki (AB bölgesi) güvenli sunuculara aktarılmaktadır.",
             "Veritabanı güvenliği için Satır Düzeyi Güvenlik (Row Level Security – RLS) politikaları uygulanmakta olup, aktarım halindeki tüm veriler HTTPS/TLS şifrelemesi ile korunmaktadır.",
-            "Hesabınız aktif olduğu sürece veriler saklanır; hesap silindiğinde Supabase üzerinden 30 gün içinde kalıcı olarak kaldırılır. Güvenlik ve sistem logları en fazla 90 gün tutulur.",
-            "Google (reklamlar, ödemeler, giriş) ve Vercel (barındırma) kendi altyapılarını kullanır; bu nedenle bu hizmetlere ilişkin veriler Türkiye ve Avrupa Birliği dışındaki ülkelerde de işlenebilir.",
+            "Hesabınız aktif olduğu sürece veriler saklanır; hesap silindiğinde Supabase üzerinden 30 gün içinde kalıcı olarak kaldırılır. Güvenlik ve sistem logları en fazla 90 gün tutulur. İletişim formundan gelen mesajlar biz silene veya siz silinmesini isteyene kadar saklanır.",
+            "Google (reklamlar, ödemeler, giriş), Vercel (barındırma), Resend (e-posta) ve Brandfetch (logolar) kendi altyapılarını kullanır; bu nedenle bu hizmetlere ilişkin veriler Türkiye ve Avrupa Birliği dışındaki ülkelerde de işlenebilir.",
             "Giriş yapmadan kullandığınızda oyun kayıtlarınız ve ayarlarınız yalnızca cihazınızda tutulur. Pro durumu ve kalan tarama hakkı da cihazda saklanır. Bu veriler, uygulama verilerini temizlediğinizde veya uygulamayı kaldırdığınızda cihazdan silinir.",
           ],
         },
@@ -388,6 +380,18 @@ export const authContent: AuthContentData = {
               description: "Web sitesi ve API barındırma, web sitesi ziyaret istatistikleri.",
               role: "Rolü: Veri İşleyen / Data Processor",
             },
+            {
+              name: "Resend",
+              url: "https://resend.com/legal/privacy-policy",
+              description: "İletişim formu mesajlarının bize e-posta ile iletilmesi.",
+              role: "Rolü: Veri İşleyen / Data Processor",
+            },
+            {
+              name: "Brandfetch",
+              url: "https://brandfetch.com/privacy",
+              description: "Kese'de işyeri logolarının bulunması.",
+              role: "Rolü: Bağımsız Veri Sorumlusu",
+            },
           ],
         },
         section5: {
@@ -403,7 +407,7 @@ export const authContent: AuthContentData = {
         },
         section6: {
           title: "6. Günlük Verileri",
-          text: "Bir hata veya güvenlik olayı durumunda sunucularımız otomatik olarak IP adresiniz, tarayıcı türünüz, istek tarihi ve saati ile ziyaret edilen sayfalar gibi Günlük Verilerini toplayabilir. Bu bilgiler yalnızca güvenlik izleme ve hata ayıklama amacıyla kullanılır.",
+          text: "Uygulamalarımız ve web sitelerimiz kullanım olaylarını, hataları ve güvenlik olaylarını sunucularımıza kaydeder. Bu kayıtlarda IP adresiniz, tarayıcı veya cihaz bilginiz, tarih ve saat ile web sitelerinde ziyaret edilen sayfalar bulunabilir. Bilgiler güvenlik, hata ayıklama ve kullanım istatistikleri için kullanılır ve en fazla 90 gün tutulur.",
         },
         section7: {
           title: "7. Çocukların Gizliliği",
@@ -451,12 +455,12 @@ export const authContent: AuthContentData = {
     },
     en: {
       metadata: {
-        title: "Privacy Policy – Kuyucu Auth",
+        title: "Privacy Policy – Kerem Kuyucu apps and websites",
         description:
-          "Privacy policy for all applications using the Kerem Kuyucu shared authentication service.",
+          "Privacy policy for the apps and websites of Kerem Kuyucu, including GeoGame, Okey Defteri, Kese, and kuyucu.dev.",
       },
       title: "Privacy Policy",
-      lastUpdated: "Last Updated: December 23, 2026",
+      lastUpdated: "Last Updated: January 1, 2027",
       intro: [
         "This Privacy Policy describes how Kerem Kuyucu (\"we\", \"us\", or \"our\") collects, uses, and protects your personal information when you use our applications and websites and when you sign in through our shared authentication service.",
         "This Privacy Policy has been prepared to fulfil our disclosure obligations as the data controller under the Turkish Personal Data Protection Law No. 6698 (KVKK) and the General Data Protection Regulation (GDPR).",
@@ -506,23 +510,7 @@ export const authContent: AuthContentData = {
             },
             {
               label: "Usage and error information:",
-              text: "App version, platform, events such as opening the app, and, when an error occurs, the error message and its technical details. In Okey Defteri you can turn this off with the \"Send User Data\" option in settings.",
-            },
-            {
-              label: "Cloud save:",
-              text: "When you sign in to Okey Defteri, your game records, including the player names and scores you enter, are synced to your account.",
-            },
-            {
-              label: "Camera (Okey Defteri, Android):",
-              text: "The camera is used only when you open the tile scanning screen, to read the numbers on the tiles. Images are processed on your device with Google ML Kit; no photo or video is saved or sent to us. ML Kit may send Google technical performance and usage data that contains no images.",
-            },
-            {
-              label: "Advertising data (Android):",
-              text: "In our Android apps that show ads (GeoGame and Okey Defteri), Google AdMob may collect data such as the advertising ID, IP address, device information, and ad interactions.",
-            },
-            {
-              label: "Purchase information (Okey Defteri, Android):",
-              text: "Payments for Pro are taken by Google Play. We never see your card or bank details; the app only receives the status of the purchase.",
+              text: "App version, platform, events such as opening the app, and, when an error occurs, the error message and its technical details.",
             },
           ],
         },
@@ -546,11 +534,19 @@ export const authContent: AuthContentData = {
               legalBasis: "Legal basis: Consent where required – GDPR Art. 6(1)(a) / KVKK Art. 5(1); otherwise Legitimate Interests – GDPR Art. 6(1)(f) / KVKK Art. 5(2)(f)",
             },
             {
-              text: "To activate and restore features you have purchased, and to sync your game records across your devices.",
+              text: "To activate and restore features you have purchased, and to sync your records across your devices.",
               legalBasis: "Legal basis: Contractual Necessity – GDPR Art. 6(1)(b) / KVKK Art. 5(2)(c)",
             },
             {
-              text: "To understand how our applications are used and to fix errors.",
+              text: "To understand how our applications and websites are used and to fix errors.",
+              legalBasis: "Legal basis: Legitimate Interests – GDPR Art. 6(1)(f) / KVKK Art. 5(2)(f)",
+            },
+            {
+              text: "To show merchant logos and fund prices in Kese.",
+              legalBasis: "Legal basis: Contractual Necessity – GDPR Art. 6(1)(b) / KVKK Art. 5(2)(c)",
+            },
+            {
+              text: "To reply to the messages you send through the contact form.",
               legalBasis: "Legal basis: Legitimate Interests – GDPR Art. 6(1)(f) / KVKK Art. 5(2)(f)",
             },
             {
@@ -565,8 +561,8 @@ export const authContent: AuthContentData = {
             "Account, cloud save, and telemetry data is hosted on Supabase infrastructure within secure data centres located in the European Union (AWS Ireland).",
             "For users residing in Turkey: identity and telemetry data is transferred to secure servers outside Turkey (EU region) for the purpose of operating and hosting the service, in accordance with the Turkish Personal Data Protection Law No. 6698 (KVKK).",
             "Row Level Security (RLS) policies are enforced at the database level, and all data in transit is protected with HTTPS/TLS encryption.",
-            "Your data is retained for as long as your account remains active. Upon account deletion, data is permanently removed from Supabase within 30 days. Security and system logs are retained for a maximum of 90 days.",
-            "Google (ads, payments, sign-in) and Vercel (hosting) use their own infrastructure, so data related to those services may also be processed in countries outside Turkey and the European Union.",
+            "Your data is retained for as long as your account remains active. Upon account deletion, data is permanently removed from Supabase within 30 days. Security and system logs are retained for a maximum of 90 days. Contact form messages are kept until we delete them or you ask us to delete them.",
+            "Google (ads, payments, sign-in), Vercel (hosting), Resend (email), and Brandfetch (logos) use their own infrastructure, so data related to those services may also be processed in countries outside Turkey and the European Union.",
             "If you use an app without signing in, your game records and settings are kept only on your device. Pro status and remaining scan credits are also stored on the device. This data is removed from the device when you clear the app's data or uninstall the app.",
           ],
         },
@@ -617,6 +613,18 @@ export const authContent: AuthContentData = {
               description: "Website and API hosting, and website visit statistics.",
               role: "Role: Data Processor",
             },
+            {
+              name: "Resend",
+              url: "https://resend.com/legal/privacy-policy",
+              description: "Delivery of contact form messages to us by email.",
+              role: "Role: Data Processor",
+            },
+            {
+              name: "Brandfetch",
+              url: "https://brandfetch.com/privacy",
+              description: "Finding merchant logos in Kese.",
+              role: "Role: Independent Data Controller",
+            },
           ],
         },
         section5: {
@@ -632,7 +640,7 @@ export const authContent: AuthContentData = {
         },
         section6: {
           title: "6. Log Data",
-          text: "In the event of an error or security event, our servers may automatically collect Log Data such as your IP address, browser type, the time and date of your request, and the pages visited. This information is used solely for security monitoring and debugging purposes.",
+          text: "Our applications and websites record usage events, errors, and security events on our servers. These records may include your IP address, browser or device information, the date and time, and the pages visited on our websites. This information is used for security, debugging, and usage statistics, and is kept for a maximum of 90 days.",
         },
         section7: {
           title: "7. Children's Privacy",
@@ -680,12 +688,12 @@ export const authContent: AuthContentData = {
     },
     de: {
       metadata: {
-        title: "Datenschutzerklärung – Kuyucu Auth",
+        title: "Datenschutzerklärung – Apps und Websites von Kerem Kuyucu",
         description:
-          "Datenschutzerklärung für alle Anwendungen, die den gemeinsamen Authentifizierungsdienst von Kerem Kuyucu nutzen.",
+          "Datenschutzerklärung für die Apps und Websites von Kerem Kuyucu, darunter GeoGame, Okey Defteri, Kese und kuyucu.dev.",
       },
       title: "Datenschutzerklärung",
-      lastUpdated: "Zuletzt aktualisiert: 23. Dezember 2026",
+      lastUpdated: "Zuletzt aktualisiert: 1. Januar 2027",
       intro: [
         "Diese Datenschutzerklärung erläutert, wie Kerem Kuyucu (\"wir\", \"uns\" oder \"unser\") Ihre personenbezogenen Daten erfasst, verwendet und schützt, wenn Sie unsere Anwendungen und Websites nutzen und sich über unseren gemeinsamen Authentifizierungsdienst anmelden.",
         "Diese Datenschutzerklärung wurde erstellt, um unseren Informationspflichten als Verantwortlicher gemäß dem türkischen Datenschutzgesetz Nr. 6698 (KVKK) und der Datenschutz-Grundverordnung (DSGVO) nachzukommen.",
@@ -735,23 +743,7 @@ export const authContent: AuthContentData = {
             },
             {
               label: "Nutzungs- und Fehlerinformationen:",
-              text: "App-Version, Plattform, Ereignisse wie das Öffnen der App und im Fehlerfall die Fehlermeldung mit technischen Details. In Okey Defteri können Sie dies in den Einstellungen über die Option \"Send User Data\" deaktivieren.",
-            },
-            {
-              label: "Cloud-Speicherung:",
-              text: "Wenn Sie sich in Okey Defteri anmelden, werden Ihre Spieldaten einschließlich der von Ihnen eingegebenen Spielernamen und Punktestände mit Ihrem Konto synchronisiert.",
-            },
-            {
-              label: "Kamera (Okey Defteri, Android):",
-              text: "Die Kamera wird nur verwendet, wenn Sie den Bildschirm zum Scannen der Spielsteine öffnen, um die Zahlen auf den Steinen zu lesen. Die Bilder werden mit Google ML Kit auf Ihrem Gerät verarbeitet; Fotos oder Videos werden weder gespeichert noch an uns gesendet. ML Kit kann technische Leistungs- und Nutzungsdaten ohne Bildinhalte an Google übermitteln.",
-            },
-            {
-              label: "Werbedaten (Android):",
-              text: "In unseren Android-Apps mit Werbung (GeoGame und Okey Defteri) kann Google AdMob Daten wie Werbe-ID, IP-Adresse, Geräteinformationen und Interaktionen mit Anzeigen erfassen.",
-            },
-            {
-              label: "Kaufinformationen (Okey Defteri, Android):",
-              text: "Zahlungen für Pro werden von Google Play abgewickelt. Ihre Karten- oder Bankdaten sehen wir nie; die App erhält nur den Status des Kaufs.",
+              text: "App-Version, Plattform, Ereignisse wie das Öffnen der App und im Fehlerfall die Fehlermeldung mit technischen Details.",
             },
           ],
         },
@@ -775,11 +767,19 @@ export const authContent: AuthContentData = {
               legalBasis: "Rechtsgrundlage: Einwilligung, soweit erforderlich – DSGVO Art. 6(1)(a) / KVKK Art. 5(1); andernfalls Berechtigte Interessen – DSGVO Art. 6(1)(f) / KVKK Art. 5(2)(f)",
             },
             {
-              text: "Um gekaufte Funktionen zu aktivieren und wiederherzustellen und Ihre Spieldaten zwischen Ihren Geräten zu synchronisieren.",
+              text: "Um gekaufte Funktionen zu aktivieren und wiederherzustellen und Ihre Daten zwischen Ihren Geräten zu synchronisieren.",
               legalBasis: "Rechtsgrundlage: Vertragserfüllung – DSGVO Art. 6(1)(b) / KVKK Art. 5(2)(c)",
             },
             {
-              text: "Um zu verstehen, wie unsere Anwendungen genutzt werden, und um Fehler zu beheben.",
+              text: "Um zu verstehen, wie unsere Anwendungen und Websites genutzt werden, und um Fehler zu beheben.",
+              legalBasis: "Rechtsgrundlage: Berechtigte Interessen – DSGVO Art. 6(1)(f) / KVKK Art. 5(2)(f)",
+            },
+            {
+              text: "Um in Kese Händlerlogos und Fondspreise anzuzeigen.",
+              legalBasis: "Rechtsgrundlage: Vertragserfüllung – DSGVO Art. 6(1)(b) / KVKK Art. 5(2)(c)",
+            },
+            {
+              text: "Um Nachrichten zu beantworten, die Sie über das Kontaktformular senden.",
               legalBasis: "Rechtsgrundlage: Berechtigte Interessen – DSGVO Art. 6(1)(f) / KVKK Art. 5(2)(f)",
             },
             {
@@ -794,8 +794,8 @@ export const authContent: AuthContentData = {
             "Konto-, Cloud-Speicher- und Telemetriedaten werden auf der Supabase-Infrastruktur in sicheren Rechenzentren innerhalb der Europäischen Union (AWS Irland) gehostet.",
             "Für Nutzer mit Wohnsitz in der Türkei: Identitäts- und Telemetriedaten werden gemäß dem türkischen Datenschutzgesetz Nr. 6698 (KVKK) zum Betrieb und Hosting des Dienstes auf sichere Server außerhalb der Türkei (EU-Region) übertragen.",
             "Auf Datenbankebene werden Row-Level-Security-Richtlinien (RLS) durchgesetzt, und alle Daten bei der Übertragung sind durch HTTPS/TLS-Verschlüsselung geschützt.",
-            "Ihre Daten werden so lange aufbewahrt, wie Ihr Konto aktiv bleibt. Nach der Kontolöschung werden die Daten innerhalb von 30 Tagen dauerhaft aus Supabase entfernt. Sicherheits- und Systemprotokolle werden maximal 90 Tage aufbewahrt.",
-            "Google (Werbung, Zahlungen, Anmeldung) und Vercel (Hosting) nutzen ihre eigene Infrastruktur. Daten zu diesen Diensten können daher auch in Ländern außerhalb der Türkei und der Europäischen Union verarbeitet werden.",
+            "Ihre Daten werden so lange aufbewahrt, wie Ihr Konto aktiv bleibt. Nach der Kontolöschung werden die Daten innerhalb von 30 Tagen dauerhaft aus Supabase entfernt. Sicherheits- und Systemprotokolle werden maximal 90 Tage aufbewahrt. Nachrichten aus dem Kontaktformular werden aufbewahrt, bis wir sie löschen oder Sie die Löschung verlangen.",
+            "Google (Werbung, Zahlungen, Anmeldung), Vercel (Hosting), Resend (E-Mail) und Brandfetch (Logos) nutzen ihre eigene Infrastruktur. Daten zu diesen Diensten können daher auch in Ländern außerhalb der Türkei und der Europäischen Union verarbeitet werden.",
             "Wenn Sie eine App ohne Anmeldung nutzen, werden Ihre Spieldaten und Einstellungen nur auf Ihrem Gerät gespeichert. Auch der Pro-Status und das verbleibende Scan-Guthaben liegen auf dem Gerät. Diese Daten werden vom Gerät entfernt, wenn Sie die App-Daten löschen oder die App deinstallieren.",
           ],
         },
@@ -846,6 +846,18 @@ export const authContent: AuthContentData = {
               description: "Hosting von Website und API sowie Besuchsstatistiken der Website.",
               role: "Rolle: Auftragsverarbeiter / Data Processor",
             },
+            {
+              name: "Resend",
+              url: "https://resend.com/legal/privacy-policy",
+              description: "Zustellung der Nachrichten aus dem Kontaktformular per E-Mail an uns.",
+              role: "Rolle: Auftragsverarbeiter / Data Processor",
+            },
+            {
+              name: "Brandfetch",
+              url: "https://brandfetch.com/privacy",
+              description: "Suche nach Händlerlogos in Kese.",
+              role: "Rolle: Eigenständiger Verantwortlicher",
+            },
           ],
         },
         section5: {
@@ -861,7 +873,7 @@ export const authContent: AuthContentData = {
         },
         section6: {
           title: "6. Protokolldaten",
-          text: "Im Falle eines Fehlers oder Sicherheitsvorfalls erfassen unsere Server automatisch Protokolldaten wie Ihre IP-Adresse, den Browsertyp, das Datum und die Uhrzeit Ihrer Anfrage sowie die besuchten Seiten. Diese Informationen werden ausschließlich zur Sicherheitsüberwachung und Fehlerbehebung verwendet.",
+          text: "Unsere Anwendungen und Websites erfassen Nutzungsereignisse, Fehler und Sicherheitsereignisse auf unseren Servern. Diese Einträge können Ihre IP-Adresse, Browser- oder Geräteinformationen, Datum und Uhrzeit sowie die auf unseren Websites besuchten Seiten enthalten. Die Informationen werden für Sicherheit, Fehlerbehebung und Nutzungsstatistiken verwendet und maximal 90 Tage aufbewahrt.",
         },
         section7: {
           title: "7. Datenschutz für Kinder",
@@ -909,12 +921,12 @@ export const authContent: AuthContentData = {
     },
     es: {
       metadata: {
-        title: "Política de privacidad – Kuyucu Auth",
+        title: "Política de privacidad – Aplicaciones y sitios web de Kerem Kuyucu",
         description:
-          "Política de privacidad para todas las aplicaciones que utilizan el servicio de autenticación compartida de Kerem Kuyucu.",
+          "Política de privacidad de las aplicaciones y sitios web de Kerem Kuyucu, incluidos GeoGame, Okey Defteri, Kese y kuyucu.dev.",
       },
       title: "Política de privacidad",
-      lastUpdated: "Última actualización: 23 de diciembre de 2026",
+      lastUpdated: "Última actualización: 1 de enero de 2027",
       intro: [
         "Esta Política de privacidad describe cómo Kerem Kuyucu (\"nosotros\", \"nos\" o \"nuestro\") recopila, utiliza y protege su información personal cuando utiliza nuestras aplicaciones y sitios web y cuando inicia sesión a través de nuestro servicio compartido de autenticación.",
         "Esta Política de privacidad se ha elaborado para cumplir con nuestras obligaciones de información como responsable del tratamiento en virtud de la Ley de Protección de Datos Personales de Turquía N.º 6698 (KVKK) y el Reglamento General de Protección de Datos (RGPD).",
@@ -964,23 +976,7 @@ export const authContent: AuthContentData = {
             },
             {
               label: "Información de uso y errores:",
-              text: "Versión de la aplicación, plataforma, eventos como la apertura de la aplicación y, si se produce un error, el mensaje de error y sus detalles técnicos. En Okey Defteri puede desactivarlo con la opción \"Send User Data\" de los ajustes.",
-            },
-            {
-              label: "Guardado en la nube:",
-              text: "Cuando inicia sesión en Okey Defteri, sus partidas, incluidos los nombres de jugadores y las puntuaciones que introduzca, se sincronizan con su cuenta.",
-            },
-            {
-              label: "Cámara (Okey Defteri, Android):",
-              text: "La cámara se utiliza solo cuando abre la pantalla de escaneo de fichas, para leer los números de las fichas. Las imágenes se procesan en su dispositivo con Google ML Kit; no se guarda ni se nos envía ninguna foto ni vídeo. ML Kit puede enviar a Google datos técnicos de rendimiento y uso que no contienen imágenes.",
-            },
-            {
-              label: "Datos publicitarios (Android):",
-              text: "En nuestras aplicaciones de Android con anuncios (GeoGame y Okey Defteri), Google AdMob puede recopilar datos como el ID de publicidad, la dirección IP, información del dispositivo e interacciones con los anuncios.",
-            },
-            {
-              label: "Información de compra (Okey Defteri, Android):",
-              text: "Google Play cobra los pagos de Pro. Nunca vemos los datos de su tarjeta o banco; la aplicación solo recibe el estado de la compra.",
+              text: "Versión de la aplicación, plataforma, eventos como la apertura de la aplicación y, si se produce un error, el mensaje de error y sus detalles técnicos.",
             },
           ],
         },
@@ -1004,11 +1000,19 @@ export const authContent: AuthContentData = {
               legalBasis: "Base legal: Consentimiento cuando sea necesario – RGPD Art. 6(1)(a) / KVKK Art. 5(1); en los demás casos, Interés legítimo – RGPD Art. 6(1)(f) / KVKK Art. 5(2)(f)",
             },
             {
-              text: "Para activar y restaurar las funciones que haya comprado y sincronizar sus partidas entre sus dispositivos.",
+              text: "Para activar y restaurar las funciones que haya comprado y sincronizar sus registros entre sus dispositivos.",
               legalBasis: "Base legal: Ejecución contractual – RGPD Art. 6(1)(b) / KVKK Art. 5(2)(c)",
             },
             {
-              text: "Para entender cómo se utilizan nuestras aplicaciones y corregir errores.",
+              text: "Para entender cómo se utilizan nuestras aplicaciones y sitios web y corregir errores.",
+              legalBasis: "Base legal: Interés legítimo – RGPD Art. 6(1)(f) / KVKK Art. 5(2)(f)",
+            },
+            {
+              text: "Para mostrar logotipos de comercios y precios de fondos en Kese.",
+              legalBasis: "Base legal: Ejecución contractual – RGPD Art. 6(1)(b) / KVKK Art. 5(2)(c)",
+            },
+            {
+              text: "Para responder a los mensajes que envíe mediante el formulario de contacto.",
               legalBasis: "Base legal: Interés legítimo – RGPD Art. 6(1)(f) / KVKK Art. 5(2)(f)",
             },
             {
@@ -1023,8 +1027,8 @@ export const authContent: AuthContentData = {
             "Los datos de cuenta, de guardado en la nube y de telemetría se alojan en la infraestructura de Supabase en centros de datos seguros ubicados en la Unión Europea (AWS Irlanda).",
             "Para usuarios residentes en Turquía: los datos de identidad y telemetría se transfieren a servidores seguros fuera de Turquía (región de la UE) con el fin de operar y alojar el servicio, de conformidad con la Ley de Protección de Datos Personales N.º 6698 (KVKK).",
             "Se aplican políticas de seguridad a nivel de fila (RLS) en la base de datos, y todos los datos en tránsito están protegidos mediante cifrado HTTPS/TLS.",
-            "Sus datos se conservan mientras su cuenta permanezca activa. Tras la eliminación de la cuenta, los datos se eliminan permanentemente de Supabase en un plazo de 30 días. Los registros del sistema y de seguridad se conservan durante un máximo de 90 días.",
-            "Google (anuncios, pagos, inicio de sesión) y Vercel (alojamiento) utilizan su propia infraestructura, por lo que los datos relacionados con esos servicios también pueden tratarse en países fuera de Turquía y de la Unión Europea.",
+            "Sus datos se conservan mientras su cuenta permanezca activa. Tras la eliminación de la cuenta, los datos se eliminan permanentemente de Supabase en un plazo de 30 días. Los registros del sistema y de seguridad se conservan durante un máximo de 90 días. Los mensajes del formulario de contacto se conservan hasta que los eliminamos o usted solicita su eliminación.",
+            "Google (anuncios, pagos, inicio de sesión), Vercel (alojamiento), Resend (correo electrónico) y Brandfetch (logotipos) utilizan su propia infraestructura, por lo que los datos relacionados con esos servicios también pueden tratarse en países fuera de Turquía y de la Unión Europea.",
             "Si utiliza una aplicación sin iniciar sesión, sus partidas y ajustes se guardan solo en su dispositivo. El estado de Pro y los créditos de escaneo restantes también se guardan en el dispositivo. Estos datos se eliminan del dispositivo cuando borra los datos de la aplicación o la desinstala.",
           ],
         },
@@ -1075,6 +1079,18 @@ export const authContent: AuthContentData = {
               description: "Alojamiento del sitio web y de la API, y estadísticas de visitas del sitio web.",
               role: "Rol: Encargado del tratamiento / Data Processor",
             },
+            {
+              name: "Resend",
+              url: "https://resend.com/legal/privacy-policy",
+              description: "Envío a nuestro correo electrónico de los mensajes del formulario de contacto.",
+              role: "Rol: Encargado del tratamiento / Data Processor",
+            },
+            {
+              name: "Brandfetch",
+              url: "https://brandfetch.com/privacy",
+              description: "Búsqueda de logotipos de comercios en Kese.",
+              role: "Rol: Responsable independiente del tratamiento",
+            },
           ],
         },
         section5: {
@@ -1090,7 +1106,7 @@ export const authContent: AuthContentData = {
         },
         section6: {
           title: "6. Datos de registro",
-          text: "En caso de error o evento de seguridad, nuestros servidores pueden recopilar automáticamente datos de registro como su dirección IP, tipo de navegador, fecha y hora de la solicitud y páginas visitadas. Esta información se utiliza únicamente con fines de depuración y supervisión de seguridad.",
+          text: "Nuestras aplicaciones y sitios web registran en nuestros servidores eventos de uso, errores y eventos de seguridad. Estos registros pueden incluir su dirección IP, información del navegador o del dispositivo, la fecha y la hora, y las páginas visitadas en nuestros sitios web. Esta información se utiliza con fines de seguridad, depuración y estadísticas de uso, y se conserva durante un máximo de 90 días.",
         },
         section7: {
           title: "7. Privacidad infantil",
@@ -1138,12 +1154,12 @@ export const authContent: AuthContentData = {
     },
     fr: {
       metadata: {
-        title: "Politique de confidentialité – Kuyucu Auth",
+        title: "Politique de confidentialité – Applications et sites web de Kerem Kuyucu",
         description:
-          "Politique de confidentialité pour toutes les applications utilisant le service d'authentification partagé de Kerem Kuyucu.",
+          "Politique de confidentialité des applications et sites web de Kerem Kuyucu, dont GeoGame, Okey Defteri, Kese et kuyucu.dev.",
       },
       title: "Politique de confidentialité",
-      lastUpdated: "Dernière mise à jour : 23 décembre 2026",
+      lastUpdated: "Dernière mise à jour : 1er janvier 2027",
       intro: [
         "Cette Politique de confidentialité décrit la manière dont Kerem Kuyucu (« nous », « notre » ou « nos ») recueille, utilise et protège vos informations personnelles lorsque vous utilisez nos applications et nos sites web et lorsque vous vous connectez via notre service partagé d'authentification.",
         "Cette Politique de confidentialité a été rédigée pour répondre à nos obligations d'information en qualité de responsable du traitement en vertu de la loi turque n° 6698 sur la protection des données personnelles (KVKK) et du Règlement général sur la protection des données (RGPD).",
@@ -1193,23 +1209,7 @@ export const authContent: AuthContentData = {
             },
             {
               label: "Informations d'utilisation et d'erreur :",
-              text: "Version de l'application, plateforme, événements tels que l'ouverture de l'application et, en cas d'erreur, le message d'erreur et ses détails techniques. Dans Okey Defteri, vous pouvez désactiver cet envoi avec l'option \"Send User Data\" des réglages.",
-            },
-            {
-              label: "Sauvegarde en ligne :",
-              text: "Lorsque vous vous connectez à Okey Defteri, vos parties, y compris les noms de joueurs et les scores que vous saisissez, sont synchronisées avec votre compte.",
-            },
-            {
-              label: "Appareil photo (Okey Defteri, Android) :",
-              text: "L'appareil photo n'est utilisé que lorsque vous ouvrez l'écran de scan des tuiles, afin de lire les numéros des tuiles. Les images sont traitées sur votre appareil avec Google ML Kit ; aucune photo ni vidéo n'est enregistrée ou ne nous est envoyée. ML Kit peut transmettre à Google des données techniques de performance et d'utilisation ne contenant aucune image.",
-            },
-            {
-              label: "Données publicitaires (Android) :",
-              text: "Dans nos applications Android affichant des publicités (GeoGame et Okey Defteri), Google AdMob peut collecter des données telles que l'identifiant publicitaire, l'adresse IP, des informations sur l'appareil et les interactions avec les publicités.",
-            },
-            {
-              label: "Informations d'achat (Okey Defteri, Android) :",
-              text: "Les paiements de Pro sont encaissés par Google Play. Nous ne voyons jamais vos coordonnées bancaires ; l'application reçoit uniquement le statut de l'achat.",
+              text: "Version de l'application, plateforme, événements tels que l'ouverture de l'application et, en cas d'erreur, le message d'erreur et ses détails techniques.",
             },
           ],
         },
@@ -1233,11 +1233,19 @@ export const authContent: AuthContentData = {
               legalBasis: "Base légale : Consentement lorsque requis – RGPD Art. 6(1)(a) / KVKK Art. 5(1) ; sinon Intérêts légitimes – RGPD Art. 6(1)(f) / KVKK Art. 5(2)(f)",
             },
             {
-              text: "Pour activer et restaurer les fonctionnalités achetées et synchroniser vos parties entre vos appareils.",
+              text: "Pour activer et restaurer les fonctionnalités achetées et synchroniser vos données entre vos appareils.",
               legalBasis: "Base légale : Nécessité contractuelle – RGPD Art. 6(1)(b) / KVKK Art. 5(2)(c)",
             },
             {
-              text: "Pour comprendre comment nos applications sont utilisées et corriger les erreurs.",
+              text: "Pour comprendre comment nos applications et nos sites web sont utilisés et corriger les erreurs.",
+              legalBasis: "Base légale : Intérêts légitimes – RGPD Art. 6(1)(f) / KVKK Art. 5(2)(f)",
+            },
+            {
+              text: "Pour afficher les logos des commerçants et les prix des fonds dans Kese.",
+              legalBasis: "Base légale : Nécessité contractuelle – RGPD Art. 6(1)(b) / KVKK Art. 5(2)(c)",
+            },
+            {
+              text: "Pour répondre aux messages que vous envoyez via le formulaire de contact.",
               legalBasis: "Base légale : Intérêts légitimes – RGPD Art. 6(1)(f) / KVKK Art. 5(2)(f)",
             },
             {
@@ -1252,8 +1260,8 @@ export const authContent: AuthContentData = {
             "Les données de compte, de sauvegarde en ligne et de télémétrie sont hébergées sur l'infrastructure Supabase dans des centres de données sécurisés situés au sein de l'Union européenne (AWS Irlande).",
             "Pour les utilisateurs résidant en Turquie : les données d'identité et de télémétrie sont transférées vers des serveurs sécurisés hors de Turquie (région UE) pour l'exploitation et l'hébergement du service, conformément à la loi turque n° 6698 (KVKK).",
             "Des politiques de sécurité au niveau des lignes (RLS) sont appliquées sur la base de données, et toutes les données en transit sont protégées par chiffrement HTTPS/TLS.",
-            "Vos données sont conservées tant que votre compte reste actif. Dès la suppression du compte, les données sont définitivement supprimées de Supabase dans les 30 jours. Les journaux système et de sécurité sont conservés au maximum 90 jours.",
-            "Google (publicités, paiements, connexion) et Vercel (hébergement) utilisent leur propre infrastructure ; les données liées à ces services peuvent donc aussi être traitées dans des pays situés hors de Turquie et de l'Union européenne.",
+            "Vos données sont conservées tant que votre compte reste actif. Dès la suppression du compte, les données sont définitivement supprimées de Supabase dans les 30 jours. Les journaux système et de sécurité sont conservés au maximum 90 jours. Les messages du formulaire de contact sont conservés jusqu'à ce que nous les supprimions ou que vous en demandiez la suppression.",
+            "Google (publicités, paiements, connexion), Vercel (hébergement), Resend (e-mail) et Brandfetch (logos) utilisent leur propre infrastructure ; les données liées à ces services peuvent donc aussi être traitées dans des pays situés hors de Turquie et de l'Union européenne.",
             "Si vous utilisez une application sans vous connecter, vos parties et vos réglages sont conservés uniquement sur votre appareil. Le statut Pro et les crédits de scan restants sont également stockés sur l'appareil. Ces données sont supprimées de l'appareil lorsque vous effacez les données de l'application ou la désinstallez.",
           ],
         },
@@ -1304,6 +1312,18 @@ export const authContent: AuthContentData = {
               description: "Hébergement du site web et de l'API, et statistiques de visite du site web.",
               role: "Rôle : Sous-traitant / Data Processor",
             },
+            {
+              name: "Resend",
+              url: "https://resend.com/legal/privacy-policy",
+              description: "Transmission par e-mail des messages du formulaire de contact.",
+              role: "Rôle : Sous-traitant / Data Processor",
+            },
+            {
+              name: "Brandfetch",
+              url: "https://brandfetch.com/privacy",
+              description: "Recherche des logos de commerçants dans Kese.",
+              role: "Rôle : Responsable de traitement indépendant",
+            },
           ],
         },
         section5: {
@@ -1319,7 +1339,7 @@ export const authContent: AuthContentData = {
         },
         section6: {
           title: "6. Données de journal",
-          text: "En cas d'erreur ou d'incident de sécurité, nos serveurs peuvent collecter automatiquement des données de journal telles que votre adresse IP, votre type de navigateur, l'heure et la date de votre requête ainsi que les pages visitées. Ces informations servent exclusivement à la surveillance de la sécurité et au débogage.",
+          text: "Nos applications et nos sites web enregistrent sur nos serveurs les événements d'utilisation, les erreurs et les événements de sécurité. Ces enregistrements peuvent inclure votre adresse IP, des informations sur votre navigateur ou votre appareil, la date et l'heure, ainsi que les pages visitées sur nos sites web. Ces informations servent à la sécurité, au débogage et aux statistiques d'utilisation, et sont conservées au maximum 90 jours.",
         },
         section7: {
           title: "7. Confidentialité des enfants",
@@ -1367,12 +1387,12 @@ export const authContent: AuthContentData = {
     },
     pt: {
       metadata: {
-        title: "Política de Privacidade – Kuyucu Auth",
+        title: "Política de Privacidade – Aplicativos e sites de Kerem Kuyucu",
         description:
-          "Política de privacidade para todos os aplicativos que utilizam o serviço de autenticação compartilhada de Kerem Kuyucu.",
+          "Política de privacidade dos aplicativos e sites de Kerem Kuyucu, incluindo GeoGame, Okey Defteri, Kese e kuyucu.dev.",
       },
       title: "Política de Privacidade",
-      lastUpdated: "Última atualização: 23 de dezembro de 2026",
+      lastUpdated: "Última atualização: 1 de janeiro de 2027",
       intro: [
         "Esta Política de Privacidade descreve como Kerem Kuyucu (\"nós\", \"nosso\" ou \"nossos\") coleta, usa e protege suas informações pessoais quando você usa nossos aplicativos e sites e quando faz login por meio do nosso serviço de autenticação compartilhada.",
         "Esta Política de Privacidade foi elaborada para cumprir nossas obrigações de divulgação como controlador de dados sob a Lei de Proteção de Dados Pessoais da Turquia N.º 6698 (KVKK) e o Regulamento Geral sobre a Proteção de Dados (RGPD).",
@@ -1422,23 +1442,7 @@ export const authContent: AuthContentData = {
             },
             {
               label: "Informações de uso e de erros:",
-              text: "Versão do aplicativo, plataforma, eventos como a abertura do aplicativo e, quando ocorre um erro, a mensagem de erro e seus detalhes técnicos. No Okey Defteri, você pode desativar esse envio na opção \"Send User Data\" das configurações.",
-            },
-            {
-              label: "Salvamento na nuvem:",
-              text: "Quando você faz login no Okey Defteri, suas partidas, incluindo os nomes dos jogadores e as pontuações que você inserir, são sincronizadas com sua conta.",
-            },
-            {
-              label: "Câmera (Okey Defteri, Android):",
-              text: "A câmera é usada somente quando você abre a tela de escaneamento de peças, para ler os números das peças. As imagens são processadas no seu dispositivo com o Google ML Kit; nenhuma foto ou vídeo é salvo ou enviado a nós. O ML Kit pode enviar ao Google dados técnicos de desempenho e uso que não contêm imagens.",
-            },
-            {
-              label: "Dados de publicidade (Android):",
-              text: "Em nossos aplicativos Android que exibem anúncios (GeoGame e Okey Defteri), o Google AdMob pode coletar dados como o ID de publicidade, o endereço IP, informações do dispositivo e interações com anúncios.",
-            },
-            {
-              label: "Informações de compra (Okey Defteri, Android):",
-              text: "Os pagamentos do Pro são cobrados pelo Google Play. Nunca vemos os dados do seu cartão ou banco; o aplicativo recebe apenas o status da compra.",
+              text: "Versão do aplicativo, plataforma, eventos como a abertura do aplicativo e, quando ocorre um erro, a mensagem de erro e seus detalhes técnicos.",
             },
           ],
         },
@@ -1462,11 +1466,19 @@ export const authContent: AuthContentData = {
               legalBasis: "Base legal: Consentimento quando exigido – RGPD Art. 6(1)(a) / KVKK Art. 5(1); nos demais casos, Interesses legítimos – RGPD Art. 6(1)(f) / KVKK Art. 5(2)(f)",
             },
             {
-              text: "Para ativar e restaurar os recursos que você comprou e sincronizar suas partidas entre seus dispositivos.",
+              text: "Para ativar e restaurar os recursos que você comprou e sincronizar seus registros entre seus dispositivos.",
               legalBasis: "Base legal: Execução contratual – RGPD Art. 6(1)(b) / KVKK Art. 5(2)(c)",
             },
             {
-              text: "Para entender como nossos aplicativos são usados e corrigir erros.",
+              text: "Para entender como nossos aplicativos e sites são usados e corrigir erros.",
+              legalBasis: "Base legal: Interesses legítimos – RGPD Art. 6(1)(f) / KVKK Art. 5(2)(f)",
+            },
+            {
+              text: "Para exibir logotipos de estabelecimentos e preços de fundos no Kese.",
+              legalBasis: "Base legal: Execução contratual – RGPD Art. 6(1)(b) / KVKK Art. 5(2)(c)",
+            },
+            {
+              text: "Para responder às mensagens que você envia pelo formulário de contato.",
               legalBasis: "Base legal: Interesses legítimos – RGPD Art. 6(1)(f) / KVKK Art. 5(2)(f)",
             },
             {
@@ -1481,8 +1493,8 @@ export const authContent: AuthContentData = {
             "Os dados de conta, de salvamento na nuvem e de telemetria são hospedados na infraestrutura do Supabase em data centers seguros localizados na União Europeia (AWS Irlanda).",
             "Para usuários residentes na Turquia: os dados de identidade e telemetria são transferidos para servidores seguros fora da Turquia (região da UE) para operação e hospedagem do serviço, de acordo com a Lei de Proteção de Dados Pessoais N.º 6698 (KVKK).",
             "Políticas de segurança em nível de linha (RLS) são aplicadas no banco de dados, e todos os dados em trânsito são protegidos por criptografia HTTPS/TLS.",
-            "Seus dados são retidos enquanto sua conta permanecer ativa. Após a exclusão da conta, os dados são removidos permanentemente do Supabase em até 30 dias. Os registros de sistema e segurança são retidos por no máximo 90 dias.",
-            "O Google (anúncios, pagamentos, login) e a Vercel (hospedagem) usam sua própria infraestrutura; por isso, os dados relacionados a esses serviços também podem ser tratados em países fora da Turquia e da União Europeia.",
+            "Seus dados são retidos enquanto sua conta permanecer ativa. Após a exclusão da conta, os dados são removidos permanentemente do Supabase em até 30 dias. Os registros de sistema e segurança são retidos por no máximo 90 dias. As mensagens do formulário de contato são mantidas até que as excluamos ou você peça a exclusão.",
+            "O Google (anúncios, pagamentos, login), a Vercel (hospedagem), a Resend (e-mail) e a Brandfetch (logotipos) usam sua própria infraestrutura; por isso, os dados relacionados a esses serviços também podem ser tratados em países fora da Turquia e da União Europeia.",
             "Se você usar um aplicativo sem fazer login, suas partidas e configurações ficam apenas no seu dispositivo. O status do Pro e os créditos de escaneamento restantes também ficam no dispositivo. Esses dados são removidos do dispositivo quando você limpa os dados do aplicativo ou o desinstala.",
           ],
         },
@@ -1533,6 +1545,18 @@ export const authContent: AuthContentData = {
               description: "Hospedagem do site e da API, e estatísticas de visitas do site.",
               role: "Função: Operador de Dados / Data Processor",
             },
+            {
+              name: "Resend",
+              url: "https://resend.com/legal/privacy-policy",
+              description: "Envio das mensagens do formulário de contato para o nosso e-mail.",
+              role: "Função: Operador de Dados / Data Processor",
+            },
+            {
+              name: "Brandfetch",
+              url: "https://brandfetch.com/privacy",
+              description: "Busca de logotipos de estabelecimentos no Kese.",
+              role: "Função: Controlador de Dados Independente",
+            },
           ],
         },
         section5: {
@@ -1548,7 +1572,7 @@ export const authContent: AuthContentData = {
         },
         section6: {
           title: "6. Dados de log",
-          text: "Em caso de erro ou incidente de segurança, nossos servidores podem coletar automaticamente dados de log, como seu endereço IP, tipo de navegador, data e hora da solicitação e páginas visitadas. Essas informações são usadas exclusivamente para monitoramento de segurança e depuração.",
+          text: "Nossos aplicativos e sites registram em nossos servidores eventos de uso, erros e eventos de segurança. Esses registros podem incluir seu endereço IP, informações do navegador ou do dispositivo, a data e a hora, e as páginas visitadas em nossos sites. Essas informações são usadas para segurança, depuração e estatísticas de uso, e são mantidas por no máximo 90 dias.",
         },
         section7: {
           title: "7. Privacidade de crianças",
@@ -1596,12 +1620,12 @@ export const authContent: AuthContentData = {
     },
     ru: {
       metadata: {
-        title: "Политика конфиденциальности – Kuyucu Auth",
+        title: "Политика конфиденциальности – Приложения и сайты Kerem Kuyucu",
         description:
-          "Политика конфиденциальности для всех приложений, использующих единую службу аутентификации Kerem Kuyucu.",
+          "Политика конфиденциальности приложений и сайтов Kerem Kuyucu, включая GeoGame, Okey Defteri, Kese и kuyucu.dev.",
       },
       title: "Политика конфиденциальности",
-      lastUpdated: "Последнее обновление: 23 декабря 2026 г.",
+      lastUpdated: "Последнее обновление: 1 января 2027 г.",
       intro: [
         "Настоящая Политика конфиденциальности описывает, как Kerem Kuyucu («мы», «нас» или «наш») собирает, использует и защищает вашу личную информацию, когда вы пользуетесь нашими приложениями и сайтами и входите в систему через нашу единую службу аутентификации.",
         "Настоящая Политика конфиденциальности подготовлена во исполнение наших обязательств по информированию в качестве оператора персональных данных в соответствии с Законом Турции о защите персональных данных № 6698 (KVKK) и Общим регламентом по защите данных (GDPR).",
@@ -1651,23 +1675,7 @@ export const authContent: AuthContentData = {
             },
             {
               label: "Сведения об использовании и ошибках:",
-              text: "Версия приложения, платформа, события, такие как запуск приложения, а при возникновении ошибки — ее текст и технические подробности. В Okey Defteri отправку можно отключить в настройках с помощью параметра \"Send User Data\".",
-            },
-            {
-              label: "Облачное сохранение:",
-              text: "Когда вы входите в систему в Okey Defteri, записи ваших игр, включая введенные вами имена игроков и очки, синхронизируются с вашей учетной записью.",
-            },
-            {
-              label: "Камера (Okey Defteri, Android):",
-              text: "Камера используется только тогда, когда вы открываете экран сканирования фишек, чтобы прочитать числа на фишках. Изображения обрабатываются на вашем устройстве с помощью Google ML Kit; фото и видео не сохраняются и нам не отправляются. ML Kit может передавать Google технические данные о производительности и использовании, не содержащие изображений.",
-            },
-            {
-              label: "Рекламные данные (Android):",
-              text: "В наших приложениях для Android с рекламой (GeoGame и Okey Defteri) Google AdMob может собирать такие данные, как рекламный идентификатор, IP-адрес, сведения об устройстве и взаимодействие с рекламой.",
-            },
-            {
-              label: "Сведения о покупке (Okey Defteri, Android):",
-              text: "Оплату Pro принимает Google Play. Мы никогда не видим данные вашей карты или банка; приложение получает только статус покупки.",
+              text: "Версия приложения, платформа, события, такие как запуск приложения, а при возникновении ошибки — ее текст и технические подробности.",
             },
           ],
         },
@@ -1691,11 +1699,19 @@ export const authContent: AuthContentData = {
               legalBasis: "Правовая основа: Согласие, если оно требуется, – GDPR ст. 6(1)(a) / KVKK ст. 5(1); в остальных случаях Законные интересы – GDPR ст. 6(1)(f) / KVKK ст. 5(2)(f)",
             },
             {
-              text: "Для активации и восстановления купленных функций, а также синхронизации записей игр между вашими устройствами.",
+              text: "Для активации и восстановления купленных функций, а также синхронизации ваших записей между вашими устройствами.",
               legalBasis: "Правовая основа: Исполнение договора – GDPR ст. 6(1)(b) / KVKK ст. 5(2)(c)",
             },
             {
-              text: "Чтобы понимать, как используются наши приложения, и исправлять ошибки.",
+              text: "Чтобы понимать, как используются наши приложения и сайты, и исправлять ошибки.",
+              legalBasis: "Правовая основа: Законные интересы – GDPR ст. 6(1)(f) / KVKK ст. 5(2)(f)",
+            },
+            {
+              text: "Чтобы показывать логотипы магазинов и цены фондов в Kese.",
+              legalBasis: "Правовая основа: Исполнение договора – GDPR ст. 6(1)(b) / KVKK ст. 5(2)(c)",
+            },
+            {
+              text: "Чтобы отвечать на сообщения, отправленные через форму обратной связи.",
               legalBasis: "Правовая основа: Законные интересы – GDPR ст. 6(1)(f) / KVKK ст. 5(2)(f)",
             },
             {
@@ -1710,8 +1726,8 @@ export const authContent: AuthContentData = {
             "Данные учетной записи, облачного сохранения и телеметрии хранятся в инфраструктуре Supabase в защищенных центрах обработки данных на территории Европейского Союза (AWS Ирландия).",
             "Для пользователей, проживающих в Турции: идентификационные и телеметрические данные передаются на защищенные серверы за пределами Турции (регион ЕС) для работы и хостинга службы в соответствии с турецким законом № 6698 (KVKK).",
             "На уровне базы данных применяются политики безопасности на уровне строк (RLS), а все передаваемые данные защищены шифрованием HTTPS/TLS.",
-            "Ваши данные сохраняются до тех пор, пока ваша учетная запись активна. После удаления учетной записи данные безвозвратно удаляются из Supabase в течение 30 дней. Журналы безопасности и системы хранятся не более 90 дней.",
-            "Google (реклама, платежи, вход) и Vercel (хостинг) используют собственную инфраструктуру, поэтому данные, связанные с этими службами, могут обрабатываться и в странах за пределами Турции и Европейского Союза.",
+            "Ваши данные сохраняются до тех пор, пока ваша учетная запись активна. После удаления учетной записи данные безвозвратно удаляются из Supabase в течение 30 дней. Журналы безопасности и системы хранятся не более 90 дней. Сообщения из формы обратной связи хранятся, пока мы их не удалим или вы не попросите их удалить.",
+            "Google (реклама, платежи, вход), Vercel (хостинг), Resend (электронная почта) и Brandfetch (логотипы) используют собственную инфраструктуру, поэтому данные, связанные с этими службами, могут обрабатываться и в странах за пределами Турции и Европейского Союза.",
             "Если вы пользуетесь приложением без входа в систему, записи игр и настройки хранятся только на вашем устройстве. Статус Pro и оставшиеся попытки сканирования также хранятся на устройстве. Эти данные удаляются с устройства, когда вы очищаете данные приложения или удаляете приложение.",
           ],
         },
@@ -1762,6 +1778,18 @@ export const authContent: AuthContentData = {
               description: "Хостинг сайта и API, статистика посещений сайта.",
               role: "Роль: Обработчик данных / Data Processor",
             },
+            {
+              name: "Resend",
+              url: "https://resend.com/legal/privacy-policy",
+              description: "Пересылка нам по электронной почте сообщений из формы обратной связи.",
+              role: "Роль: Обработчик данных / Data Processor",
+            },
+            {
+              name: "Brandfetch",
+              url: "https://brandfetch.com/privacy",
+              description: "Поиск логотипов магазинов в Kese.",
+              role: "Роль: Независимый оператор данных",
+            },
           ],
         },
         section5: {
@@ -1777,7 +1805,7 @@ export const authContent: AuthContentData = {
         },
         section6: {
           title: "6. Данные журналов",
-          text: "В случае ошибки или инцидента безопасности наши серверы могут автоматически собирать данные журнала, такие как ваш IP-адрес, тип браузера, время и дата запроса, а также посещенные страницы. Эта информация используется исключительно для контроля безопасности и отладки.",
+          text: "Наши приложения и сайты записывают на наших серверах события использования, ошибки и события безопасности. Эти записи могут включать ваш IP-адрес, сведения о браузере или устройстве, дату и время, а также страницы, посещенные на наших сайтах. Информация используется для безопасности, отладки и статистики использования и хранится не более 90 дней.",
         },
         section7: {
           title: "7. Конфиденциальность детей",

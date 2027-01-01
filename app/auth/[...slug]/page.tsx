@@ -16,6 +16,7 @@ import {
   TosContent,
   DeleteAccountContent,
 } from "@/app/data/auth-content";
+import { privacyApps } from "@/app/data/privacy-apps";
 import { buildAuthDocMetadata } from "@/lib/seo";
 
 interface PageProps {
@@ -119,12 +120,26 @@ function PrivacyView({
   lang: AuthLang;
 }) {
   const { sections } = content;
+  const { jumpLabel, intro: appsIntro, apps } = privacyApps[lang];
 
   return (
     <>
       {content.intro.map((p, i) => (
         <p key={i}>{p}</p>
       ))}
+
+      <nav aria-label={jumpLabel} className="flex flex-wrap items-center gap-2">
+        <span className="text-sm text-md-on-surface-variant mr-1">{jumpLabel}</span>
+        {apps.map((app) => (
+          <a
+            key={app.id}
+            href={`#${app.id}`}
+            className="inline-flex items-center h-10 px-4 rounded-full bg-md-surface-container-high hover:bg-md-secondary-container text-md-on-surface hover:text-md-on-secondary-container text-sm font-medium press"
+          >
+            {app.title}
+          </a>
+        ))}
+      </nav>
 
       {/* Section 1 */}
       <div>
@@ -156,6 +171,19 @@ function PrivacyView({
             </li>
           ))}
         </ul>
+        <p className="mt-3">{appsIntro}</p>
+        {apps.map((app) => (
+          <section key={app.id} id={app.id} className="mt-6">
+            <h3 className="text-lg font-bold mb-2 text-md-on-surface">{app.title}</h3>
+            <ul className="list-disc pl-6 space-y-2">
+              {app.items.map((item) => (
+                <li key={item.label}>
+                  <strong className="text-md-on-surface">{item.label}</strong> {item.text}
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
       </div>
 
       {/* Section 2 */}

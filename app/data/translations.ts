@@ -86,8 +86,11 @@ export interface TranslationDictionary {
     timezoneNote: string;
     directMessage: string;
     encryptedMessaging: string;
+    privacyNotice: string;
+    privacyLink: string;
   };
   footer: {
+    privacy: string;
     sourceCode: string;
     backToTop: string;
   };
@@ -186,6 +189,8 @@ export const translations: Record<Language, TranslationDictionary> = {
       messageLabel: "Message",
       submitButton: "Send message",
       submittingButton: "Sending...",
+      privacyNotice: "Your message is stored together with your IP address and browser information.",
+      privacyLink: "Privacy Policy",
       successTitle: "Message sent",
       successSubtitle: "Thanks for reaching out. I will reply as soon as I can.",
       sendNewMessage: "Send another message",
@@ -201,6 +206,7 @@ export const translations: Record<Language, TranslationDictionary> = {
       encryptedMessaging: "Encrypted messaging",
     },
     footer: {
+      privacy: "Privacy",
       sourceCode: "Source code",
       backToTop: "Back to top",
     },
@@ -297,6 +303,8 @@ export const translations: Record<Language, TranslationDictionary> = {
       messageLabel: "Mesajınız",
       submitButton: "Gönder",
       submittingButton: "Gönderiliyor...",
+      privacyNotice: "Mesajınız, IP adresiniz ve tarayıcı bilginizle birlikte saklanır.",
+      privacyLink: "Gizlilik Politikası",
       successTitle: "Mesaj gönderildi",
       successSubtitle: "Ulaştığınız için teşekkürler, en kısa sürede dönüş yapacağım.",
       sendNewMessage: "Yeni mesaj gönder",
@@ -312,6 +320,7 @@ export const translations: Record<Language, TranslationDictionary> = {
       encryptedMessaging: "Şifreli mesajlaşma",
     },
     footer: {
+      privacy: "Gizlilik",
       sourceCode: "Kaynak kod",
       backToTop: "Yukarı",
     },

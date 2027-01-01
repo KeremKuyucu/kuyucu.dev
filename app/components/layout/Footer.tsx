@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowUp, Code2 } from "lucide-react";
 import { translations, Language } from "@/app/data/translations";
@@ -63,7 +64,14 @@ const FooterComponent: React.FC = () => {
       <div className="max-w-[1320px] mx-auto rounded-[28px] bg-md-surface-container px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-md-on-surface-variant">
         <p className="font-medium">© {currentYear} Kerem Kuyucu</p>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center justify-center gap-2">
+          <Link
+            href={`/auth/${lang}/privacy`}
+            className="inline-flex items-center h-10 px-4 rounded-full bg-md-surface-container-high hover:bg-md-surface-container-highest text-md-on-surface text-xs sm:text-sm font-medium press"
+          >
+            {t.privacy}
+          </Link>
+
           <a
             href="https://github.com/KeremKuyucu/kuyucu.dev"
             target="_blank"
