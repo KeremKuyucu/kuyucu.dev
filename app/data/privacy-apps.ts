@@ -98,7 +98,7 @@ export const privacyApps: Record<AuthLang, PrivacyAppsContent> = {
           },
           {
             label: "Reklam ve kullanım bilgileri:",
-            text: "Kese reklam göstermez; kullanım veya hata bilgisi göndermez.",
+            text: "Kese reklam göstermez. Uygulamanın açıldığı ve bir hata olursa hatanın türü ile koddaki yeri kaydedilir; hata metni ve finans bilgileriniz gönderilmez. Menüdeki Gizlilik bölümünden kapatabilirsiniz.",
           },
         ],
       },
@@ -126,7 +126,7 @@ export const privacyApps: Record<AuthLang, PrivacyAppsContent> = {
         items: [
           {
             label: "DiscordStorage:",
-            text: "Dosyalarınız bizim sunucularımızda değil, sizin belirlediğiniz Discord sunucusunda durur; bot anahtarınız cihazınızda şifreli saklanır. Uygulama açıldığında depolama kanalınızın Discord kimliği, kanal ayarlanmamışsa rastgele bir kimlik, platform bilgisiyle birlikte kaydedilir. Paylaşım bağlantısı oluşturursanız dosya adı ve parça bağlantıları paylaşım hizmetimize yüklenir; bağlantıyı bilen herkes dosyayı indirebilir.",
+            text: "Dosyalarınız bizim sunucularımızda değil, sizin belirlediğiniz Discord sunucusunda durur; bot anahtarınız cihazınızda şifreli saklanır. Uygulama açıldığında depolama kanalınızın Discord kimliği, kanal ayarlanmamışsa rastgele bir kimlik, platform bilgisiyle birlikte kaydedilir. Paylaşım bağlantısı oluşturursanız dosya adı ve parça bağlantıları paylaşım hizmetimize yüklenir; bağlantıyı bilen herkes dosyayı indirebilir. Beklenmeyen bir hata olursa hatanın türü ve koddaki yeri gönderilir; hata metni, dosya adları ve içerikleri gönderilmez. Bu kayıtları ayarlardaki \"Kullanım ve hata bilgisi gönder\" seçeneğinden kapatabilirsiniz.",
           },
           {
             label: "Copilot Button:",
@@ -218,7 +218,7 @@ export const privacyApps: Record<AuthLang, PrivacyAppsContent> = {
           },
           {
             label: "Ads and usage information:",
-            text: "Kese shows no ads and sends no usage or error information.",
+            text: "Kese shows no ads. The app being opened and, if an error occurs, the type of error and its place in the code are recorded; the error text and your financial information are not sent. You can turn this off under \"Gizlilik\" in the menu.",
           },
         ],
       },
@@ -246,7 +246,7 @@ export const privacyApps: Record<AuthLang, PrivacyAppsContent> = {
         items: [
           {
             label: "DiscordStorage:",
-            text: "Your files are kept in the Discord server you choose, not on our servers, and your bot token is stored encrypted on your device. When the app opens, the Discord ID of your storage channel, or a random ID if no channel is set, is recorded with the platform. If you create a share link, the file name and the links to its parts are uploaded to our sharing service; anyone with the link can download the file.",
+            text: "Your files are kept in the Discord server you choose, not on our servers, and your bot token is stored encrypted on your device. When the app opens, the Discord ID of your storage channel, or a random ID if no channel is set, is recorded with the platform. If you create a share link, the file name and the links to its parts are uploaded to our sharing service; anyone with the link can download the file. If an unexpected error occurs, the type of error and its place in the code are sent; the error text, file names, and contents are not. You can turn these records off with the \"Send usage and error information\" option in settings.",
           },
           {
             label: "Copilot Button:",
@@ -338,7 +338,7 @@ export const privacyApps: Record<AuthLang, PrivacyAppsContent> = {
           },
           {
             label: "Werbung und Nutzungsinformationen:",
-            text: "Kese zeigt keine Werbung und sendet keine Nutzungs- oder Fehlerinformationen.",
+            text: "Kese zeigt keine Werbung. Erfasst werden das Öffnen der App und im Fehlerfall die Art des Fehlers und seine Stelle im Code; der Fehlertext und Ihre Finanzdaten werden nicht gesendet. Sie können dies im Menü unter \"Gizlilik\" deaktivieren.",
           },
         ],
       },
@@ -366,7 +366,7 @@ export const privacyApps: Record<AuthLang, PrivacyAppsContent> = {
         items: [
           {
             label: "DiscordStorage:",
-            text: "Ihre Dateien liegen auf dem von Ihnen gewählten Discord-Server, nicht auf unseren Servern; Ihr Bot-Token wird verschlüsselt auf Ihrem Gerät gespeichert. Beim Öffnen der App wird die Discord-ID Ihres Speicherkanals, oder eine zufällige ID, falls kein Kanal eingestellt ist, zusammen mit der Plattform erfasst. Wenn Sie einen Freigabelink erstellen, werden der Dateiname und die Links zu den Dateiteilen zu unserem Freigabedienst hochgeladen; jeder mit dem Link kann die Datei herunterladen.",
+            text: "Ihre Dateien liegen auf dem von Ihnen gewählten Discord-Server, nicht auf unseren Servern; Ihr Bot-Token wird verschlüsselt auf Ihrem Gerät gespeichert. Beim Öffnen der App wird die Discord-ID Ihres Speicherkanals, oder eine zufällige ID, falls kein Kanal eingestellt ist, zusammen mit der Plattform erfasst. Wenn Sie einen Freigabelink erstellen, werden der Dateiname und die Links zu den Dateiteilen zu unserem Freigabedienst hochgeladen; jeder mit dem Link kann die Datei herunterladen. Bei einem unerwarteten Fehler werden die Art des Fehlers und seine Stelle im Code gesendet, nicht aber der Fehlertext, Dateinamen oder Inhalte. Sie können diese Erfassung in den Einstellungen über die Option \"Send usage and error information\" deaktivieren.",
           },
           {
             label: "Copilot Button:",
@@ -458,7 +458,7 @@ export const privacyApps: Record<AuthLang, PrivacyAppsContent> = {
           },
           {
             label: "Anuncios e información de uso:",
-            text: "Kese no muestra anuncios ni envía información de uso o errores.",
+            text: "Kese no muestra anuncios. Se registran la apertura de la aplicación y, si se produce un error, el tipo de error y su lugar en el código; no se envían el texto del error ni su información financiera. Puede desactivarlo en \"Gizlilik\", en el menú.",
           },
         ],
       },
@@ -486,7 +486,7 @@ export const privacyApps: Record<AuthLang, PrivacyAppsContent> = {
         items: [
           {
             label: "DiscordStorage:",
-            text: "Sus archivos se guardan en el servidor de Discord que usted elija, no en nuestros servidores, y el token de su bot se guarda cifrado en su dispositivo. Al abrir la aplicación se registra el ID de Discord de su canal de almacenamiento, o un ID aleatorio si no hay canal configurado, junto con la plataforma. Si crea un enlace para compartir, el nombre del archivo y los enlaces a sus partes se suben a nuestro servicio para compartir; cualquier persona con el enlace puede descargar el archivo.",
+            text: "Sus archivos se guardan en el servidor de Discord que usted elija, no en nuestros servidores, y el token de su bot se guarda cifrado en su dispositivo. Al abrir la aplicación se registra el ID de Discord de su canal de almacenamiento, o un ID aleatorio si no hay canal configurado, junto con la plataforma. Si crea un enlace para compartir, el nombre del archivo y los enlaces a sus partes se suben a nuestro servicio para compartir; cualquier persona con el enlace puede descargar el archivo. Si se produce un error inesperado, se envían el tipo de error y su lugar en el código, pero no el texto del error ni los nombres o contenidos de los archivos. Puede desactivar estos registros con la opción \"Send usage and error information\" de los ajustes.",
           },
           {
             label: "Copilot Button:",
@@ -578,7 +578,7 @@ export const privacyApps: Record<AuthLang, PrivacyAppsContent> = {
           },
           {
             label: "Publicités et informations d'utilisation :",
-            text: "Kese n'affiche aucune publicité et n'envoie aucune information d'utilisation ou d'erreur.",
+            text: "Kese n'affiche aucune publicité. L'ouverture de l'application et, en cas d'erreur, le type d'erreur et son emplacement dans le code sont enregistrés ; le texte de l'erreur et vos informations financières ne sont pas envoyés. Vous pouvez désactiver cet envoi dans \"Gizlilik\", dans le menu.",
           },
         ],
       },
@@ -606,7 +606,7 @@ export const privacyApps: Record<AuthLang, PrivacyAppsContent> = {
         items: [
           {
             label: "DiscordStorage :",
-            text: "Vos fichiers sont conservés sur le serveur Discord de votre choix, et non sur nos serveurs ; le jeton de votre bot est stocké chiffré sur votre appareil. À l'ouverture de l'application, l'identifiant Discord de votre salon de stockage, ou un identifiant aléatoire si aucun salon n'est défini, est enregistré avec la plateforme. Si vous créez un lien de partage, le nom du fichier et les liens vers ses parties sont envoyés à notre service de partage ; toute personne disposant du lien peut télécharger le fichier.",
+            text: "Vos fichiers sont conservés sur le serveur Discord de votre choix, et non sur nos serveurs ; le jeton de votre bot est stocké chiffré sur votre appareil. À l'ouverture de l'application, l'identifiant Discord de votre salon de stockage, ou un identifiant aléatoire si aucun salon n'est défini, est enregistré avec la plateforme. Si vous créez un lien de partage, le nom du fichier et les liens vers ses parties sont envoyés à notre service de partage ; toute personne disposant du lien peut télécharger le fichier. En cas d'erreur inattendue, le type d'erreur et son emplacement dans le code sont envoyés, mais pas le texte de l'erreur, ni les noms ou contenus des fichiers. Vous pouvez désactiver ces enregistrements avec l'option \"Send usage and error information\" des réglages.",
           },
           {
             label: "Copilot Button :",
@@ -698,7 +698,7 @@ export const privacyApps: Record<AuthLang, PrivacyAppsContent> = {
           },
           {
             label: "Anúncios e informações de uso:",
-            text: "O Kese não exibe anúncios e não envia informações de uso ou de erros.",
+            text: "O Kese não exibe anúncios. São registrados a abertura do aplicativo e, se ocorrer um erro, o tipo de erro e seu local no código; o texto do erro e suas informações financeiras não são enviados. Você pode desativar isso em \"Gizlilik\", no menu.",
           },
         ],
       },
@@ -726,7 +726,7 @@ export const privacyApps: Record<AuthLang, PrivacyAppsContent> = {
         items: [
           {
             label: "DiscordStorage:",
-            text: "Seus arquivos ficam no servidor do Discord que você escolher, e não em nossos servidores; o token do seu bot é armazenado criptografado no seu dispositivo. Quando o aplicativo é aberto, o ID do Discord do seu canal de armazenamento, ou um ID aleatório se nenhum canal estiver definido, é registrado com a plataforma. Se você criar um link de compartilhamento, o nome do arquivo e os links para suas partes são enviados ao nosso serviço de compartilhamento; qualquer pessoa com o link pode baixar o arquivo.",
+            text: "Seus arquivos ficam no servidor do Discord que você escolher, e não em nossos servidores; o token do seu bot é armazenado criptografado no seu dispositivo. Quando o aplicativo é aberto, o ID do Discord do seu canal de armazenamento, ou um ID aleatório se nenhum canal estiver definido, é registrado com a plataforma. Se você criar um link de compartilhamento, o nome do arquivo e os links para suas partes são enviados ao nosso serviço de compartilhamento; qualquer pessoa com o link pode baixar o arquivo. Se ocorrer um erro inesperado, são enviados o tipo de erro e seu local no código, mas não o texto do erro nem os nomes ou conteúdos dos arquivos. Você pode desativar esses registros na opção \"Send usage and error information\" das configurações.",
           },
           {
             label: "Copilot Button:",
@@ -818,7 +818,7 @@ export const privacyApps: Record<AuthLang, PrivacyAppsContent> = {
           },
           {
             label: "Реклама и сведения об использовании:",
-            text: "Kese не показывает рекламу и не отправляет сведения об использовании или ошибках.",
+            text: "Kese не показывает рекламу. Записываются запуск приложения, а при возникновении ошибки — ее тип и место в коде; текст ошибки и ваши финансовые данные не отправляются. Отправку можно отключить в меню, в разделе \"Gizlilik\".",
           },
         ],
       },
@@ -846,7 +846,7 @@ export const privacyApps: Record<AuthLang, PrivacyAppsContent> = {
         items: [
           {
             label: "DiscordStorage:",
-            text: "Ваши файлы хранятся на выбранном вами сервере Discord, а не на наших серверах; токен вашего бота хранится на устройстве в зашифрованном виде. При запуске приложения записывается идентификатор Discord вашего канала хранения или, если канал не задан, случайный идентификатор, а также платформа. Если вы создаете ссылку для обмена, имя файла и ссылки на его части загружаются в нашу службу обмена; любой, у кого есть ссылка, может скачать файл.",
+            text: "Ваши файлы хранятся на выбранном вами сервере Discord, а не на наших серверах; токен вашего бота хранится на устройстве в зашифрованном виде. При запуске приложения записывается идентификатор Discord вашего канала хранения или, если канал не задан, случайный идентификатор, а также платформа. Если вы создаете ссылку для обмена, имя файла и ссылки на его части загружаются в нашу службу обмена; любой, у кого есть ссылка, может скачать файл. При непредвиденной ошибке отправляются ее тип и место в коде, но не текст ошибки, имена или содержимое файлов. Эти записи можно отключить в настройках с помощью параметра \"Send usage and error information\".",
           },
           {
             label: "Copilot Button:",
