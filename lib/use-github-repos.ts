@@ -56,3 +56,8 @@ export function useGithubRepos(lang: Language): GithubRepoMap {
 
   return repos;
 }
+
+export const extractRepoName = (githubLink: string): string | null => {
+  const match = githubLink.match(/github\.com\/([^/]+\/[^/]+)/);
+  return match ? match[1] : null;
+};

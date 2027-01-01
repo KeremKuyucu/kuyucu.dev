@@ -15,9 +15,9 @@ import type {
     BseuSourceCheckResult,
     BseuSourceRow,
 } from "./types";
+import { EMAIL_REGEX } from "./types";
 
 export const MAX_KNOWN_IDS = 500;
-const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const SETTINGS_ID = "default";
 
 const DEFAULT_SETTINGS: BseuSettingsRow = {

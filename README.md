@@ -19,9 +19,9 @@ Built with Next.js (App Router), React 19, TypeScript, Tailwind CSS v4, and Supa
   - Emails `NOTIFICATION_TO_EMAIL` when a new free game appears on Epic Games or Steam, read from the [LootScraper](https://github.com/eikowagenknecht/lootscraper) feeds. Call it hourly from an external scheduler such as cron-job.org (`10 * * * *`) with the `Authorization: Bearer <CRON_SECRET>` header. Run `docs/sql/free_games.sql` first.
 - **Admin Dashboard (`/admin`)**
   - Authenticated workspace (Supabase Auth) featuring:
-    - **Overview** — Quick summary across modules.
+    - **Overview** — Quick summary across modules, read with one database function. Run `docs/sql/admin_overview.sql` first.
     - **Notes & Messages** — Personal notes and contact form inbox.
-    - **Analytics & AI Insights** — Visitor and application telemetry (`/api/logs`), IP lookup, and Gemini-powered aggregate insights (`/api/admin/analytics/ai-insights`) with PII redaction.
+    - **Analytics** — Visitor and application telemetry (`/api/logs`) and IP lookup.
     - **Error Logs** — Application error ingestion (`/api/error-logs`) and inspection.
     - **Short Links** — Create and manage `/go/[slug]` redirects.
     - **Uptime Monitor** — Service health checks (`/api/monitor`), scheduled daily via Vercel Cron (`vercel.json`), with email alerts via Resend.
@@ -30,9 +30,8 @@ Built with Next.js (App Router), React 19, TypeScript, Tailwind CSS v4, and Supa
 ## Tech Stack
 
 - **Framework:** Next.js 15 (App Router, Turbopack), React 19, TypeScript 5
-- **Styling & Icons:** Tailwind CSS v4, `react-icons`, `@iconify/react`, `@fortawesome/fontawesome-svg-core`
+- **Styling & Icons:** Tailwind CSS v4, `lucide-react`, `react-icons`
 - **Database & Auth:** Supabase (`@supabase/supabase-js`, `@supabase/ssr`)
-- **AI:** Google GenAI (`@google/genai`)
 - **Email & Monitoring:** Resend HTTP API, Vercel Cron
 - **Analytics:** Vercel Analytics (`@vercel/analytics`)
 
@@ -83,13 +82,6 @@ Configure these in `.env.local` for local development (or in your hosting provid
 | `NEXT_PUBLIC_SUPABASE_URL` | Supabase project URL (also falls back to `SUPABASE_URL` on the server) |
 | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Supabase public publishable key (`sb_publishable_...`) |
 | `SUPABASE_SECRET_KEY` | Supabase secret key (`sb_secret_...`, server-side only) |
-
-### AI Features
-
-| Variable | Description |
-| --- | --- |
-| `GEMINI_API_KEY` | Google Gemini API key for analytics insights |
-| `AI_REDACT_TERMS` | *(Optional)* Comma-, semicolon-, or newline-separated extra terms to redact before sending data to AI |
 
 ### Monitoring & Email Alerts
 

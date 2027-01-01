@@ -31,16 +31,6 @@ export const AUTH_PAGE_SLUGS: readonly AuthPageSlug[] = [
   "delete-account",
 ];
 
-export const AUTH_LANG_TO_HREFLANG: Record<AuthLang, string> = {
-  en: "en",
-  tr: "tr",
-  de: "de",
-  es: "es",
-  fr: "fr",
-  pt: "pt",
-  ru: "ru",
-};
-
 const AUTH_LANG_TO_OG_LOCALE: Record<AuthLang, string> = {
   en: "en_US",
   tr: "tr_TR",

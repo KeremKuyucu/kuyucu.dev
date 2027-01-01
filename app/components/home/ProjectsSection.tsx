@@ -15,7 +15,7 @@ import { SiGoogleplay } from "react-icons/si";
 import { getCategoryInfo, getProjectsByCategory } from "@/app/data/projects";
 import { Project, ProjectPlatform } from "@/app/types";
 import { translations, Language } from "@/app/data/translations";
-import { useGithubRepos, type GithubRepoMeta } from "@/lib/use-github-repos";
+import { extractRepoName, useGithubRepos, type GithubRepoMeta } from "@/lib/use-github-repos";
 
 interface ProjectsSectionProps {
   lang?: Language;
@@ -24,11 +24,6 @@ interface ProjectsSectionProps {
 type PlatformFilter = "all" | ProjectPlatform;
 
 const fallbackImage = "/imgs/errorimage.webp";
-
-const extractRepoName = (githubLink: string): string | null => {
-  const match = githubLink.match(/github\.com\/([^/]+\/[^/]+)/);
-  return match ? match[1] : null;
-};
 
 interface ExpressiveProjectCardProps {
   project: Project;

@@ -20,7 +20,7 @@ import FooterComponent from "@/app/components/layout/Footer";
 import { Project, CategoryInfo } from "@/app/types";
 import { getProjectImageSize } from "@/app/data/projects";
 import { translations, Language } from "@/app/data/translations";
-import { useGithubRepos } from "@/lib/use-github-repos";
+import { extractRepoName, useGithubRepos } from "@/lib/use-github-repos";
 
 const fallbackImage = "/imgs/errorimage.webp";
 
@@ -36,11 +36,6 @@ interface LightboxImage {
   alt: string;
   title: string;
 }
-
-const extractRepoName = (githubLink: string): string | null => {
-  const match = githubLink.match(/github\.com\/([^/]+\/[^/]+)/);
-  return match ? match[1] : null;
-};
 
 const ProjectDetailClient: React.FC<ProjectDetailClientProps> = ({
   categoryKey,

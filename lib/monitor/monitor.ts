@@ -9,21 +9,6 @@ import { createAdminClient } from "@/lib/supabase/admin";
 
 export type MonitorTargetType = 'supabase' | 'website' | 'tcp' | 'udp';
 
-export interface MonitorProjectRow {
-    id: string;
-    name: string;
-    supabase_url: string;
-    supabase_key?: string | null;
-    type?: MonitorTargetType | null;
-    enabled: boolean;
-    last_tested_at?: string | null;
-    last_ping_ms?: number | null;
-    last_status?: 'ok' | 'error' | 'timeout' | null;
-    last_error?: string | null;
-    created_at: string;
-    updated_at: string;
-}
-
 export interface MonitorProjectConfig {
     id: string;
     name: string;

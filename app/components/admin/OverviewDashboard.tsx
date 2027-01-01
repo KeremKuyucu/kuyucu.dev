@@ -1,137 +1,42 @@
 "use client";
 
-import React, { useState, useEffect, useCallback, useMemo } from "react";
-import { getAuthHeaders } from "@/lib/auth-headers";
+import type { AdminOverview } from "@/lib/admin-overview";
 import {
-    LayoutGrid as FaThLarge,
     Mail as FaEnvelope,
     Server as FaServer,
     Link2 as FaLink,
     StickyNote as FaStickyNote,
-    BarChart3 as FaChartBar,
     RefreshCw as FaSync,
     ArrowRight as FaArrowRight,
-    AlertTriangle as FaExclamationTriangle,
-    CheckCircle2 as FaCheckCircle,
-    Clock as FaClock,
-    Calendar as FaCalendarAlt,
-    Plus as FaPlus,
-    ExternalLink as FaExternalLinkAlt,
-    ShieldCheck as FaShieldAlt,
     ChevronRight as FaChevronRight,
     Zap as FaBolt,
-    Layers as FaLayerGroup,
 } from "lucide-react";
 
 interface OverviewDashboardProps {
-    authToken: string;
+    overview: AdminOverview | null;
+    overviewUpdatedAt: Date | null;
+    isOverviewLoading: boolean;
+    onRefreshOverview: () => void;
     onNavigate?: (moduleId: string) => void;
 }
 
-interface MessageItem {
-    id: string;
-    name: string;
-    email: string;
-    subject: string;
-    message: string;
-    timestamp: number;
-}
+const EMPTY_OVERVIEW: AdminOverview = {
+    error_log_count: 0,
+    messages: { count: 0, recent: [] },
+    monitors: { total: 0, active: 0 },
+    links: { count: 0, clicks: 0, top: [] },
+    notes: { count: 0, recent: [] },
+};
 
-interface MonitorItem {
-    id: string;
-    name: string;
-    enabled: boolean;
-}
+export default function OverviewDashboard({
+    overview,
+    overviewUpdatedAt,
+    isOverviewLoading,
+    onRefreshOverview,
+    onNavigate,
+}: OverviewDashboardProps) {
+    const { messages, monitors, links, notes } = overview ?? EMPTY_OVERVIEW;
 
-interface LinkItem {
-    id: string;
-    slug: string;
-    title: string;
-    target_url: string;
-    clicks: number;
-    is_active: boolean;
-}
-
-interface NoteItem {
-    id: string;
-    title?: string;
-    content: string;
-    updatedAt?: number;
-    updated_at?: string;
-}
-
-export default function OverviewDashboard({ authToken, onNavigate }: OverviewDashboardProps) {
-    const [isLoading, setIsLoading] = useState(true);
-    const [isRefreshing, setIsRefreshing] = useState(false);
-
-    // Module states
-    const [messages, setMessages] = useState<MessageItem[]>([]);
-    const [monitors, setMonitors] = useState<MonitorItem[]>([]);
-    const [links, setLinks] = useState<LinkItem[]>([]);
-    const [notes, setNotes] = useState<NoteItem[]>([]);
-    const [lastUpdated, setLastUpdated] = useState<Date>(new Date());
-
-    // Fetch all overview metrics in parallel
-    const fetchOverviewData = useCallback(async (isSilent = false) => {
-        if (!isSilent) setIsLoading(true);
-        setIsRefreshing(true);
-
-        const headers = getAuthHeaders(authToken);
-
-        try {
-            const [
-                messagesRes,
-                monitorsRes,
-                linksRes,
-                notesRes
-            ] = await Promise.allSettled([
-                fetch("/api/admin/messages", { headers }).then(r => r.json()),
-                fetch("/api/admin/monitor", { headers }).then(r => r.json()),
-                fetch("/api/admin/links", { headers }).then(r => r.json()),
-                fetch("/api/admin/notes", { headers }).then(r => r.json())
-            ]);
-
-            if (messagesRes.status === "fulfilled" && messagesRes.value?.messages) {
-                setMessages(messagesRes.value.messages);
-            }
-            if (monitorsRes.status === "fulfilled" && monitorsRes.value?.projects) {
-                setMonitors(monitorsRes.value.projects);
-            }
-            if (linksRes.status === "fulfilled" && linksRes.value?.links) {
-                setLinks(linksRes.value.links);
-            }
-            if (notesRes.status === "fulfilled" && notesRes.value?.notes) {
-                setNotes(notesRes.value.notes);
-            }
-
-            setLastUpdated(new Date());
-        } catch (err) {
-            console.error("Overview data fetch error:", err);
-        } finally {
-            setIsLoading(false);
-            setIsRefreshing(false);
-        }
-    }, [authToken]);
-
-    useEffect(() => {
-        fetchOverviewData();
-    }, [fetchOverviewData]);
-
-    // --- Calculations ---
-
-    // 1. Link Clicks Total
-    const totalClicks = useMemo(() => {
-        return links.reduce((sum, l) => sum + (Number(l.clicks) || 0), 0);
-    }, [links]);
-
-    // 2. Monitor Services Status
-    const monitorStats = useMemo(() => {
-        const total = monitors.length;
-        const active = monitors.filter(m => m.enabled).length;
-        return { total, active };
-    }, [monitors]);
-
-    // Helper navigation
     const navigateTo = (tabId: string) => {
         if (onNavigate) {
             onNavigate(tabId);
@@ -160,16 +65,16 @@ export default function OverviewDashboard({ authToken, onNavigate }: OverviewDas
                         <div className="text-right hidden sm:block">
                             <div className="text-xs opacity-75 font-medium">Son Güncelleme</div>
                             <div className="text-xs font-bold">
-                                {lastUpdated.toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" })}
+                                {overviewUpdatedAt?.toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" }) ?? "—"}
                             </div>
                         </div>
 
                         <button
-                            onClick={() => fetchOverviewData(true)}
-                            disabled={isRefreshing}
+                            onClick={onRefreshOverview}
+                            disabled={isOverviewLoading}
                             className="flex items-center gap-2 px-4 py-2.5 rounded-full bg-md-surface-container-lowest hover:bg-md-surface-container-high text-md-on-surface text-sm font-bold m3-shape-transition active:scale-95 disabled:opacity-60 cursor-pointer"
                         >
-                            <FaSync size="1em" className={`text-xs ${isRefreshing ? "animate-spin text-md-primary" : ""}`} />
+                            <FaSync size="1em" className={`text-xs ${isOverviewLoading ? "animate-spin text-md-primary" : ""}`} />
                             <span>Yenile</span>
                         </button>
                     </div>
@@ -193,12 +98,12 @@ export default function OverviewDashboard({ authToken, onNavigate }: OverviewDas
                     </div>
                     <div className="mt-4">
                         <div className="text-2xl font-black text-md-on-surface tracking-tight">
-                            {messages.length}
+                            {messages.count}
                         </div>
                         <div className="text-xs text-md-on-surface-variant mt-1 flex items-center justify-between">
                             <span>İletişim Mesajı</span>
                             <span className="font-semibold text-md-on-surface">
-                                {messages.length > 0 ? "Son: " + new Date(messages[0].timestamp).toLocaleDateString("tr-TR") : "Kutu boş"}
+                                {messages.recent.length > 0 ? "Son: " + new Date(messages.recent[0].timestamp).toLocaleDateString("tr-TR") : "Kutu boş"}
                             </span>
                         </div>
                     </div>
@@ -219,7 +124,7 @@ export default function OverviewDashboard({ authToken, onNavigate }: OverviewDas
                     </div>
                     <div className="mt-4">
                         <div className="text-2xl font-black text-md-on-surface tracking-tight flex items-center gap-2">
-                            <span>{monitorStats.active}/{monitorStats.total}</span>
+                            <span>{monitors.active}/{monitors.total}</span>
                             <span className="w-2.5 h-2.5 rounded-full bg-md-success animate-pulse" />
                         </div>
                         <div className="text-xs text-md-on-surface-variant mt-1 flex items-center justify-between">
@@ -244,11 +149,11 @@ export default function OverviewDashboard({ authToken, onNavigate }: OverviewDas
                     </div>
                     <div className="mt-4">
                         <div className="text-2xl font-black text-md-on-surface tracking-tight">
-                            {links.length}
+                            {links.count}
                         </div>
                         <div className="text-xs text-md-on-surface-variant mt-1 flex items-center justify-between">
                             <span>Kısa Link</span>
-                            <span className="font-semibold text-md-on-surface">{totalClicks} Tıklama</span>
+                            <span className="font-semibold text-md-on-surface">{links.clicks} Tıklama</span>
                         </div>
                     </div>
                 </div>
@@ -268,7 +173,7 @@ export default function OverviewDashboard({ authToken, onNavigate }: OverviewDas
                     </div>
                     <div className="mt-4">
                         <div className="text-2xl font-black text-md-on-surface tracking-tight">
-                            {notes.length}
+                            {notes.count}
                         </div>
                         <div className="text-xs text-md-on-surface-variant mt-1 flex items-center justify-between">
                             <span>Kayıtlı Not</span>
@@ -334,16 +239,13 @@ export default function OverviewDashboard({ authToken, onNavigate }: OverviewDas
                         </button>
                     </div>
 
-                    {links.length === 0 ? (
+                    {links.top.length === 0 ? (
                         <div className="py-8 text-center text-sm text-md-on-surface-variant">
                             Henüz oluşturulmuş kısa link bulunmuyor.
                         </div>
                     ) : (
                         <div className="divide-y divide-md-outline-variant/30">
-                            {[...links]
-                                .sort((a, b) => (b.clicks || 0) - (a.clicks || 0))
-                                .slice(0, 5)
-                                .map(link => (
+                            {links.top.map(link => (
                                     <div key={link.id} className="py-3 flex justify-between items-center">
                                         <div className="min-w-0 pr-3">
                                             <div className="text-sm font-semibold text-md-on-surface flex items-center gap-2">
@@ -356,7 +258,7 @@ export default function OverviewDashboard({ authToken, onNavigate }: OverviewDas
                                         </div>
                                         <div className="shrink-0 flex items-center gap-2">
                                             <span className="px-2.5 py-1 rounded-full bg-md-tertiary-container/60 text-md-tertiary text-xs font-bold">
-                                                {link.clicks || 0} tık
+                                                {link.clicks} tık
                                             </span>
                                         </div>
                                     </div>
@@ -382,13 +284,13 @@ export default function OverviewDashboard({ authToken, onNavigate }: OverviewDas
                         </button>
                     </div>
 
-                    {messages.length === 0 ? (
+                    {messages.recent.length === 0 ? (
                         <div className="py-6 text-center text-sm text-md-on-surface-variant">
                             Gelen kutusu boş.
                         </div>
                     ) : (
                         <div className="space-y-3">
-                            {messages.slice(0, 3).map(msg => (
+                            {messages.recent.map(msg => (
                                 <div
                                     key={msg.id}
                                     onClick={() => navigateTo("messages")}
@@ -428,22 +330,19 @@ export default function OverviewDashboard({ authToken, onNavigate }: OverviewDas
                         </button>
                     </div>
 
-                    {notes.length === 0 ? (
+                    {notes.recent.length === 0 ? (
                         <div className="py-6 text-center text-sm text-md-on-surface-variant">
                             Henüz kayıtlı bir not yok.
                         </div>
                     ) : (
                         <div className="space-y-3">
-                            {notes.slice(0, 3).map(note => (
+                            {notes.recent.map(note => (
                                 <div
                                     key={note.id}
                                     onClick={() => navigateTo("notes")}
                                     className="p-3.5 rounded-xl bg-md-surface-container-low hover:bg-md-surface-container-high transition-colors cursor-pointer border border-md-outline-variant/30"
                                 >
-                                    <div className="text-xs font-bold text-md-on-surface truncate">
-                                        {note.title || "İsimsiz Not"}
-                                    </div>
-                                    <div className="text-xs text-md-on-surface-variant line-clamp-2 mt-1 whitespace-pre-line">
+                                    <div className="text-xs text-md-on-surface-variant line-clamp-2 whitespace-pre-line">
                                         {note.content}
                                     </div>
                                 </div>

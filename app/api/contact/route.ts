@@ -2,83 +2,13 @@ import { NextRequest, NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { escapeHtml, sendEmail } from "@/lib/email";
 import { checkRateLimit, getClientIp, isLocalhostIp } from "@/lib/rate-limiter";
+import { readJsonBodyWithLimit } from "@/lib/public-api";
 
 // Max 3 contact messages per IP within 5 minutes
 const RATE_LIMIT_WINDOW_MS = 5 * 60 * 1000;
 const MAX_REQUESTS_PER_WINDOW = 3;
 const MAX_BODY_BYTES = 16 * 1024; // 16 KB
 const EMAIL_REGEX = /^[^\s@?,;&<>"']+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
-
-type ParsedBodyResult =
-    | { ok: true; data: Record<string, unknown> }
-    | { ok: false; status: 400 | 413; error: string };
-
-async function readJsonBodyWithLimit(
-    request: NextRequest,
-    maxBytes: number
-): Promise<ParsedBodyResult> {
-    const contentLengthHeader = request.headers.get("content-length");
-    if (contentLengthHeader) {
-        const declaredLength = Number(contentLengthHeader);
-        if (Number.isFinite(declaredLength) && declaredLength > maxBytes) {
-            return { ok: false, status: 413, error: "İstek boyutu çok büyük." };
-        }
-    }
-
-    let rawText: string;
-    if (request.body) {
-        const reader = request.body.getReader();
-        const chunks: Uint8Array[] = [];
-        let totalBytes = 0;
-
-        try {
-            while (true) {
-                const { done, value } = await reader.read();
-                if (done) break;
-                if (value) {
-                    totalBytes += value.byteLength;
-                    if (totalBytes > maxBytes) {
-                        await reader.cancel().catch(() => undefined);
-                        return { ok: false, status: 413, error: "İstek boyutu çok büyük." };
-                    }
-                    chunks.push(value);
-                }
-            }
-        } catch {
-            return { ok: false, status: 400, error: "Geçersiz istek gövdesi." };
-        }
-
-        const merged = new Uint8Array(totalBytes);
-        let offset = 0;
-        for (const chunk of chunks) {
-            merged.set(chunk, offset);
-            offset += chunk.byteLength;
-        }
-        rawText = new TextDecoder().decode(merged);
-    } else {
-        try {
-            rawText = await request.text();
-        } catch {
-            return { ok: false, status: 400, error: "Geçersiz istek gövdesi." };
-        }
-        if (Buffer.byteLength(rawText, "utf8") > maxBytes) {
-            return { ok: false, status: 413, error: "İstek boyutu çok büyük." };
-        }
-    }
-
-    let parsed: unknown;
-    try {
-        parsed = JSON.parse(rawText);
-    } catch {
-        return { ok: false, status: 400, error: "Geçersiz JSON formatı." };
-    }
-
-    if (typeof parsed !== "object" || parsed === null || Array.isArray(parsed)) {
-        return { ok: false, status: 400, error: "Geçersiz istek formatı." };
-    }
-
-    return { ok: true, data: parsed as Record<string, unknown> };
-}
 
 function sanitizeHeaderValue(text: string): string {
     let out = "";
@@ -125,7 +55,10 @@ export async function POST(request: NextRequest) {
         // 3. Enforce body size limit and parse JSON safely
         const bodyResult = await readJsonBodyWithLimit(request, MAX_BODY_BYTES);
         if (!bodyResult.ok) {
-            return NextResponse.json({ error: bodyResult.error }, { status: bodyResult.status });
+            return NextResponse.json(
+                { error: bodyResult.status === 413 ? "İstek boyutu çok büyük." : "Geçersiz istek formatı." },
+                { status: bodyResult.status }
+            );
         }
 
         const { name, email, subject, message, website_url } = bodyResult.data;
@@ -180,11 +113,8 @@ export async function POST(request: NextRequest) {
             );
         }
 
-        // 6. Save to Supabase (with backward compatibility for ip_address column)
-        const supabase = createAdminClient();
-
-        let insertError = null;
-        const { error: errWithIp } = await supabase.from("contact_messages").insert({
+        // 6. Save to Supabase
+        const { error: insertError } = await createAdminClient().from("contact_messages").insert({
             name: cleanName,
             email: cleanEmail,
             subject: cleanSubject,
@@ -193,23 +123,6 @@ export async function POST(request: NextRequest) {
             ip_address: ipAddress,
             timestamp: Date.now(),
         });
-
-        if (errWithIp) {
-            // If ip_address column does not exist yet in contact_messages, fallback without it
-            if (errWithIp.message?.includes("ip_address") || errWithIp.code === "42703") {
-                const { error: errFallback } = await supabase.from("contact_messages").insert({
-                    name: cleanName,
-                    email: cleanEmail,
-                    subject: cleanSubject,
-                    message: cleanMessage,
-                    user_agent: userAgent,
-                    timestamp: Date.now(),
-                });
-                insertError = errFallback;
-            } else {
-                insertError = errWithIp;
-            }
-        }
 
         if (insertError) {
             console.error("Supabase contact_messages insert error:", insertError);

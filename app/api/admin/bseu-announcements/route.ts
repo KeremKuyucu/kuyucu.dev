@@ -11,7 +11,7 @@ import {
     sendBseuAnnouncementEmail,
     sendBseuTestEmail,
 } from "@/lib/bseu-announcements/notify";
-import type { BseuEnrichedAnnouncement } from "@/lib/bseu-announcements/types";
+import { EMAIL_REGEX, type BseuEnrichedAnnouncement } from "@/lib/bseu-announcements/types";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -19,7 +19,6 @@ export const maxDuration = 30;
 
 const SLUG_REGEX = /^[a-z0-9_-]{2,48}$/;
 const HEX_COLOR_REGEX = /^#[0-9a-fA-F]{6}$/;
-const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function isValidHttpUrl(raw: string): boolean {
     try {

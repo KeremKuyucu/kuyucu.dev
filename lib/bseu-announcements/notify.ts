@@ -1,20 +1,5 @@
-import { sendEmail, escapeHtml } from "@/lib/email";
+import { sendEmail, escapeHtml, formatIstanbulTime } from "@/lib/email";
 import type { BseuEnrichedAnnouncement } from "./types";
-
-function formatIstanbulTime(timestamp?: string): string {
-    const date = timestamp ? new Date(timestamp) : new Date();
-    if (Number.isNaN(date.getTime())) {
-        return new Date().toLocaleString("tr-TR", { timeZone: "Europe/Istanbul" });
-    }
-    return date.toLocaleString("tr-TR", {
-        timeZone: "Europe/Istanbul",
-        year: "numeric",
-        month: "2-digit",
-        day: "2-digit",
-        hour: "2-digit",
-        minute: "2-digit",
-    });
-}
 
 export async function sendBseuAnnouncementEmail(params: {
     to: string;

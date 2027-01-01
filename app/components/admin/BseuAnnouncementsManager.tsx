@@ -32,6 +32,7 @@ import type {
     BseuSettingsRow,
     BseuSourceRow,
 } from "@/lib/bseu-announcements/types";
+import { EMAIL_REGEX } from "@/lib/bseu-announcements/types";
 
 interface BseuAnnouncementsManagerProps {
     authToken: string;
@@ -54,7 +55,6 @@ const DEFAULT_SETTINGS: BseuSettingsRow = {
 };
 
 const COLOR_PRESETS = ["#1E3A8A", "#D97706", "#10B981", "#2563EB", "#7C3AED", "#DC2626"];
-const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function formatIstanbulDate(iso: string | null | undefined): string {
     if (!iso) return "Henüz yok";

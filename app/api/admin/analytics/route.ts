@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { validateSession, extractAuthToken } from "@/lib/server-utils";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { getUserDisplayMap } from "@/lib/admin-users";
 
 export async function GET(request: Request) {
     const token = extractAuthToken(request);
@@ -57,81 +58,7 @@ export async function GET(request: Request) {
             from += logs.length;
         }
 
-        // Map unique UIDs to Supabase users (auth.users and profiles)
-        const uniqueUids = Array.from(new Set(allLogs.map((l) => l.uid).filter(Boolean)));
-        const usersMap: Record<string, { name: string; email?: string; avatar_url?: string }> = {};
-
-        try {
-            // 1. Fetch Supabase auth users
-            const { data: authData } = await supabase.auth.admin.listUsers({ page: 1, perPage: 1000 });
-            if (authData?.users) {
-                for (const u of authData.users) {
-                    const meta = u.user_metadata || {};
-                    const name =
-                        meta.full_name ||
-                        meta.name ||
-                        meta.display_name ||
-                        (u.email ? u.email.split("@")[0] : null);
-
-                    usersMap[u.id] = {
-                        name: name || "Kayıtlı Kullanıcı",
-                        email: u.email,
-                        avatar_url: meta.avatar_url,
-                    };
-                }
-            }
-        } catch (e) {
-            console.error("Error fetching auth users:", e);
-        }
-
-        try {
-            // 2. Fetch profiles table if exists
-            const { data: profiles } = await supabase
-                .from("profiles")
-                .select("uid, full_name, avatar_url");
-
-            if (profiles && Array.isArray(profiles)) {
-                for (const p of profiles) {
-                    if (p.uid) {
-                        if (!usersMap[p.uid]) {
-                            usersMap[p.uid] = {
-                                name: p.full_name || "Kullanıcı",
-                                avatar_url: p.avatar_url,
-                            };
-                        } else if (p.full_name) {
-                            usersMap[p.uid].name = p.full_name;
-                            if (p.avatar_url) usersMap[p.uid].avatar_url = p.avatar_url;
-                        }
-                    }
-                }
-            }
-        } catch {
-            // Profiles table may not exist
-        }
-
-        // 3. For any missing UIDs that look like valid UUIDs, try single lookup
-        const missingUids = uniqueUids.filter((uid) => !usersMap[uid] && uid.length === 36);
-        for (const mUid of missingUids.slice(0, 20)) {
-            try {
-                const { data: singleUser } = await supabase.auth.admin.getUserById(mUid);
-                if (singleUser?.user) {
-                    const meta = singleUser.user.user_metadata || {};
-                    const name =
-                        meta.full_name ||
-                        meta.name ||
-                        meta.display_name ||
-                        (singleUser.user.email ? singleUser.user.email.split("@")[0] : null);
-
-                    usersMap[mUid] = {
-                        name: name || "Kayıtlı Kullanıcı",
-                        email: singleUser.user.email,
-                        avatar_url: meta.avatar_url,
-                    };
-                }
-            } catch {
-                // Not a valid auth user
-            }
-        }
+        const users = await getUserDisplayMap(supabase);
 
         const normalizedLogs = allLogs.map((l) => ({
             ...l,
@@ -141,7 +68,7 @@ export async function GET(request: Request) {
         return NextResponse.json({
             logs: normalizedLogs,
             total_count: totalCount || normalizedLogs.length,
-            users: usersMap
+            users
         });
     } catch (error) {
         console.error("Analytics GET error:", error);

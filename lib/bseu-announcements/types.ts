@@ -1,3 +1,5 @@
+export const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 export interface BseuEmailRecipient {
     id: string;
     email: string;

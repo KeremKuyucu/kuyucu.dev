@@ -30,6 +30,7 @@ import {
 import { FcGoogle } from "react-icons/fc";
 import { createClient } from "@/lib/supabase/client";
 import { getAuthHeaders } from "@/lib/auth-headers";
+import type { AdminOverview } from "@/lib/admin-overview";
 import { Toaster } from "@/components/ui/sonner";
 import { toast } from "sonner";
 import { ConfirmProvider } from "@/app/components/admin/ConfirmDialog";
@@ -40,6 +41,10 @@ import { DEFAULT_SEED, SEEDS, readStoredSeed, storeSeed, type M3Seed } from "@/l
 interface AdminModuleProps {
     authToken: string;
     onNavigate?: (moduleId: string) => void;
+    overview: AdminOverview | null;
+    overviewUpdatedAt: Date | null;
+    isOverviewLoading: boolean;
+    onRefreshOverview: () => void;
 }
 
 // --- Module Loading Skeleton Loader ---
@@ -228,53 +233,55 @@ function AdminDashboardContent() {
     // Sidebar States
     const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-    const [badgeCounts, setBadgeCounts] = useState<Record<string, number>>({});
-    const [badgeRefreshTick, setBadgeRefreshTick] = useState(0);
+    const [overview, setOverview] = useState<AdminOverview | null>(null);
+    const [overviewUpdatedAt, setOverviewUpdatedAt] = useState<Date | null>(null);
+    const [isOverviewLoading, setIsOverviewLoading] = useState(false);
+    const [overviewRefreshTick, setOverviewRefreshTick] = useState(0);
+    const badgeCounts: Record<string, number> = {
+        messages: overview?.messages.count ?? 0,
+        "error-logs": overview?.error_log_count ?? 0,
+    };
+    const refreshOverview = useCallback(() => setOverviewRefreshTick((prev) => prev + 1), []);
     const [moduleRefreshKeys, setModuleRefreshKeys] = useState<Record<string, number>>({});
 
     const handleGlobalRefresh = useCallback(() => {
         const current = MODULES.find((m) => m.id === activeTab) || MODULES[0];
-        setBadgeRefreshTick((prev) => prev + 1);
+        refreshOverview();
         setModuleRefreshKeys((prev) => ({
             ...prev,
             [current.id]: (prev[current.id] ?? 0) + 1,
         }));
         toast.info(`${current.label} ve rozetler yenileniyor...`);
-    }, [activeTab]);
+    }, [activeTab, refreshOverview]);
 
-    // Fetch lightweight sidebar badge counts once authenticated or refreshed
+    // One query fills the sidebar badges and the Overview screen
     useEffect(() => {
         if (!isAuthenticated || !authToken) return;
 
-        let cancelled = false;
-        const headers = getAuthHeaders(authToken);
+        const controller = new AbortController();
 
-        const loadBadgeCounts = async () => {
-            const [messagesRes, errorsRes] = await Promise.allSettled([
-                fetch("/api/admin/messages", { headers }).then((r) => (r.ok ? r.json() : null)),
-                fetch("/api/admin/error-logs?limit=10", { headers }).then((r) => (r.ok ? r.json() : null)),
-            ]);
-
-            if (cancelled) return;
-
-            const next: Record<string, number> = {};
-
-            if (messagesRes.status === "fulfilled" && Array.isArray(messagesRes.value?.messages)) {
-                next.messages = messagesRes.value.messages.length;
+        const loadOverview = async () => {
+            setIsOverviewLoading(true);
+            try {
+                const res = await fetch("/api/admin/overview", {
+                    headers: getAuthHeaders(authToken),
+                    signal: controller.signal,
+                });
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                const data: AdminOverview = await res.json();
+                setOverview(data);
+                setOverviewUpdatedAt(new Date());
+            } catch (err) {
+                if (controller.signal.aborted) return;
+                console.error("Overview fetch error:", err);
+                toast.error("Özet bilgileri yüklenemedi.");
             }
-
-            if (errorsRes.status === "fulfilled" && typeof errorsRes.value?.total_count === "number") {
-                next["error-logs"] = errorsRes.value.total_count;
-            }
-
-            setBadgeCounts(next);
+            setIsOverviewLoading(false);
         };
 
-        loadBadgeCounts();
-        return () => {
-            cancelled = true;
-        };
-    }, [isAuthenticated, authToken, badgeRefreshTick]);
+        loadOverview();
+        return () => controller.abort();
+    }, [isAuthenticated, authToken, overviewRefreshTick]);
 
     // Restore M3 seed from localStorage
     useEffect(() => {
@@ -906,6 +913,10 @@ function AdminDashboardContent() {
                                         key={`${module.id}-${moduleRefreshKeys[module.id] ?? 0}`}
                                         authToken={authToken!}
                                         onNavigate={handleTabChange}
+                                        overview={overview}
+                                        overviewUpdatedAt={overviewUpdatedAt}
+                                        isOverviewLoading={isOverviewLoading}
+                                        onRefreshOverview={refreshOverview}
                                     />
                                 </div>
                             );

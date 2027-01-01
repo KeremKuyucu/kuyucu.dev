@@ -1,4 +1,4 @@
-import { sendEmail, escapeHtml } from "@/lib/email";
+import { sendEmail, escapeHtml, formatIstanbulTime } from "@/lib/email";
 import type { MonitorTargetType } from "@/lib/monitor/monitor";
 
 export interface MonitorAlertOptions {
@@ -18,22 +18,6 @@ const TYPE_LABELS: Record<MonitorTargetType, string> = {
     supabase: "⚡ Supabase Projesi",
 };
 
-function formatIstanbulTime(timestamp?: string): string {
-    const date = timestamp ? new Date(timestamp) : new Date();
-    if (Number.isNaN(date.getTime())) {
-        return new Date().toLocaleString("tr-TR", { timeZone: "Europe/Istanbul" });
-    }
-    return date.toLocaleString("tr-TR", {
-        timeZone: "Europe/Istanbul",
-        year: "numeric",
-        month: "2-digit",
-        day: "2-digit",
-        hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit",
-    });
-}
-
 /**
  * Tek bir hedef olumsuz yanıt verdiğinde alarm e-postası gönderir
  */
@@ -46,7 +30,7 @@ export async function sendMonitorAlertEmail({
     duration,
     timestamp,
 }: MonitorAlertOptions): Promise<{ success: boolean; error?: string }> {
-    const formattedDate = formatIstanbulTime(timestamp);
+    const formattedDate = formatIstanbulTime(timestamp, true);
     const isTimeout = status === "timeout";
     const typeLabel = TYPE_LABELS[projectType] || "⚡ Supabase Projesi";
     const statusLabel = isTimeout ? "⏱️ Zaman Aşımı (Timeout)" : "❌ Hata (Erişilemez)";
@@ -136,7 +120,7 @@ export async function sendBatchMonitorAlertEmail(
     if (alerts.length === 0) return { success: true };
     if (alerts.length === 1) return sendMonitorAlertEmail(alerts[0]);
 
-    const formattedDate = formatIstanbulTime(alerts[0].timestamp);
+    const formattedDate = formatIstanbulTime(alerts[0].timestamp, true);
 
     const rowsHtml = alerts
         .map((item) => {

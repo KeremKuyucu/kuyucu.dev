@@ -42,6 +42,23 @@ export function escapeHtml(text: string): string {
 }
 
 /**
+ * Verilen zamanı (yoksa şu anı) Türkiye saatiyle yazar
+ */
+export function formatIstanbulTime(timestamp?: string, withSeconds = false): string {
+    const parsed = timestamp ? new Date(timestamp) : new Date();
+    const date = Number.isNaN(parsed.getTime()) ? new Date() : parsed;
+    return date.toLocaleString("tr-TR", {
+        timeZone: "Europe/Istanbul",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit",
+        ...(withSeconds && { second: "2-digit" }),
+    });
+}
+
+/**
  * Resend API üzerinden e-posta gönderir
  */
 export async function sendEmail({

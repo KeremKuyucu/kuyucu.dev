@@ -1,5 +1,3 @@
-import type { IconType } from "react-icons";
-
 export type ProjectPlatform = "mobile" | "desktop" | "web" | "hardware";
 
 export interface Project {
@@ -26,11 +24,4 @@ export interface CategoryInfo {
   slug: string;
   description: string;
   longDescription?: string;
-}
-
-export interface Skill {
-  name: string;
-  icon?: IconType;
-  iconifyIcon?: string;
-  color?: string;
 }

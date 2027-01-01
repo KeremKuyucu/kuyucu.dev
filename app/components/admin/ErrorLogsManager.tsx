@@ -1,6 +1,6 @@
 "use client";
 import { toast } from "sonner";
-import { exportToCsv, exportToJson } from "@/lib/export-utils";
+import { downloadCsv, downloadJson } from "@/lib/export-utils";
 import { useConfirm } from "./ConfirmDialog";
 
 import React, { useState, useEffect, useMemo, useCallback, useRef } from "react";
@@ -27,7 +27,6 @@ import {
     Terminal as FaTerminal,
     Flame as FaFire,
     Code2 as FaCode,
-    Database as FaDatabase,
 } from "lucide-react";
 
 import {
@@ -46,7 +45,6 @@ export default function ErrorLogsManager({ authToken }: ErrorLogsManagerProps) {
     const [totalInDb, setTotalInDb] = useState<number>(0);
     const [isLoading, setIsLoading] = useState<boolean>(true);
     const [isRefreshing, setIsRefreshing] = useState<boolean>(false);
-    const [tableMissing, setTableMissing] = useState<boolean>(false);
     const [error, setError] = useState<string | null>(null);
 
     // Filters
@@ -120,43 +118,35 @@ export default function ErrorLogsManager({ authToken }: ErrorLogsManagerProps) {
             const data = await res.json();
             if (controller.signal.aborted) return;
 
-            if (data.tableMissing) {
-                setTableMissing(true);
-                setLogs([]);
-                setTotalInDb(0);
-                setSelectedIds(new Set());
-            } else {
-                const fetchedLogs: AppErrorLog[] = Array.isArray(data.logs) ? data.logs : [];
-                const apiApps: string[] = Array.isArray(data.apps)
-                    ? data.apps.filter((a: unknown): a is string => typeof a === "string" && a.trim().length > 0)
-                    : [];
+            const fetchedLogs: AppErrorLog[] = Array.isArray(data.logs) ? data.logs : [];
+            const apiApps: string[] = Array.isArray(data.apps)
+                ? data.apps.filter((a: unknown): a is string => typeof a === "string" && a.trim().length > 0)
+                : [];
 
-                setTableMissing(false);
-                setLogs(fetchedLogs);
-                setTotalInDb(typeof data.total_count === "number" ? data.total_count : fetchedLogs.length);
-                if (data.users) setUsersMap(data.users);
+            setLogs(fetchedLogs);
+            setTotalInDb(typeof data.total_count === "number" ? data.total_count : fetchedLogs.length);
+            if (data.users) setUsersMap(data.users);
 
-                // Preserve known apps across filter selections so dropdown never collapses
-                setKnownApps((prev) => {
-                    const merged = new Set<string>(prev);
-                    for (const app of apiApps) merged.add(app);
-                    for (const log of fetchedLogs) {
-                        if (log.app_name) merged.add(log.app_name);
-                    }
-                    return Array.from(merged).sort((a, b) => a.localeCompare(b));
+            // Preserve known apps across filter selections so dropdown never collapses
+            setKnownApps((prev) => {
+                const merged = new Set<string>(prev);
+                for (const app of apiApps) merged.add(app);
+                for (const log of fetchedLogs) {
+                    if (log.app_name) merged.add(log.app_name);
+                }
+                return Array.from(merged).sort((a, b) => a.localeCompare(b));
+            });
+
+            // Prune any selected IDs no longer in the loaded set
+            const validIds = new Set(fetchedLogs.map((l) => l.id));
+            setSelectedIds((prev) => {
+                if (prev.size === 0) return prev;
+                const next = new Set<string>();
+                prev.forEach((id) => {
+                    if (validIds.has(id)) next.add(id);
                 });
-
-                // Prune any selected IDs no longer in the loaded set
-                const validIds = new Set(fetchedLogs.map((l) => l.id));
-                setSelectedIds((prev) => {
-                    if (prev.size === 0) return prev;
-                    const next = new Set<string>();
-                    prev.forEach((id) => {
-                        if (validIds.has(id)) next.add(id);
-                    });
-                    return next.size === prev.size ? prev : next;
-                });
-            }
+                return next.size === prev.size ? prev : next;
+            });
         } catch (err) {
             if (
                 (err instanceof DOMException && err.name === "AbortError") ||
@@ -497,26 +487,6 @@ export default function ErrorLogsManager({ authToken }: ErrorLogsManagerProps) {
         return "bg-md-surface-container-high text-md-on-surface-variant border-md-outline-variant/50";
     };
 
-    const sqlCreateTableScript = `-- Supabase SQL Editor'da çalıştırınız:
-create table if not exists public.app_error_logs (
-    id uuid not null default gen_random_uuid(),
-    uid text not null,
-    app_name text not null,
-    platform text not null,
-    event text not null,
-    message text not null,
-    stack_trace text null,
-    metadata jsonb null,
-    ip_address text null,
-    user_agent text null,
-    created_at timestamp with time zone not null default now(),
-    constraint app_error_logs_pkey primary key (id)
-);
-
-create index if not exists idx_app_error_logs_created_at on public.app_error_logs (created_at desc);
-create index if not exists idx_app_error_logs_app_name on public.app_error_logs (app_name);
-create index if not exists idx_app_error_logs_uid on public.app_error_logs (uid);`;
-
     return (
         <div className="space-y-6">
             {/* Header */}
@@ -539,17 +509,17 @@ create index if not exists idx_app_error_logs_uid on public.app_error_logs (uid)
                             <button
                                 type="button"
                                 onClick={() => {
-                                    exportToCsv(
+                                    downloadCsv(
                                         `hata-loglari-${new Date().toISOString().slice(0, 10)}.csv`,
-                                        logs as unknown as Record<string, unknown>[],
-                                        [
-                                            { key: "created_at", label: "Tarih" },
-                                            { key: "app_name", label: "Uygulama" },
-                                            { key: "platform", label: "Platform" },
-                                            { key: "event", label: "Olay" },
-                                            { key: "message", label: "Mesaj" },
-                                            { key: "ip_address", label: "IP" },
-                                        ]
+                                        ["Tarih", "Uygulama", "Platform", "Olay", "Mesaj", "IP"],
+                                        logs.map((log) => [
+                                            log.created_at,
+                                            log.app_name,
+                                            log.platform,
+                                            log.event,
+                                            log.message,
+                                            log.ip_address,
+                                        ])
                                     );
                                     toast.success(`${logs.length} hata kaydı CSV olarak indirildi.`);
                                 }}
@@ -561,7 +531,7 @@ create index if not exists idx_app_error_logs_uid on public.app_error_logs (uid)
                             <button
                                 type="button"
                                 onClick={() => {
-                                    exportToJson(
+                                    downloadJson(
                                         `hata-loglari-${new Date().toISOString().slice(0, 10)}.json`,
                                         logs
                                     );
@@ -622,32 +592,6 @@ create index if not exists idx_app_error_logs_uid on public.app_error_logs (uid)
                         <FaSync size="1em" className={isLoading || isRefreshing ? "animate-spin" : ""} />
                         Tekrar Dene
                     </button>
-                </div>
-            )}
-
-            {/* Table Missing Alert */}
-            {tableMissing && (
-                <div className="p-5 rounded-2xl bg-md-warning/10 border border-md-warning/30 text-md-warning space-y-3">
-                    <div className="flex items-center justify-between">
-                        <div className="flex items-center gap-2.5 font-bold text-md-warning text-base">
-                            <FaDatabase size="1em" />
-                            <span>Supabase Tablosu Bulunamadı (`app_error_logs`)</span>
-                        </div>
-                        <button
-                            onClick={() => copyToClipboard(sqlCreateTableScript, "sql")}
-                            className="px-3 py-1.5 rounded-lg bg-md-warning/20 hover:bg-md-warning/30 text-md-warning text-xs font-semibold flex items-center gap-1.5 transition"
-                        >
-                            {copiedField === "sql" ? <FaCheck size="1em" /> : <FaCopy size="1em" />}
-                            SQL&apos;i Kopyala
-                        </button>
-                    </div>
-                    <p className="text-xs text-md-warning leading-relaxed">
-                        Hata kayıtlarını Supabase üzerinde tutabilmek için <strong>app_error_logs</strong> tablosunun oluşturulması gerekmektedir.
-                        Aşağıdaki SQL betiğini Supabase SQL Editor&apos;e yapıştırıp çalıştırarak tablonuzu tek tıkla oluşturabilirsiniz:
-                    </p>
-                    <pre className="p-3 bg-md-surface-container-highest rounded-xl font-mono text-xs overflow-x-auto text-md-warning border border-md-warning/20">
-                        {sqlCreateTableScript}
-                    </pre>
                 </div>
             )}
 

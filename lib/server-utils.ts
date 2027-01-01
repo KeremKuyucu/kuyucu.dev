@@ -1,11 +1,6 @@
 import { createAdminClient } from "./supabase/admin";
 import { createClient } from "./supabase/server";
 
-export interface SessionData {
-    createdAt: number;
-    ua: string;
-}
-
 /**
  * Extracts the JWT token strictly from the Authorization: Bearer <token> header.
  */

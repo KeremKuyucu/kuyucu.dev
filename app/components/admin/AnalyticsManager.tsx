@@ -4,7 +4,7 @@ import { useConfirm } from "./ConfirmDialog";
 
 import React, { useState, useEffect, useMemo, useCallback } from "react";
 import { getAuthHeaders } from "@/lib/auth-headers";
-import { buildCsvContent } from "@/lib/csv";
+import { downloadCsv, downloadJson } from "@/lib/export-utils";
 import {
     BarChart3 as FaChartBar,
     TrendingUp as FaChartLine,
@@ -32,8 +32,6 @@ import {
     Layers as FaLayerGroup,
     Laptop as FaLaptop,
     Bug as FaBug,
-    Sparkles as FaMagic,
-    Bot as FaRobot,
     Route as FaRoute,
     ExternalLink as FaExternalLinkAlt,
     GitBranch as FaCodeBranch,
@@ -121,12 +119,6 @@ export default function AnalyticsManager({ authToken, onNavigate }: AnalyticsMan
             .catch(() => {})
             .finally(() => setIsResolvingIp(false));
     }, [selectedLog, authToken, resolvedGeoMap]);
-
-    // AI Insights State
-    const [isAiLoading, setIsAiLoading] = useState<boolean>(false);
-    const [aiInsights, setAiInsights] = useState<string | null>(null);
-    const [aiRedactionCount, setAiRedactionCount] = useState<number>(0);
-    const [showAiModal, setShowAiModal] = useState<boolean>(false);
 
     // Fetch Logs
     const fetchLogs = useCallback(async (isSilent = false) => {
@@ -851,70 +843,6 @@ export default function AnalyticsManager({ authToken, onNavigate }: AnalyticsMan
 
     const totalPages = Math.ceil(filteredLogs.length / pageSize) || 1;
 
-    // AI Insights Generator Trigger
-    const handleGenerateAiInsights = async () => {
-        setIsAiLoading(true);
-        setShowAiModal(true);
-        setAiRedactionCount(0);
-        try {
-            const payload = {
-                appName: selectedApp,
-                metrics: {
-                    totalLogs: metrics.totalLogs,
-                    uniqueUsersAll: metrics.uniqueUsersAll,
-                    uniqueUsersToday: metrics.uniqueUsersToday,
-                    uniqueIPs: metrics.uniqueIPs,
-                    totalAppOpensAll: metrics.totalAppOpensAll,
-                },
-                topEvents: eventsBreakdown.slice(0, 6).map(e => ({
-                    event: e.event,
-                    count: e.count,
-                    percentage: e.percentage,
-                })),
-                topPlatforms: platformDistribution.slice(0, 4).map(p => ({
-                    platform: p.platform,
-                    count: p.count,
-                    percentage: p.percentage,
-                })),
-                dailyTrend: dailyTrendData.items.slice(-7).map(d => ({
-                    date: d.date,
-                    label: d.label,
-                    count: d.count,
-                    uniqueUsers: d.uniqueUsers,
-                    percentage: d.percentage,
-                })),
-                topCountries: geoBreakdown.slice(0, 5).map(g => ({ code: g.code, name: g.name, count: g.count })),
-                topPages: webTrafficData.topPages.slice(0, 5).map(p => ({
-                    path: p.path,
-                    count: p.count,
-                    percentage: p.percentage,
-                })),
-            };
-
-            const res = await fetch("/api/admin/analytics/ai-insights", {
-                method: "POST",
-                headers: getAuthHeaders(authToken, { "Content-Type": "application/json" }),
-                body: JSON.stringify(payload)
-            });
-
-            if (res.ok) {
-                const data = await res.json();
-                setAiInsights(data.insights);
-                setAiRedactionCount(data.redaction?.summary?.totalRedactions || 0);
-            } else {
-                const errData = await res.json().catch(() => ({}));
-                toast.error(`AI analizi alınamadı: ${errData.error || "Sunucu hatası"}`);
-                setShowAiModal(false);
-            }
-        } catch (err) {
-            console.error("AI Insights fetch error:", err);
-            toast.error("AI servisine bağlanırken bir hata oluştu.");
-            setShowAiModal(false);
-        } finally {
-            setIsAiLoading(false);
-        }
-    };
-
     // Export helpers
     const exportCSV = () => {
         if (filteredLogs.length === 0) return;
@@ -932,27 +860,12 @@ export default function AnalyticsManager({ authToken, onNavigate }: AnalyticsMan
             log.user_agent ?? ""
         ]);
 
-        const csvContent = buildCsvContent(headers, rows);
-        const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
-        const url = URL.createObjectURL(blob);
-        const link = document.createElement("a");
-        link.setAttribute("href", url);
-        link.setAttribute("download", `telemetry_logs_${selectedApp}_${new Date().toISOString().split("T")[0]}.csv`);
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-        setTimeout(() => URL.revokeObjectURL(url), 0);
+        downloadCsv(`telemetry_logs_${selectedApp}_${new Date().toISOString().split("T")[0]}.csv`, headers, rows);
     };
 
     const exportJSON = () => {
         if (filteredLogs.length === 0) return;
-        const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(filteredLogs, null, 2));
-        const link = document.createElement("a");
-        link.setAttribute("href", dataStr);
-        link.setAttribute("download", `telemetry_logs_${selectedApp}_${new Date().toISOString().split("T")[0]}.json`);
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
+        downloadJson(`telemetry_logs_${selectedApp}_${new Date().toISOString().split("T")[0]}.json`, filteredLogs);
     };
 
     const hasActiveFilters = searchQuery !== "" || selectedPlatform !== "all" || selectedEvent !== "all" || selectedCountry !== "all" || selectedDateRange !== "all";
@@ -995,17 +908,6 @@ export default function AnalyticsManager({ authToken, onNavigate }: AnalyticsMan
 
                 {/* Right Actions */}
                 <div className="flex flex-wrap items-center gap-2.5 w-full lg:w-auto">
-                    {/* Gemini AI Insights Button */}
-                    <button
-                        onClick={handleGenerateAiInsights}
-                        disabled={isAiLoading || filteredLogs.length === 0}
-                        className="px-3.5 py-2 rounded-full text-xs font-bold flex items-center gap-2 bg-md-primary text-md-on-primary active:scale-95 transition-all disabled:opacity-50"
-                        title="Gemini AI ile son verileri analiz et ve özet rapor al"
-                    >
-                        <FaMagic size="1em" className={isAiLoading ? "animate-spin" : ""} />
-                        <span>{isAiLoading ? "Analiz Ediliyor..." : "AI Raporu Al"}</span>
-                    </button>
-
                     {onNavigate && (
                         <button
                             onClick={() => onNavigate("error-logs")}
@@ -2276,93 +2178,6 @@ export default function AnalyticsManager({ authToken, onNavigate }: AnalyticsMan
                     </div>
                 )}
             </div>
-
-            {/* AI Insights Modal */}
-            {showAiModal && (
-                <div
-                    className="fixed inset-0 bg-black/60 backdrop-blur-md flex items-center justify-center p-4 z-50 animate-fadeIn"
-                    onClick={() => !isAiLoading && setShowAiModal(false)}
-                >
-                    <div
-                        className="bg-md-surface-container w-full max-w-3xl rounded-3xl border border-md-outline-variant/30 shadow-2xl overflow-hidden flex flex-col max-h-[90vh]"
-                        onClick={(e) => e.stopPropagation()}
-                    >
-                        {/* Modal Header */}
-                        <div className="p-5 md:p-6 border-b border-md-outline-variant/30 flex items-center justify-between bg-md-primary/10">
-                            <div className="flex items-center gap-3">
-                                <div className="w-10 h-10 rounded-xl bg-md-primary text-md-on-primary flex items-center justify-center text-lg shadow-md shrink-0">
-                                    <FaRobot size="1em" />
-                                </div>
-                                <div>
-                                    <h3 className="font-bold text-lg text-md-on-surface flex items-center gap-2">
-                                        Gemini AI Analiz & İçgörü Raporu
-                                    </h3>
-                                    <p className="text-xs text-md-on-surface-variant mt-0.5">
-                                        Kapsam: {selectedApp === "all" ? "Tüm Uygulamalar" : selectedApp} • Gerçek Zamanlı Telemetri Analizi
-                                    </p>
-                                </div>
-                            </div>
-
-                            <button
-                                onClick={() => setShowAiModal(false)}
-                                className="p-2 rounded-xl text-md-on-surface-variant hover:text-md-on-surface-variant hover:text-md-on-surface hover:bg-md-surface-container-high transition"
-                            >
-                                <FaTimes size="1em" />
-                            </button>
-                        </div>
-
-                        {/* Modal Body */}
-                        <div className="p-5 md:p-6 overflow-y-auto space-y-4 text-xs leading-relaxed text-md-on-surface">
-                            {isAiLoading ? (
-                                <div className="py-16 flex flex-col items-center justify-center gap-3 text-md-on-surface-variant">
-                                    <FaMagic size="1em" className="animate-spin text-3xl text-md-primary" />
-                                    <p className="text-sm font-bold text-md-on-surface">
-                                        Gemini telemetri verilerinizi analiz ediyor...
-                                    </p>
-                                    <p className="text-xs text-md-on-surface-variant">
-                                        Trendler, anomali tespiti ve kullanıcı alışkanlıkları işleniyor.
-                                    </p>
-                                </div>
-                            ) : aiInsights ? (
-                                <div className="prose dark:prose-invert max-w-none text-xs space-y-3">
-                                    <div className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-md-success-container border border-md-success/70 text-md-success text-xs font-medium">
-                                        <FaShieldAlt size="1em" className="shrink-0 text-md-success" />
-                                        <span>
-                                            Veriler AI&apos;ya gönderilmeden önce kişisel bilgilerden arındırıldı
-                                            {aiRedactionCount > 0 ? ` (${aiRedactionCount} alan sansürlendi)` : " (yalnızca anonim toplu metrikler paylaşıldı)"}.
-                                        </span>
-                                    </div>
-                                    <div className="whitespace-pre-wrap font-sans text-xs sm:text-sm leading-relaxed p-4 bg-md-surface-container-low rounded-2xl border border-md-outline-variant/30">
-                                        {aiInsights}
-                                    </div>
-                                </div>
-                            ) : (
-                                <div className="py-8 text-center text-md-on-surface-variant">Rapor üretilemedi.</div>
-                            )}
-                        </div>
-
-                        {/* Modal Footer */}
-                        <div className="p-4 md:p-5 border-t border-md-outline-variant/30 bg-md-surface-container-low flex items-center justify-between">
-                            {aiInsights && (
-                                <button
-                                    onClick={() => handleCopy(aiInsights, "ai-report")}
-                                    className="px-4 py-2 bg-md-surface-container-highest text-md-on-surface rounded-xl font-bold flex items-center gap-2 border border-md-outline-variant/40 border-md-outline-variant transition"
-                                >
-                                    {copiedField === "ai-report" ? <FaCheck size="1em" className="text-md-success" /> : <FaCopy size="1em" />}
-                                    <span>{copiedField === "ai-report" ? "Kopyalandı!" : "Raporu Kopyala"}</span>
-                                </button>
-                            )}
-
-                            <button
-                                onClick={() => setShowAiModal(false)}
-                                className="px-5 py-2 bg-md-on-surface text-md-surface rounded-full font-bold transition ml-auto hover:opacity-90"
-                            >
-                                Kapat
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            )}
 
             {/* User Journey Modal / Drawer */}
             {journeyUserId && (
