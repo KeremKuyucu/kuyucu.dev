@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { ArrowUp, Code2 } from "lucide-react";
 import { translations, Language } from "@/app/data/translations";
@@ -46,7 +46,13 @@ const FooterComponent: React.FC = () => {
   const isTr = pathname === "/tr" || pathname.startsWith("/tr/");
   const lang: Language = isTr ? "tr" : "en";
   const t = translations[lang].footer;
-  const currentYear = new Date().getFullYear();
+  // Start from the year in the static HTML; reading the clock while rendering
+  // breaks hydration once the year changes after a build.
+  const [currentYear, setCurrentYear] = useState(process.env.BUILD_YEAR);
+
+  useEffect(() => {
+    setCurrentYear(String(new Date().getFullYear()));
+  }, []);
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
