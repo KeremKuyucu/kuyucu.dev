@@ -129,7 +129,7 @@ const Navbar: React.FC<NavbarProps> = ({ showLangSwitcher = true }) => {
         <Link
           href={homePath}
           aria-label="Kerem Kuyucu"
-          className="w-14 h-14 rounded-[18px] hover:rounded-full m3-shape-transition press bg-md-primary-container text-md-on-primary-container flex items-center justify-center"
+          className="w-14 h-14 rounded-[18px] hover:rounded-pill m3-shape-transition press bg-md-primary-container text-md-on-primary-container flex items-center justify-center"
         >
           <KKMark className="w-9 h-auto" />
         </Link>

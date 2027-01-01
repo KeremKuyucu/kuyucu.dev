@@ -534,7 +534,7 @@ function AdminDashboardContent() {
                 <div>
                     <div className={`p-4 flex items-center ${isSidebarCollapsed ? "justify-center flex-col gap-3" : "justify-between"} border-b border-md-outline-variant/30`}>
                         <div className="flex items-center gap-3 overflow-hidden">
-                            <div className="w-11 h-11 rounded-[16px] hover:rounded-full m3-shape-transition bg-md-primary-container text-md-on-primary-container flex items-center justify-center shrink-0">
+                            <div className="w-11 h-11 rounded-[16px] hover:rounded-pill m3-shape-transition bg-md-primary-container text-md-on-primary-container flex items-center justify-center shrink-0">
                                 <KKMark className="w-7 h-auto" />
                             </div>
                             {!isSidebarCollapsed && (

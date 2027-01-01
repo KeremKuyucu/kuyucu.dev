@@ -279,7 +279,7 @@ const ContactSection: React.FC<ContactSectionProps> = ({ lang = "en" }) => {
               <div className="flex items-center gap-[2px] mb-4">
                 <a
                   href={`mailto:${CONTACT_EMAIL}`}
-                  className="flex-1 min-w-0 inline-flex items-center gap-2.5 h-12 px-4 rounded-l-full rounded-r-[8px] hover:rounded-full m3-shape-transition press bg-md-primary-container text-md-on-primary-container text-sm font-medium"
+                  className="flex-1 min-w-0 inline-flex items-center gap-2.5 h-12 px-4 rounded-l-pill rounded-r-[8px] hover:rounded-pill m3-shape-transition press bg-md-primary-container text-md-on-primary-container text-sm font-medium"
                 >
                   <Mail className="w-4 h-4 shrink-0" aria-hidden="true" />
                   <span className="truncate">{CONTACT_EMAIL}</span>
@@ -288,7 +288,7 @@ const ContactSection: React.FC<ContactSectionProps> = ({ lang = "en" }) => {
                   type="button"
                   onClick={handleCopyEmail}
                   aria-label={t.copyEmail}
-                  className="shrink-0 inline-flex items-center gap-1.5 h-12 px-4 rounded-l-[8px] rounded-r-full hover:rounded-full m3-shape-transition press bg-md-primary-container text-md-on-primary-container text-xs sm:text-sm font-medium cursor-pointer"
+                  className="shrink-0 inline-flex items-center gap-1.5 h-12 px-4 rounded-l-[8px] rounded-r-pill hover:rounded-pill m3-shape-transition press bg-md-primary-container text-md-on-primary-container text-xs sm:text-sm font-medium cursor-pointer"
                 >
                   {copied ? (
                     <>

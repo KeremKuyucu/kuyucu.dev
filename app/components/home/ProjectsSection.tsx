@@ -194,8 +194,8 @@ const ExpressiveProjectCard: React.FC<ExpressiveProjectCardProps> = ({
               href={detailHref}
               className={`inline-flex items-center gap-1.5 h-10 pl-4 pr-3.5 m3-shape-transition press bg-md-primary-container text-md-on-primary-container hover:opacity-92 text-xs sm:text-sm font-medium ${
                 secondaryAction
-                  ? "rounded-l-full rounded-r-[6px] hover:rounded-full"
-                  : "rounded-full pr-4"
+                  ? "rounded-l-pill rounded-r-[6px] hover:rounded-pill"
+                  : "rounded-pill pr-4"
               }`}
             >
               <span>{t.details}</span>
@@ -207,7 +207,7 @@ const ExpressiveProjectCard: React.FC<ExpressiveProjectCardProps> = ({
                 href={secondaryAction.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 h-10 pl-3.5 pr-4 rounded-l-[6px] rounded-r-full hover:rounded-full m3-shape-transition press bg-md-primary-container text-md-on-primary-container hover:opacity-92 text-xs sm:text-sm font-medium"
+                className="inline-flex items-center gap-1.5 h-10 pl-3.5 pr-4 rounded-l-[6px] rounded-r-pill hover:rounded-pill m3-shape-transition press bg-md-primary-container text-md-on-primary-container hover:opacity-92 text-xs sm:text-sm font-medium"
               >
                 <span>{secondaryAction.label}</span>
                 <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
@@ -269,7 +269,7 @@ const FeaturedProject: React.FC<Omit<ExpressiveProjectCardProps, "layout">> = ({
   const detailHref =
     lang === "tr" ? `/tr/projects/${categorySlug}` : `/projects/${categorySlug}`;
   const quietButton =
-    "inline-flex items-center gap-2 h-12 px-5 rounded-full border border-current text-sm font-semibold hover:rounded-[14px] m3-shape-transition press";
+    "inline-flex items-center gap-2 h-12 px-5 rounded-pill border border-current text-sm font-semibold hover:rounded-[14px] m3-shape-transition press";
 
   return (
     <article className="mb-4 rounded-[32px] overflow-hidden bg-md-primary text-md-on-primary grid grid-cols-1 lg:grid-cols-12">
@@ -324,7 +324,7 @@ const FeaturedProject: React.FC<Omit<ExpressiveProjectCardProps, "layout">> = ({
                 href={project.viewLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 h-12 px-6 rounded-full bg-md-on-primary text-md-primary text-sm font-bold hover:rounded-[14px] m3-shape-transition press"
+                className="inline-flex items-center gap-2 h-12 px-6 rounded-pill bg-md-on-primary text-md-primary text-sm font-bold hover:rounded-[14px] m3-shape-transition press"
               >
                 <span>{t.viewProject}</span>
                 <ExternalLink className="w-4 h-4" aria-hidden="true" />
@@ -444,11 +444,11 @@ const ProjectsSection: React.FC<ProjectsSectionProps> = ({ lang = "en" }) => {
               const isFirst = idx === 0;
               const isLast = idx === filterOptions.length - 1;
               const shapeClass = selected
-                ? "rounded-full"
+                ? "rounded-pill"
                 : isFirst
-                ? "rounded-l-full rounded-r-[10px]"
+                ? "rounded-l-pill rounded-r-[10px]"
                 : isLast
-                ? "rounded-l-[10px] rounded-r-full"
+                ? "rounded-l-[10px] rounded-r-pill"
                 : "rounded-[10px]";
 
               return (

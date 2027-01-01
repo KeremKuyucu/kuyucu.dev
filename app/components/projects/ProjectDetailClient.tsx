@@ -262,7 +262,7 @@ const ProjectDetailClient: React.FC<ProjectDetailClientProps> = ({
                               href={project.viewLink}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-2 h-11 pl-6 pr-5 rounded-l-full rounded-r-[8px] hover:rounded-full m3-shape-transition press bg-md-primary text-md-on-primary text-sm font-medium"
+                              className="inline-flex items-center gap-2 h-11 pl-6 pr-5 rounded-l-pill rounded-r-[8px] hover:rounded-pill m3-shape-transition press bg-md-primary text-md-on-primary text-sm font-medium"
                             >
                               <span>{t.viewProject}</span>
                               <ExternalLink className="w-4 h-4" aria-hidden="true" />
@@ -271,7 +271,7 @@ const ProjectDetailClient: React.FC<ProjectDetailClientProps> = ({
                               href={project.githubLink}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-2 h-11 pl-5 pr-6 rounded-l-[8px] rounded-r-full hover:rounded-full m3-shape-transition press bg-md-primary text-md-on-primary text-sm font-medium"
+                              className="inline-flex items-center gap-2 h-11 pl-5 pr-6 rounded-l-[8px] rounded-r-pill hover:rounded-pill m3-shape-transition press bg-md-primary text-md-on-primary text-sm font-medium"
                             >
                               <span>{t.github}</span>
                               <ExternalLink className="w-4 h-4" aria-hidden="true" />

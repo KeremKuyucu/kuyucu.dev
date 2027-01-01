@@ -66,7 +66,7 @@ export default function AuthAppCards() {
                     alt=""
                     width={48}
                     height={48}
-                    className="w-12 h-12 rounded-[16px] group-hover:rounded-full m3-shape-transition shrink-0"
+                    className="w-12 h-12 rounded-[16px] group-hover:rounded-pill m3-shape-transition shrink-0"
                   />
                   <div>
                     <h3 className="text-lg font-bold text-md-on-surface group-hover:text-md-primary transition-colors">
