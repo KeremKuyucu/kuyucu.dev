@@ -85,14 +85,14 @@ export const projectsByCategoryEN: { [key: string]: Project[] } = {
       platform: "mobile",
       title: "GeoGame",
       description:
-        "Geography quiz game featuring 7 game modes, 7 languages, and Supabase-backed leaderboards.",
+        "Geography game with 9 modes, from guessing flags and capitals to finding the shortest border path between two countries.",
       longDescription:
-        "Cross-platform geography game targeting Android and Web with 7-language localization (EN, TR, DE, FR, ES, PT, RU). Features 7 game modes—Coat of Arms, Flags, Capitals, Distance, Borderline, Border Path, and Find on Map—backed by offline play and Supabase profiles and leaderboards.",
+        "Cross-platform geography game targeting Android and Web with 7-language localization (EN, TR, DE, FR, ES, PT, RU). Features 9 game modes—Coat of Arms, Flags, Capitals, Distance, Borderline, Border Path, Find on Map, Higher or Lower, and Not a Neighbor—backed by offline play and Supabase profiles and leaderboards.",
       features: [
-        "Android & Web builds",
-        "7 unique game modes",
-        "Supabase auth & leaderboards",
-        "7 languages supported",
+        "Daily challenge: same 10 questions for everyone",
+        "Offline play, scores sync later",
+        "Online leaderboards & player stats",
+        "Available in 7 languages",
       ],
       techStack: ["Flutter", "Dart", "Supabase"],
       githubLink: "https://github.com/KeremKuyucu/GeoGame",
@@ -258,13 +258,13 @@ export const projectsByCategoryTR: { [key: string]: Project[] } = {
       platform: "mobile",
       title: "GeoGame",
       description:
-        "7 oyun modu, 7 dil desteği ve Supabase liderlik tablosu sunan çok platformlu coğrafya bilgi oyunu.",
+        "Bayrak ve başkent tahmininden iki ülke arasındaki en kısa sınır yolunu bulmaya kadar 9 modlu coğrafya oyunu.",
       longDescription:
-        "Android ve Web için 7 dilde (TR, EN, DE, FR, ES, PT, RU) geliştirilmiş coğrafya oyunu. Arma Avı, Bayrak, Başkent, Mesafe, Sınır Hattı, Sınır Yolu ve Haritada Bul olmak üzere 7 oyun modu, çevrimdışı oynanış ve Supabase tabanlı profil ile liderlik tablosu içerir.",
+        "Android ve Web için 7 dilde (TR, EN, DE, FR, ES, PT, RU) geliştirilmiş coğrafya oyunu. Arma Avı, Bayrak, Başkent, Mesafe, Sınır Hattı, Sınır Yolu, Haritada Bul, Büyük mü Küçük mü ve Hangisi Komşu Değildir olmak üzere 9 oyun modu, çevrimdışı oynanış ve Supabase tabanlı profil ile liderlik tablosu içerir.",
       features: [
-        "Android ve Web derlemeleri",
-        "7 farklı oyun modu",
-        "Supabase profil ve liderlik tablosu",
+        "Günlük Yarış: herkese aynı 10 soru",
+        "Çevrimdışı oynanış, skorlar sonradan eşitlenir",
+        "Çevrimiçi liderlik tablosu ve istatistikler",
         "7 dil desteği",
       ],
       techStack: ["Flutter", "Dart", "Supabase"],
@@ -283,7 +283,7 @@ export const projectsByCategoryTR: { [key: string]: Project[] } = {
       description:
         "Windows Copilot tuşunu çoklu tıklama ile mikrofon, medya ve özel eylemlere dönüştüren C++20 Win32 sistem tepsisi aracı.",
       longDescription:
-        "Win32 API ile C++20'de yazılmış yerel Windows aracı. Copilot tuşunu (LWin + LShift + F23 / VK_LAUNCH_APP1) düşük seviyeli klavye kancası (WH_KEYBOARD_LL) ile yakalayarak Başlat Menüsüne Win/Shift sızıntısını önler ve standart kısayolları bozmaz. 1–4 tıklama ve basılı tutma hareketlerine MicMute, PushToTalk, medya kontrolleri, LockScreen veya CustomApp atar; mikrofon susturma göstergesi ve Config.hpp üzerinden derleme zamanı yapılandırma sunar.",
+        "Win32 API ile C++20'de yazılmış native Windows aracı. Copilot tuşunu (LWin + LShift + F23 / VK_LAUNCH_APP1) düşük seviyeli klavye kancası (WH_KEYBOARD_LL) ile yakalayarak Başlat Menüsüne Win/Shift sızıntısını önler ve standart kısayolları bozmaz. 1–4 tıklama ve basılı tutma hareketlerine MicMute, PushToTalk, medya kontrolleri, LockScreen veya CustomApp atar; mikrofon susturma göstergesi ve Config.hpp üzerinden derleme zamanı yapılandırma sunar.",
       features: [
         "C++20 Win32 sistem tepsisi uygulaması",
         "Win/Shift sızıntısı önleyen düşük seviyeli hook",

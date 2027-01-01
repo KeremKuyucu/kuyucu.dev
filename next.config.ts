@@ -45,6 +45,10 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  env: {
+    // Pages are static, so the footer hydrates with the year of the build
+    BUILD_YEAR: String(new Date().getFullYear()),
+  },
   images: {
     formats: ["image/avif", "image/webp"],
   },

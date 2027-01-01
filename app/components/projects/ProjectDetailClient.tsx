@@ -75,6 +75,9 @@ const ProjectDetailClient: React.FC<ProjectDetailClientProps> = ({
   };
 
   const backHref = lang === "tr" ? "/tr#projects" : "/#projects";
+  // A lone project's card already has its title and summary
+  const isGroup = projects.length > 1;
+  const ProjectTitle = isGroup ? "h2" : "h1";
 
   return (
     <div className="min-h-screen bg-md-surface text-md-on-surface">
@@ -91,14 +94,16 @@ const ProjectDetailClient: React.FC<ProjectDetailClientProps> = ({
               <span>{t.backToHome}</span>
             </Link>
 
-            <header className="rounded-[32px] bg-md-surface-container p-7 sm:p-10 mb-6">
-              <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-md-on-surface">
-                {info.name}
-              </h1>
-              <p className="mt-3 text-base sm:text-lg text-md-on-surface-variant max-w-3xl leading-relaxed">
-                {info.description}
-              </p>
-            </header>
+            {isGroup && (
+              <header className="rounded-[32px] bg-md-surface-container p-7 sm:p-10 mb-6">
+                <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-md-on-surface">
+                  {info.name}
+                </h1>
+                <p className="mt-3 text-base sm:text-lg text-md-on-surface-variant max-w-3xl leading-relaxed">
+                  {info.description}
+                </p>
+              </header>
+            )}
 
             <div className="space-y-6">
               {projects.map((project, index) => {
@@ -114,7 +119,7 @@ const ProjectDetailClient: React.FC<ProjectDetailClientProps> = ({
                     className="rounded-[28px] bg-md-surface-container overflow-hidden grid grid-cols-1 lg:grid-cols-12"
                   >
                     {/* High-contrast pastel showcase stage */}
-                    <div className="lg:col-span-6 bg-md-showcase rounded-[24px] p-5 sm:p-7 flex items-center justify-center">
+                    <div className="lg:col-span-6 lg:self-start bg-md-showcase rounded-[24px] p-5 sm:p-7">
                       <button
                         type="button"
                         onClick={() =>
@@ -148,9 +153,15 @@ const ProjectDetailClient: React.FC<ProjectDetailClientProps> = ({
                     {/* Content column */}
                     <div className="lg:col-span-6 p-6 sm:p-8 flex flex-col">
                       <div className="flex items-start justify-between gap-3">
-                        <h2 className="text-2xl sm:text-3xl font-bold text-md-on-surface">
+                        <ProjectTitle
+                          className={`font-bold text-md-on-surface ${
+                            isGroup
+                              ? "text-2xl sm:text-3xl"
+                              : "text-4xl sm:text-5xl tracking-tight"
+                          }`}
+                        >
                           {project.title}
-                        </h2>
+                        </ProjectTitle>
                         <div className="flex flex-wrap justify-end gap-1.5">
                           {project.isNew && (
                             <span className="px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap bg-md-showcase-pill-active text-md-showcase-pill-active-on">
