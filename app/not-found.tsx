@@ -39,7 +39,7 @@ export default function NotFound() {
             <div className="mt-7 inline-flex items-center gap-[2px]">
               <Link
                 href="/"
-                className="inline-flex items-center gap-2 h-11 pl-5 pr-4 rounded-l-full rounded-r-[8px] hover:rounded-full m3-shape-transition bg-md-primary text-md-on-primary text-sm font-medium"
+                className="inline-flex items-center gap-2 h-11 pl-5 pr-4 rounded-l-full rounded-r-[8px] hover:rounded-full m3-shape-transition press bg-md-primary text-md-on-primary text-sm font-medium"
               >
                 <ArrowLeft className="w-4 h-4" aria-hidden="true" />
                 <span>Home</span>
@@ -47,7 +47,7 @@ export default function NotFound() {
 
               <Link
                 href="/tr"
-                className="inline-flex items-center gap-2 h-11 pl-4 pr-5 rounded-l-[8px] rounded-r-full hover:rounded-full m3-shape-transition bg-md-primary text-md-on-primary text-sm font-medium"
+                className="inline-flex items-center gap-2 h-11 pl-4 pr-5 rounded-l-[8px] rounded-r-full hover:rounded-full m3-shape-transition press bg-md-primary text-md-on-primary text-sm font-medium"
               >
                 <span>Ana Sayfa</span>
               </Link>

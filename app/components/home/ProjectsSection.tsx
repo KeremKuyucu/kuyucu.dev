@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useLayoutEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -192,7 +192,7 @@ const ExpressiveProjectCard: React.FC<ExpressiveProjectCardProps> = ({
           <div className="inline-flex items-center gap-[2px]">
             <Link
               href={detailHref}
-              className={`inline-flex items-center gap-1.5 h-10 pl-4 pr-3.5 m3-shape-transition bg-md-primary-container text-md-on-primary-container hover:opacity-92 text-xs sm:text-sm font-medium ${
+              className={`inline-flex items-center gap-1.5 h-10 pl-4 pr-3.5 m3-shape-transition press bg-md-primary-container text-md-on-primary-container hover:opacity-92 text-xs sm:text-sm font-medium ${
                 secondaryAction
                   ? "rounded-l-full rounded-r-[6px] hover:rounded-full"
                   : "rounded-full pr-4"
@@ -207,7 +207,7 @@ const ExpressiveProjectCard: React.FC<ExpressiveProjectCardProps> = ({
                 href={secondaryAction.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 h-10 pl-3.5 pr-4 rounded-l-[6px] rounded-r-full hover:rounded-full m3-shape-transition bg-md-primary-container text-md-on-primary-container hover:opacity-92 text-xs sm:text-sm font-medium"
+                className="inline-flex items-center gap-1.5 h-10 pl-3.5 pr-4 rounded-l-[6px] rounded-r-full hover:rounded-full m3-shape-transition press bg-md-primary-container text-md-on-primary-container hover:opacity-92 text-xs sm:text-sm font-medium"
               >
                 <span>{secondaryAction.label}</span>
                 <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
@@ -221,7 +221,7 @@ const ExpressiveProjectCard: React.FC<ExpressiveProjectCardProps> = ({
                 href={project.playStoreLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full bg-md-secondary-container text-md-on-secondary-container hover:opacity-90 text-xs font-medium transition-opacity"
+                className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full bg-md-secondary-container text-md-on-secondary-container hover:opacity-90 text-xs font-medium press"
               >
                 <SiGoogleplay className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                 <span>Google Play</span>
@@ -233,7 +233,7 @@ const ExpressiveProjectCard: React.FC<ExpressiveProjectCardProps> = ({
                 href={extraGithub}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center h-9 px-3.5 rounded-full bg-md-surface-container-high hover:bg-md-secondary-container text-md-on-surface text-xs font-medium transition-colors"
+                className="inline-flex items-center h-9 px-3.5 rounded-full bg-md-surface-container-high hover:bg-md-secondary-container text-md-on-surface text-xs font-medium press"
               >
                 {t.github}
               </a>
@@ -269,7 +269,7 @@ const FeaturedProject: React.FC<Omit<ExpressiveProjectCardProps, "layout">> = ({
   const detailHref =
     lang === "tr" ? `/tr/projects/${categorySlug}` : `/projects/${categorySlug}`;
   const quietButton =
-    "inline-flex items-center gap-2 h-12 px-5 rounded-full border border-current text-sm font-semibold hover:rounded-[14px] m3-shape-transition";
+    "inline-flex items-center gap-2 h-12 px-5 rounded-full border border-current text-sm font-semibold hover:rounded-[14px] m3-shape-transition press";
 
   return (
     <article className="mb-4 rounded-[32px] overflow-hidden bg-md-primary text-md-on-primary grid grid-cols-1 lg:grid-cols-12">
@@ -324,7 +324,7 @@ const FeaturedProject: React.FC<Omit<ExpressiveProjectCardProps, "layout">> = ({
                 href={project.viewLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 h-12 px-6 rounded-full bg-md-on-primary text-md-primary text-sm font-bold hover:rounded-[14px] m3-shape-transition"
+                className="inline-flex items-center gap-2 h-12 px-6 rounded-full bg-md-on-primary text-md-primary text-sm font-bold hover:rounded-[14px] m3-shape-transition press"
               >
                 <span>{t.viewProject}</span>
                 <ExternalLink className="w-4 h-4" aria-hidden="true" />
@@ -357,6 +357,18 @@ const FEATURED_SLUG = "geogame";
 const ProjectsSection: React.FC<ProjectsSectionProps> = ({ lang = "en" }) => {
   const [filter, setFilter] = useState<PlatformFilter>("all");
   const githubData = useGithubRepos(lang);
+  const listRef = useRef<HTMLDivElement>(null);
+  const shownFilter = useRef(filter);
+
+  // Cards change size and place with the filter: fade the new set in as a whole
+  useLayoutEffect(() => {
+    if (shownFilter.current === filter) return;
+    shownFilter.current = filter;
+    listRef.current?.animate([{ opacity: 0 }, { opacity: 1 }], {
+      duration: 180,
+      easing: "cubic-bezier(0.2, 0, 0, 1)",
+    });
+  }, [filter]);
 
   const t = translations[lang].projects;
   const projectsByCategory = useMemo(() => getProjectsByCategory(lang), [lang]);
@@ -445,7 +457,7 @@ const ProjectsSection: React.FC<ProjectsSectionProps> = ({ lang = "en" }) => {
                   type="button"
                   onClick={() => setFilter(option)}
                   aria-pressed={selected}
-                  className={`inline-flex items-center gap-1.5 h-10 px-3 sm:px-5 text-[13px] sm:text-sm font-medium whitespace-nowrap m3-shape-transition cursor-pointer ${shapeClass} ${
+                  className={`inline-flex items-center gap-1.5 h-10 px-3 sm:px-5 text-[13px] sm:text-sm font-medium whitespace-nowrap m3-shape-transition press cursor-pointer ${shapeClass} ${
                     selected
                       ? "bg-md-showcase-pill-active text-md-showcase-pill-active-on"
                       : "bg-md-showcase-pill text-md-showcase-pill-on hover:opacity-90"
@@ -459,35 +471,37 @@ const ProjectsSection: React.FC<ProjectsSectionProps> = ({ lang = "en" }) => {
           </div>
         </div>
 
-        {featured && (
-          <FeaturedProject
-            project={featured.project}
-            categorySlug={featured.categorySlug}
-            ghData={getGhData(featured.project)}
-            lang={lang}
-          />
-        )}
+        <div ref={listRef}>
+          {featured && (
+            <FeaturedProject
+              project={featured.project}
+              categorySlug={featured.categorySlug}
+              ghData={getGhData(featured.project)}
+              lang={lang}
+            />
+          )}
 
-        {/* Bento grid: 2 + 3 for five cards, 2 + 2 + 3 for seven, 3 per row otherwise */}
-        <div className="grid grid-cols-1 md:grid-cols-6 gap-4">
-          {displayedProjects.map(({ project, categorySlug }, index) => {
-            const { spanClass, layout } = getBentoConfig(
-              index,
-              displayedProjects.length
-            );
+          {/* Bento grid: 2 + 3 for five cards, 2 + 2 + 3 for seven, 3 per row otherwise */}
+          <div className="grid grid-cols-1 md:grid-cols-6 gap-4">
+            {displayedProjects.map(({ project, categorySlug }, index) => {
+              const { spanClass, layout } = getBentoConfig(
+                index,
+                displayedProjects.length
+              );
 
-            return (
-              <div key={`${categorySlug}-${project.title}`} className={spanClass}>
-                <ExpressiveProjectCard
-                  project={project}
-                  categorySlug={categorySlug}
-                  ghData={getGhData(project)}
-                  lang={lang}
-                  layout={layout}
-                />
-              </div>
-            );
-          })}
+              return (
+                <div key={`${categorySlug}-${project.title}`} className={spanClass}>
+                  <ExpressiveProjectCard
+                    project={project}
+                    categorySlug={categorySlug}
+                    ghData={getGhData(project)}
+                    lang={lang}
+                    layout={layout}
+                  />
+                </div>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>

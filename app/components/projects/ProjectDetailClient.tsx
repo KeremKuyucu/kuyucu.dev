@@ -50,14 +50,16 @@ const ProjectDetailClient: React.FC<ProjectDetailClientProps> = ({
 }) => {
   const githubData = useGithubRepos(lang);
   const [imageErrors, setImageErrors] = useState<Record<number, boolean>>({});
+  // The image outlives closing so it can fade out
   const [lightbox, setLightbox] = useState<LightboxImage | null>(null);
+  const [lightboxOpen, setLightboxOpen] = useState(false);
   const t = translations[lang].projects;
   const lightboxSize = lightbox ? getProjectImageSize(lightbox.src) : null;
 
   useEffect(() => {
-    if (!lightbox) return;
+    if (!lightboxOpen) return;
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setLightbox(null);
+      if (e.key === "Escape") setLightboxOpen(false);
     };
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
@@ -66,7 +68,7 @@ const ProjectDetailClient: React.FC<ProjectDetailClientProps> = ({
       document.body.style.overflow = prevOverflow;
       window.removeEventListener("keydown", onKeyDown);
     };
-  }, [lightbox]);
+  }, [lightboxOpen]);
 
   const getGhData = (githubLink?: string) => {
     if (!githubLink) return null;
@@ -88,7 +90,7 @@ const ProjectDetailClient: React.FC<ProjectDetailClientProps> = ({
           <div className="max-w-[1320px] mx-auto">
             <Link
               href={backHref}
-              className="inline-flex items-center gap-2 h-10 px-4 rounded-full bg-md-surface-container hover:bg-md-surface-container-highest text-sm font-medium text-md-on-surface transition-colors mb-6"
+              className="inline-flex items-center gap-2 h-10 px-4 rounded-full bg-md-surface-container hover:bg-md-surface-container-highest text-sm font-medium text-md-on-surface press mb-6"
             >
               <ArrowLeft className="w-4 h-4" aria-hidden="true" />
               <span>{t.backToHome}</span>
@@ -122,13 +124,14 @@ const ProjectDetailClient: React.FC<ProjectDetailClientProps> = ({
                     <div className="lg:col-span-6 lg:self-start bg-md-showcase rounded-[24px] p-5 sm:p-7">
                       <button
                         type="button"
-                        onClick={() =>
+                        onClick={() => {
                           setLightbox({
                             src: resolvedSrc,
                             alt: project.altText,
                             title: project.title,
-                          })
-                        }
+                          });
+                          setLightboxOpen(true);
+                        }}
                         aria-label={`${project.title} — ${t.zoom}`}
                         className="group relative w-full cursor-zoom-in rounded-[18px] overflow-hidden bg-md-showcase-card shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-md-primary"
                       >
@@ -259,7 +262,7 @@ const ProjectDetailClient: React.FC<ProjectDetailClientProps> = ({
                               href={project.viewLink}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-2 h-11 pl-6 pr-5 rounded-l-full rounded-r-[8px] hover:rounded-full m3-shape-transition bg-md-primary text-md-on-primary text-sm font-medium"
+                              className="inline-flex items-center gap-2 h-11 pl-6 pr-5 rounded-l-full rounded-r-[8px] hover:rounded-full m3-shape-transition press bg-md-primary text-md-on-primary text-sm font-medium"
                             >
                               <span>{t.viewProject}</span>
                               <ExternalLink className="w-4 h-4" aria-hidden="true" />
@@ -268,7 +271,7 @@ const ProjectDetailClient: React.FC<ProjectDetailClientProps> = ({
                               href={project.githubLink}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-2 h-11 pl-5 pr-6 rounded-l-[8px] rounded-r-full hover:rounded-full m3-shape-transition bg-md-primary text-md-on-primary text-sm font-medium"
+                              className="inline-flex items-center gap-2 h-11 pl-5 pr-6 rounded-l-[8px] rounded-r-full hover:rounded-full m3-shape-transition press bg-md-primary text-md-on-primary text-sm font-medium"
                             >
                               <span>{t.github}</span>
                               <ExternalLink className="w-4 h-4" aria-hidden="true" />
@@ -281,7 +284,7 @@ const ProjectDetailClient: React.FC<ProjectDetailClientProps> = ({
                                 href={project.viewLink}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-2 h-11 px-6 rounded-full bg-md-primary text-md-on-primary text-sm font-medium hover:opacity-92 transition-opacity"
+                                className="inline-flex items-center gap-2 h-11 px-6 rounded-full bg-md-primary text-md-on-primary text-sm font-medium hover:opacity-92 press"
                               >
                                 <span>{t.viewProject}</span>
                                 <ExternalLink className="w-4 h-4" aria-hidden="true" />
@@ -292,7 +295,7 @@ const ProjectDetailClient: React.FC<ProjectDetailClientProps> = ({
                                 href={project.githubLink}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-2 h-11 px-6 rounded-full bg-md-primary-container text-md-on-primary-container text-sm font-medium hover:opacity-90 transition-opacity"
+                                className="inline-flex items-center gap-2 h-11 px-6 rounded-full bg-md-primary-container text-md-on-primary-container text-sm font-medium hover:opacity-90 press"
                               >
                                 <span>{t.github}</span>
                                 <ExternalLink className="w-4 h-4" aria-hidden="true" />
@@ -306,7 +309,7 @@ const ProjectDetailClient: React.FC<ProjectDetailClientProps> = ({
                             href={project.playStoreLink}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-2 h-11 px-5 rounded-full bg-md-secondary-container text-md-on-secondary-container hover:opacity-90 text-sm font-medium transition-opacity"
+                            className="inline-flex items-center gap-2 h-11 px-5 rounded-full bg-md-secondary-container text-md-on-secondary-container hover:opacity-90 text-sm font-medium press"
                           >
                             <SiGoogleplay className="w-4 h-4 shrink-0" aria-hidden="true" />
                             <span>Google Play</span>
@@ -343,21 +346,22 @@ const ProjectDetailClient: React.FC<ProjectDetailClientProps> = ({
           role="dialog"
           aria-modal="true"
           aria-label={lightbox.title}
-          onClick={() => setLightbox(null)}
-          className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-8 bg-black/80 cursor-zoom-out"
+          data-open={lightboxOpen || undefined}
+          onClick={() => setLightboxOpen(false)}
+          className="reveal lightbox fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-8 bg-black/80 cursor-zoom-out"
         >
           <button
             type="button"
-            onClick={() => setLightbox(null)}
+            onClick={() => setLightboxOpen(false)}
             aria-label={t.close}
-            className="fixed top-5 right-5 z-50 inline-flex items-center justify-center w-11 h-11 rounded-full bg-md-surface-container-high text-md-on-surface hover:bg-md-surface-container-highest transition-colors cursor-pointer"
+            className="fixed top-5 right-5 z-50 inline-flex items-center justify-center w-11 h-11 rounded-full bg-md-surface-container-high text-md-on-surface hover:bg-md-surface-container-highest press cursor-pointer"
           >
             <X className="w-5 h-5" aria-hidden="true" />
           </button>
 
           <div
             onClick={(e) => e.stopPropagation()}
-            className="flex flex-col items-center cursor-default"
+            className="lightbox-stage flex flex-col items-center cursor-default"
             // As large as the screen allows, without outgrowing its height
             style={{
               width: `min(100%, 1400px, ${((82 * lightboxSize.width) / lightboxSize.height).toFixed(1)}vh)`,

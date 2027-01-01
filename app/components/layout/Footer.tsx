@@ -68,7 +68,7 @@ const FooterComponent: React.FC = () => {
             href="https://github.com/KeremKuyucu/kuyucu.dev"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 h-10 px-4 rounded-full bg-md-surface-container-high hover:bg-md-surface-container-highest text-md-on-surface text-xs sm:text-sm font-medium transition-colors"
+            className="inline-flex items-center gap-2 h-10 px-4 rounded-full bg-md-surface-container-high hover:bg-md-surface-container-highest text-md-on-surface text-xs sm:text-sm font-medium press"
           >
             <Code2 className="w-4 h-4" aria-hidden="true" />
             <span>{t.sourceCode}</span>
@@ -78,7 +78,7 @@ const FooterComponent: React.FC = () => {
             type="button"
             onClick={scrollToTop}
             aria-label={t.backToTop}
-            className="inline-flex items-center gap-1.5 h-10 px-4 rounded-full bg-md-secondary-container text-md-on-secondary-container hover:opacity-90 text-xs sm:text-sm font-medium transition-opacity cursor-pointer"
+            className="inline-flex items-center gap-1.5 h-10 px-4 rounded-full bg-md-secondary-container text-md-on-secondary-container hover:opacity-90 text-xs sm:text-sm font-medium press cursor-pointer"
           >
             <ArrowUp className="w-4 h-4" aria-hidden="true" />
             <span>{t.backToTop}</span>

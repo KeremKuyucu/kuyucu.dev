@@ -22,9 +22,9 @@ interface Notice {
 }
 
 const dangerButton =
-  "inline-flex items-center justify-center gap-2 h-10 px-5 rounded-full bg-md-error text-md-on-error text-sm font-bold transition-opacity hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer";
+  "inline-flex items-center justify-center gap-2 h-10 px-5 rounded-full bg-md-error text-md-on-error text-sm font-bold press hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer";
 const neutralButton =
-  "inline-flex items-center justify-center gap-2 h-10 px-5 rounded-full bg-md-surface-container-highest hover:bg-md-secondary-container text-md-on-surface hover:text-md-on-secondary-container text-sm font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer";
+  "inline-flex items-center justify-center gap-2 h-10 px-5 rounded-full bg-md-surface-container-highest hover:bg-md-secondary-container text-md-on-surface hover:text-md-on-secondary-container text-sm font-medium press disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer";
 
 export default function AccountDeletionPanel({ strings: t }: { strings: AccountDeletionStrings }) {
   const [session, setSession] = useState<Session>({ status: "loading" });
@@ -161,7 +161,7 @@ export default function AccountDeletionPanel({ strings: t }: { strings: AccountD
           <button
             type="button"
             onClick={signIn}
-            className="inline-flex items-center justify-center gap-3 h-12 px-6 rounded-full bg-md-surface text-md-on-surface border border-md-outline-variant hover:bg-md-surface-container-highest text-sm font-bold transition-colors cursor-pointer"
+            className="inline-flex items-center justify-center gap-3 h-12 px-6 rounded-full bg-md-surface text-md-on-surface border border-md-outline-variant hover:bg-md-surface-container-highest text-sm font-bold press cursor-pointer"
           >
             <FcGoogle className="text-xl shrink-0" aria-hidden="true" />
             <span>{t.signIn}</span>

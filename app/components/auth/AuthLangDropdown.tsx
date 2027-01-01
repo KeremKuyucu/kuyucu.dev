@@ -52,7 +52,7 @@ export default function AuthLangDropdown({
       <button
         type="button"
         onClick={() => setIsOpen((prev) => !prev)}
-        className="inline-flex items-center gap-2 h-10 px-4 bg-md-surface-container-high hover:bg-md-secondary-container text-md-on-surface hover:text-md-on-secondary-container rounded-full text-sm font-medium m3-shape-transition focus:outline-none focus:ring-2 focus:ring-md-primary/40 cursor-pointer"
+        className="inline-flex items-center gap-2 h-10 px-4 bg-md-surface-container-high hover:bg-md-secondary-container text-md-on-surface hover:text-md-on-secondary-container rounded-full text-sm font-medium m3-shape-transition press focus:outline-none focus:ring-2 focus:ring-md-primary/40 cursor-pointer"
         aria-haspopup="true"
         aria-expanded={isOpen}
       >

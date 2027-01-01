@@ -158,14 +158,14 @@ const HeroSection: React.FC<HeroSectionProps> = ({ lang = "en" }) => {
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <a
               href="#projects"
-              className="inline-flex items-center gap-2 h-12 px-6 rounded-full hover:rounded-[14px] m3-shape-transition bg-md-board-live text-md-board-live-on text-sm font-bold"
+              className="inline-flex items-center gap-2 h-12 px-6 rounded-full hover:rounded-[14px] m3-shape-transition press bg-md-board-live text-md-board-live-on text-sm font-bold"
             >
               <span>{t.primaryCta}</span>
               <ArrowDown className="w-4 h-4" aria-hidden="true" />
             </a>
             <a
               href="#contact"
-              className="inline-flex items-center gap-2 h-12 px-6 rounded-full hover:rounded-[14px] m3-shape-transition bg-md-board-raised text-md-board-on text-sm font-semibold"
+              className="inline-flex items-center gap-2 h-12 px-6 rounded-full hover:rounded-[14px] m3-shape-transition press bg-md-board-raised text-md-board-on text-sm font-semibold"
             >
               <Mail className="w-4 h-4" aria-hidden="true" />
               <span>{t.contactCta}</span>
@@ -199,7 +199,7 @@ const HeroSection: React.FC<HeroSectionProps> = ({ lang = "en" }) => {
                       type="button"
                       aria-pressed={selected}
                       onClick={() => setActiveTrack(track.id)}
-                      className={`inline-flex items-center gap-2 h-14 w-[124px] sm:w-[148px] px-4 sm:px-5 text-sm sm:text-base font-semibold m3-shape-transition cursor-pointer ${
+                      className={`inline-flex items-center gap-2 h-14 w-[124px] sm:w-[148px] px-4 sm:px-5 text-sm sm:text-base font-semibold m3-shape-transition press cursor-pointer ${
                         selected
                           ? "rounded-full bg-md-board-live text-md-board-live-on"
                           : "rounded-[14px] bg-md-board-raised text-md-board-on hover:rounded-full"
@@ -227,7 +227,7 @@ const HeroSection: React.FC<HeroSectionProps> = ({ lang = "en" }) => {
               </p>
               <Link
                 href={projectHref}
-                className="inline-flex items-center gap-1.5 h-10 px-4 rounded-full bg-md-board-on text-md-board text-sm font-bold"
+                className="inline-flex items-center gap-1.5 h-10 px-4 rounded-full bg-md-board-on text-md-board text-sm font-bold press"
               >
                 <span>{currentTrack.projectLabel}</span>
                 <ArrowUpRight className="w-4 h-4" aria-hidden="true" />

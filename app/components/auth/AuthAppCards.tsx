@@ -112,7 +112,7 @@ export default function AuthAppCards() {
             <div className="pt-4 border-t border-md-outline-variant/40 flex flex-wrap items-center gap-2">
               <button
                 type="button"
-                className="flex-1 min-w-[130px] inline-flex items-center justify-center gap-2 h-10 px-4 rounded-full bg-md-primary hover:opacity-90 text-md-on-primary text-sm font-bold m3-shape-transition active:scale-[0.98] cursor-pointer"
+                className="flex-1 min-w-[130px] inline-flex items-center justify-center gap-2 h-10 px-4 rounded-full bg-md-primary hover:opacity-90 text-md-on-primary text-sm font-bold m3-shape-transition press cursor-pointer"
                 onClick={(e) => {
                   e.stopPropagation();
                   handleLaunch(app);
@@ -127,7 +127,7 @@ export default function AuthAppCards() {
                 target="_blank"
                 rel="noopener noreferrer"
                 title="Open directly in browser"
-                className="inline-flex items-center justify-center gap-1.5 h-10 px-3.5 rounded-full bg-md-surface-container-high hover:bg-md-secondary-container text-md-on-surface hover:text-md-on-secondary-container text-xs font-bold m3-shape-transition"
+                className="inline-flex items-center justify-center gap-1.5 h-10 px-3.5 rounded-full bg-md-surface-container-high hover:bg-md-secondary-container text-md-on-surface hover:text-md-on-secondary-container text-xs font-bold m3-shape-transition press"
                 onClick={(e) => e.stopPropagation()}
               >
                 <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />

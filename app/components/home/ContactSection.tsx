@@ -138,8 +138,8 @@ const ContactSection: React.FC<ContactSectionProps> = ({ lang = "en" }) => {
           {/* Left: M3 Floating-Label Form Card */}
           <div className="lg:col-span-7 rounded-[28px] bg-md-surface-container p-6 sm:p-8">
             {status === "success" ? (
-              <div className="py-12 text-center">
-                <div className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-md-primary-container text-md-on-primary-container mb-4">
+              <div className="sent-in py-12 text-center">
+                <div className="sent-in-icon inline-flex items-center justify-center w-14 h-14 rounded-full bg-md-primary-container text-md-on-primary-container mb-4">
                   <CheckCircle2 className="w-7 h-7" aria-hidden="true" />
                 </div>
                 <h3 className="text-xl font-bold text-md-on-surface">
@@ -151,7 +151,7 @@ const ContactSection: React.FC<ContactSectionProps> = ({ lang = "en" }) => {
                 <button
                   type="button"
                   onClick={() => setStatus("idle")}
-                  className="mt-6 inline-flex items-center justify-center h-11 px-6 rounded-full bg-md-secondary-container text-md-on-secondary-container text-sm font-medium hover:opacity-90 transition-opacity cursor-pointer"
+                  className="mt-6 inline-flex items-center justify-center h-11 px-6 rounded-full bg-md-secondary-container text-md-on-secondary-container text-sm font-medium hover:opacity-90 press cursor-pointer"
                 >
                   {t.sendNewMessage}
                 </button>
@@ -250,7 +250,7 @@ const ContactSection: React.FC<ContactSectionProps> = ({ lang = "en" }) => {
                 <button
                   type="submit"
                   disabled={status === "loading"}
-                  className="inline-flex items-center justify-center gap-2 h-12 px-7 rounded-full bg-md-primary text-md-on-primary text-sm font-medium hover:opacity-92 disabled:opacity-50 transition-opacity cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 h-12 px-7 rounded-full bg-md-primary text-md-on-primary text-sm font-medium hover:opacity-92 disabled:opacity-50 press cursor-pointer"
                 >
                   {status === "loading" ? (
                     <>
@@ -279,7 +279,7 @@ const ContactSection: React.FC<ContactSectionProps> = ({ lang = "en" }) => {
               <div className="flex items-center gap-[2px] mb-4">
                 <a
                   href={`mailto:${CONTACT_EMAIL}`}
-                  className="flex-1 min-w-0 inline-flex items-center gap-2.5 h-12 px-4 rounded-l-full rounded-r-[8px] hover:rounded-full m3-shape-transition bg-md-primary-container text-md-on-primary-container text-sm font-medium"
+                  className="flex-1 min-w-0 inline-flex items-center gap-2.5 h-12 px-4 rounded-l-full rounded-r-[8px] hover:rounded-full m3-shape-transition press bg-md-primary-container text-md-on-primary-container text-sm font-medium"
                 >
                   <Mail className="w-4 h-4 shrink-0" aria-hidden="true" />
                   <span className="truncate">{CONTACT_EMAIL}</span>
@@ -288,7 +288,7 @@ const ContactSection: React.FC<ContactSectionProps> = ({ lang = "en" }) => {
                   type="button"
                   onClick={handleCopyEmail}
                   aria-label={t.copyEmail}
-                  className="shrink-0 inline-flex items-center gap-1.5 h-12 px-4 rounded-l-[8px] rounded-r-full hover:rounded-full m3-shape-transition bg-md-primary-container text-md-on-primary-container text-xs sm:text-sm font-medium cursor-pointer"
+                  className="shrink-0 inline-flex items-center gap-1.5 h-12 px-4 rounded-l-[8px] rounded-r-full hover:rounded-full m3-shape-transition press bg-md-primary-container text-md-on-primary-container text-xs sm:text-sm font-medium cursor-pointer"
                 >
                   {copied ? (
                     <>

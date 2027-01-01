@@ -492,12 +492,63 @@ section[id] {
   color: var(--md-on-primary-container);
 }
 
+/* Press feedback for buttons. Carries their colour and opacity transitions too,
+   so it replaces transition-colors / transition-opacity. */
+.press {
+  transition: scale 160ms cubic-bezier(0.2, 0, 0, 1),
+    background-color 150ms ease,
+    color 150ms ease,
+    opacity 150ms ease;
+}
+.press:active:not(:disabled) {
+  scale: 0.97;
+}
+
 /* Material 3 Expressive spring transition helper */
 .m3-shape-transition {
   transition: border-radius 260ms cubic-bezier(0.34, 1.56, 0.64, 1),
     background-color 200ms cubic-bezier(0.2, 0, 0, 1),
     color 200ms cubic-bezier(0.2, 0, 0, 1),
-    transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    scale 160ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* Overlays that stay mounted and show through [data-open]. Closed means
+   display: none, which waits for the fade-out, so nothing hidden is focusable. */
+.reveal {
+  transition: opacity 150ms cubic-bezier(0.2, 0, 0, 1),
+    scale 150ms cubic-bezier(0.2, 0, 0, 1),
+    display 150ms allow-discrete;
+}
+.reveal:not([data-open]) {
+  display: none;
+  opacity: 0;
+  pointer-events: none;
+}
+@starting-style {
+  .reveal[data-open] { opacity: 0; }
+}
+
+.palette-popover:not([data-open]) { scale: 0.95; }
+@starting-style {
+  .palette-popover[data-open] { scale: 0.95; }
+}
+
+/* Opens in 220ms, closes in 150ms */
+.lightbox[data-open] { transition-duration: 220ms; }
+.lightbox-stage { transition: scale 150ms cubic-bezier(0.2, 0, 0, 1); }
+.lightbox[data-open] .lightbox-stage { transition-duration: 220ms; }
+.lightbox:not([data-open]) .lightbox-stage { scale: 0.96; }
+@starting-style {
+  .lightbox[data-open] .lightbox-stage { scale: 0.96; }
+}
+
+/* Contact form: the "message sent" panel */
+.sent-in { transition: opacity 250ms cubic-bezier(0.2, 0, 0, 1); }
+.sent-in-icon { transition: scale 250ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+@starting-style {
+  .sent-in { opacity: 0; }
+  .sent-in-icon { scale: 0.9; }
 }
 
 /* Circuit hero: the selected trace fills with copper, then carries a few pulses */
@@ -522,6 +573,9 @@ section[id] {
   html { scroll-behavior: auto; }
   .trace-live, .trace-pulse { animation: none; }
   .m3-shape-transition { transition: none; }
+  /* Keep the fades, drop the scaling */
+  .press:active:not(:disabled) { scale: none; opacity: 0.85; }
+  .palette-popover, .lightbox-stage, .sent-in-icon { scale: none !important; }
 }
 
 :where(a, button):focus-visible {

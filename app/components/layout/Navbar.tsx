@@ -129,7 +129,7 @@ const Navbar: React.FC<NavbarProps> = ({ showLangSwitcher = true }) => {
         <Link
           href={homePath}
           aria-label="Kerem Kuyucu"
-          className="w-14 h-14 rounded-[18px] hover:rounded-full m3-shape-transition bg-md-primary-container text-md-on-primary-container flex items-center justify-center"
+          className="w-14 h-14 rounded-[18px] hover:rounded-full m3-shape-transition press bg-md-primary-container text-md-on-primary-container flex items-center justify-center"
         >
           <KKMark className="w-9 h-auto" />
         </Link>
@@ -174,7 +174,7 @@ const Navbar: React.FC<NavbarProps> = ({ showLangSwitcher = true }) => {
             <Link
               href={toggleLangHref}
               title={isTr ? "Switch to English" : "Türkçeye geç"}
-              className="w-10 h-10 rounded-full bg-md-surface-container hover:bg-md-surface-container-highest text-md-on-surface text-xs font-bold flex items-center justify-center transition-colors"
+              className="w-10 h-10 rounded-full bg-md-surface-container hover:bg-md-surface-container-highest text-md-on-surface text-xs font-bold flex items-center justify-center press"
             >
               {isTr ? "EN" : "TR"}
             </Link>
@@ -186,37 +186,38 @@ const Navbar: React.FC<NavbarProps> = ({ showLangSwitcher = true }) => {
             aria-label={isTr ? "Renk paleti" : "Color palette"}
             aria-expanded={paletteOpen}
             title={isTr ? "Material You renk paleti" : "Material You color seed"}
-            className="w-10 h-10 rounded-full bg-md-surface-container hover:bg-md-surface-container-highest text-md-on-surface flex items-center justify-center transition-colors cursor-pointer"
+            className="w-10 h-10 rounded-full bg-md-surface-container hover:bg-md-surface-container-highest text-md-on-surface flex items-center justify-center press cursor-pointer"
           >
             <Palette className="w-[18px] h-[18px]" aria-hidden="true" />
           </button>
 
-          {paletteOpen && (
-            <div className="absolute left-[76px] bottom-12 p-2.5 rounded-[20px] bg-md-surface-container-high flex items-center gap-2 shadow-lg">
-              {SEEDS.map((s) => (
-                <button
-                  key={s.id}
-                  type="button"
-                  onClick={() => applySeed(s.id)}
-                  title={s.label}
-                  aria-label={s.label}
-                  className={`w-7 h-7 rounded-full cursor-pointer transition-transform hover:scale-110 ${
-                    seed === s.id
-                      ? "ring-2 ring-md-on-surface ring-offset-2 ring-offset-md-surface-container-high"
-                      : ""
-                  }`}
-                  style={{ backgroundColor: s.swatch }}
-                />
-              ))}
-            </div>
-          )}
+          <div
+            data-open={paletteOpen || undefined}
+            className="reveal palette-popover origin-left absolute left-[76px] bottom-12 p-2.5 rounded-[20px] bg-md-surface-container-high flex items-center gap-2 shadow-lg"
+          >
+            {SEEDS.map((s) => (
+              <button
+                key={s.id}
+                type="button"
+                onClick={() => applySeed(s.id)}
+                title={s.label}
+                aria-label={s.label}
+                className={`w-7 h-7 rounded-full cursor-pointer press hover:scale-110 ${
+                  seed === s.id
+                    ? "ring-2 ring-md-on-surface ring-offset-2 ring-offset-md-surface-container-high"
+                    : ""
+                }`}
+                style={{ backgroundColor: s.swatch }}
+              />
+            ))}
+          </div>
 
           <button
             type="button"
             onClick={toggleTheme}
             aria-label={isTr ? "Temayı değiştir" : "Toggle theme"}
             title={isTr ? "Açık / Koyu tema" : "Light / Dark theme"}
-            className="w-10 h-10 rounded-full bg-md-surface-container hover:bg-md-surface-container-highest text-md-on-surface flex items-center justify-center transition-colors cursor-pointer"
+            className="w-10 h-10 rounded-full bg-md-surface-container hover:bg-md-surface-container-highest text-md-on-surface flex items-center justify-center press cursor-pointer"
           >
             {mounted && resolvedTheme === "dark" ? (
               <Sun className="w-[18px] h-[18px]" aria-hidden="true" />
@@ -243,7 +244,7 @@ const Navbar: React.FC<NavbarProps> = ({ showLangSwitcher = true }) => {
           {showLangSwitcher && (
             <Link
               href={toggleLangHref}
-              className="h-9 px-3 rounded-full bg-md-surface-container text-md-on-surface text-xs font-bold inline-flex items-center justify-center"
+              className="h-9 px-3 rounded-full bg-md-surface-container text-md-on-surface text-xs font-bold inline-flex items-center justify-center press"
             >
               {isTr ? "EN" : "TR"}
             </Link>
@@ -253,36 +254,37 @@ const Navbar: React.FC<NavbarProps> = ({ showLangSwitcher = true }) => {
             type="button"
             onClick={() => setPaletteOpen((prev) => !prev)}
             aria-label={isTr ? "Renk paleti" : "Color palette"}
-            className="w-9 h-9 rounded-full bg-md-surface-container text-md-on-surface inline-flex items-center justify-center cursor-pointer"
+            className="w-9 h-9 rounded-full bg-md-surface-container text-md-on-surface inline-flex items-center justify-center press cursor-pointer"
           >
             <Palette className="w-4 h-4" aria-hidden="true" />
           </button>
 
-          {paletteOpen && (
-            <div className="absolute right-0 top-12 p-2.5 rounded-[20px] bg-md-surface-container-high flex items-center gap-2 shadow-lg">
-              {SEEDS.map((s) => (
-                <button
-                  key={s.id}
-                  type="button"
-                  onClick={() => applySeed(s.id)}
-                  title={s.label}
-                  aria-label={s.label}
-                  className={`w-7 h-7 rounded-full cursor-pointer ${
-                    seed === s.id
-                      ? "ring-2 ring-md-on-surface ring-offset-2 ring-offset-md-surface-container-high"
-                      : ""
-                  }`}
-                  style={{ backgroundColor: s.swatch }}
-                />
-              ))}
-            </div>
-          )}
+          <div
+            data-open={paletteOpen || undefined}
+            className="reveal palette-popover origin-[calc(100%-60px)_0] absolute right-0 top-12 p-2.5 rounded-[20px] bg-md-surface-container-high flex items-center gap-2 shadow-lg"
+          >
+            {SEEDS.map((s) => (
+              <button
+                key={s.id}
+                type="button"
+                onClick={() => applySeed(s.id)}
+                title={s.label}
+                aria-label={s.label}
+                className={`w-7 h-7 rounded-full cursor-pointer press ${
+                  seed === s.id
+                    ? "ring-2 ring-md-on-surface ring-offset-2 ring-offset-md-surface-container-high"
+                    : ""
+                }`}
+                style={{ backgroundColor: s.swatch }}
+              />
+            ))}
+          </div>
 
           <button
             type="button"
             onClick={toggleTheme}
             aria-label={isTr ? "Temayı değiştir" : "Toggle theme"}
-            className="w-9 h-9 rounded-full bg-md-surface-container text-md-on-surface inline-flex items-center justify-center cursor-pointer"
+            className="w-9 h-9 rounded-full bg-md-surface-container text-md-on-surface inline-flex items-center justify-center press cursor-pointer"
           >
             {mounted && resolvedTheme === "dark" ? (
               <Sun className="w-4 h-4" aria-hidden="true" />

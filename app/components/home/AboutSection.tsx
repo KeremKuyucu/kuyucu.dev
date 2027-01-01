@@ -95,7 +95,7 @@ const AboutSection: React.FC<AboutSectionProps> = ({ lang = "en" }) => {
                 {skills.map(({ name, icon: Icon }) => (
                   <span
                     key={name}
-                    className="inline-flex items-center gap-2 h-10 px-4 rounded-full bg-md-surface-container-high hover:bg-md-secondary-container text-md-on-surface hover:text-md-on-secondary-container text-sm font-medium transition-colors"
+                    className="inline-flex items-center gap-2 h-10 px-4 rounded-full bg-md-surface-container-high hover:bg-md-secondary-container text-md-on-surface hover:text-md-on-secondary-container text-sm font-medium press"
                   >
                     <Icon className="w-4 h-4 text-md-primary shrink-0" aria-hidden="true" />
                     <span>{name}</span>

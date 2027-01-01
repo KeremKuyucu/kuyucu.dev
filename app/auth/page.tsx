@@ -118,21 +118,21 @@ export default function AuthHomePage() {
               <div className="flex flex-wrap gap-3">
                 <Link
                   href="/auth/en/privacy"
-                  className="inline-flex items-center gap-2 h-11 px-5 rounded-full bg-md-surface-container-high hover:bg-md-secondary-container text-md-on-surface hover:text-md-on-secondary-container text-sm font-medium m3-shape-transition"
+                  className="inline-flex items-center gap-2 h-11 px-5 rounded-full bg-md-surface-container-high hover:bg-md-secondary-container text-md-on-surface hover:text-md-on-secondary-container text-sm font-medium m3-shape-transition press"
                 >
                   <span>Privacy Policy</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </Link>
                 <Link
                   href="/auth/en/tos"
-                  className="inline-flex items-center gap-2 h-11 px-5 rounded-full bg-md-surface-container-high hover:bg-md-secondary-container text-md-on-surface hover:text-md-on-secondary-container text-sm font-medium m3-shape-transition"
+                  className="inline-flex items-center gap-2 h-11 px-5 rounded-full bg-md-surface-container-high hover:bg-md-secondary-container text-md-on-surface hover:text-md-on-secondary-container text-sm font-medium m3-shape-transition press"
                 >
                   <span>Terms of Service</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </Link>
                 <Link
                   href="/auth/en/delete-account"
-                  className="inline-flex items-center gap-2 h-11 px-5 rounded-full bg-md-surface-container-high hover:bg-md-error-container text-md-error hover:text-md-on-error-container text-sm font-medium m3-shape-transition"
+                  className="inline-flex items-center gap-2 h-11 px-5 rounded-full bg-md-surface-container-high hover:bg-md-error-container text-md-error hover:text-md-on-error-container text-sm font-medium m3-shape-transition press"
                 >
                   <span>Delete Account</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
