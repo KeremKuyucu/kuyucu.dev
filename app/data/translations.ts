@@ -216,7 +216,7 @@ export const translations: Record<Language, TranslationDictionary> = {
       name: "Kerem Kuyucu",
       role: "Elektrik-Elektronik Mühendisliği Öğrencisi · Yazılım Geliştirici",
       summary:
-        "Bilecik Şeyh Edebali Üniversitesi lisans öğrencisiyim. Flutter, C++ ve Next.js ile mobil uygulamalar, yerel Windows araçları ve web yazılımları geliştiriyorum.",
+        "Bilecik Şeyh Edebali Üniversitesi lisans öğrencisiyim. Flutter, C++ ve Next.js ile mobil uygulamalar, native Windows araçları ve web yazılımları geliştiriyorum.",
       primaryCta: "Projeler",
       contactCta: "İletişim",
       githubCta: "GitHub",
